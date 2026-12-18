@@ -1,6 +1,8 @@
 #!/bin/bash
 set -e
 
+cd "$(dirname "$0")/.."
+
 if [ -f package.json ] && command -v npm >/dev/null 2>&1; then
     npm ci --no-audit --no-fund
     npm run build
