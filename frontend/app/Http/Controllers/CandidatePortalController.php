@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -216,9 +217,16 @@ class CandidatePortalController extends Controller
         $code = (string) $request->query('code', '');
 
         if ($expectedState === '' || ! hash_equals($expectedState, $state) || $code === '') {
-            return redirect('/kandidat/masuk')->withErrors([
-                'identifier' => 'Autentikasi Google dibatalkan atau state tidak valid.',
+            $msg = 'Autentikasi Google dibatalkan atau state sesi tidak valid. Silakan coba lagi.';
+            Log::warning('Google OAuth state/code mismatch', [
+                'has_expected' => $expectedState !== '',
+                'has_state' => $state !== '',
+                'has_code' => $code !== '',
             ]);
+
+            return redirect('/kandidat/masuk')
+                ->with('kandidat_notice', $msg)
+                ->withErrors(['identifier' => $msg]);
         }
 
         $tokenRes = Http::asForm()->timeout(15)->post('https://oauth2.googleapis.com/token', [
@@ -230,9 +238,15 @@ class CandidatePortalController extends Controller
         ]);
 
         if (! $tokenRes->successful() || empty($tokenRes->json('access_token'))) {
-            return redirect('/kandidat/masuk')->withErrors([
-                'identifier' => 'Gagal menukar token autentikasi dengan Google.',
+            $msg = 'Gagal menukar token autentikasi dengan Google.';
+            Log::warning('Google OAuth token exchange failed', [
+                'status' => $tokenRes->status(),
+                'body' => $tokenRes->body(),
             ]);
+
+            return redirect('/kandidat/masuk')
+                ->with('kandidat_notice', $msg)
+                ->withErrors(['identifier' => $msg]);
         }
 
         $profileRes = Http::withToken($tokenRes->json('access_token'))
@@ -240,9 +254,14 @@ class CandidatePortalController extends Controller
             ->get('https://www.googleapis.com/oauth2/v2/userinfo');
 
         if (! $profileRes->successful() || empty($profileRes->json('email'))) {
-            return redirect('/kandidat/masuk')->withErrors([
-                'identifier' => 'Gagal mengambil profil email dari akun Google.',
+            $msg = 'Gagal mengambil profil email dari akun Google.';
+            Log::warning('Google OAuth userinfo failed', [
+                'status' => $profileRes->status(),
             ]);
+
+            return redirect('/kandidat/masuk')
+                ->with('kandidat_notice', $msg)
+                ->withErrors(['identifier' => $msg]);
         }
 
         $res = $this->hrApi->googleAuthCandidate([
@@ -252,9 +271,15 @@ class CandidatePortalController extends Controller
         ]);
 
         if (! $res['ok'] || ! is_array($res['data'])) {
-            return redirect('/kandidat/masuk')->withErrors([
-                'identifier' => $res['error'] ?? 'Gagal memproses akun Google.',
+            $msg = $res['error'] ?? 'Gagal memproses akun Google.';
+            Log::warning('Google OAuth backend googleAuthCandidate failed', [
+                'status' => $res['status'] ?? null,
+                'error' => $msg,
             ]);
+
+            return redirect('/kandidat/masuk')
+                ->with('kandidat_notice', $msg)
+                ->withErrors(['identifier' => $msg]);
         }
 
         if (! empty($res['data']['needs_registration_details'])) {
