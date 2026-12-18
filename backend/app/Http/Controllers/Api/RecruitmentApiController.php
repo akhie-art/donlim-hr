@@ -736,11 +736,15 @@ class RecruitmentApiController extends Controller
         }
 
         if (empty($validated['nik']) || empty($validated['no_hp'])) {
-            $this->issueAndSendOtp($email, $name, [
+            $otpError = $this->issueAndSendOtp($email, $name, [
                 'type' => 'google',
                 'google_id' => $validated['google_id'],
                 'name' => $name,
             ], enforceCooldown: false);
+
+            if ($otpError) {
+                return $otpError;
+            }
 
             return response()->json([
                 'needs_otp_verification' => true,
@@ -866,7 +870,18 @@ class RecruitmentApiController extends Controller
             'expires_at' => now()->addMinutes(10),
         ]);
 
-        Mail::to($email)->send(new CandidateOtpMail($code, $name));
+        try {
+            Mail::to($email)->send(new CandidateOtpMail($code, $name));
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('Failed to send candidate OTP email', [
+                'email' => $email,
+                'error' => $e->getMessage(),
+            ]);
+
+            return response()->json([
+                'message' => 'Gagal mengirim email verifikasi OTP: ' . $e->getMessage(),
+            ], 422);
+        }
 
         return null;
     }
