@@ -3,8 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\Departemen;
-use App\Models\Jabatan;
 use App\Models\Karyawan;
+use App\Models\Posisi;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -24,23 +24,10 @@ class DatabaseSeeder extends Seeder
             RoleAccountSeeder::class,
         ]);
 
-        // 1. Akun Super Admin permanen
-        $admin = User::firstOrCreate(
-            ['email' => 'admin@donlim.com'],
-            [
-                'name' => 'Super Admin Donlim',
-                'password' => Hash::make('password123'),
-            ]
-        );
-
-        if (! $admin->hasRole('Super Admin')) {
-            $admin->assignRole('Super Admin');
-        }
-
-        // 2. Akun Karyawan permanen
+        // 1. Akun Karyawan demo (Super Admin & role HR sudah dibuat oleh RoleAccountSeeder)
         $dept = Departemen::firstOrCreate(['nama' => 'Human Resources']);
 
-        Jabatan::firstOrCreate(['nama' => 'Staff']);
+        Posisi::firstOrCreate(['nama' => 'Staff']);
 
         $karyawanUser = User::firstOrCreate(
             ['email' => 'karyawan@donlim.com'],
@@ -55,7 +42,7 @@ class DatabaseSeeder extends Seeder
             [
                 'user_id' => $karyawanUser->id,
                 'departemen_id' => $dept->id,
-                'jabatan' => 'Staff',
+                'posisi' => 'Staff',
                 'role' => 'Karyawan',
             ]
         );
