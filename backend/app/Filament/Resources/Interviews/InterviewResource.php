@@ -8,7 +8,10 @@ use App\Filament\Resources\Interviews\Pages\ListInterviews;
 use App\Models\Interview;
 use App\Models\Lamaran;
 use App\Models\User;
+use App\Services\CandidateEmailService;
 use BackedEnum;
+use Filament\Actions\Action;
+use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -17,12 +20,15 @@ use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Collection;
 use UnitEnum;
 
 class InterviewResource extends Resource
@@ -193,11 +199,134 @@ class InterviewResource extends Resource
                     ]),
             ])
             ->recordActions([
+                Action::make('sendInterviewEmail')
+                    ->label(__('Kirim Email'))
+                    ->icon('heroicon-o-envelope')
+                    ->color('primary')
+                    ->visible(fn (Interview $record): bool => filter_var((string) $record->lamaran?->email, FILTER_VALIDATE_EMAIL) !== false)
+                    ->modalHeading(fn (Interview $record): string => __('Kirim Email Undangan ke :name', [
+                        'name' => $record->lamaran?->nama_lengkap ?? 'Kandidat',
+                    ]))
+                    ->form(function (Interview $record): array {
+                        $defaults = CandidateEmailService::defaultForInterview($record);
+
+                        return [
+                            TextInput::make('subject')
+                                ->label(__('Subjek Email'))
+                                ->default($defaults['subject'])
+                                ->maxLength(200)
+                                ->required(),
+                            Textarea::make('message')
+                                ->label(__('Isi Email'))
+                                ->default($defaults['body'])
+                                ->rows(9)
+                                ->required(),
+                        ];
+                    })
+                    ->action(function (Interview $record, array $data): void {
+                        $lamaran = $record->lamaran;
+                        $link = (string) ($record->location_or_link ?? '');
+                        $actionUrl = filter_var($link, FILTER_VALIDATE_URL) ? $link : null;
+
+                        $res = app(CandidateEmailService::class)->sendSingle(
+                            email: (string) ($lamaran?->email ?? ''),
+                            name: (string) ($lamaran?->nama_lengkap ?: 'Kandidat'),
+                            subject: (string) $data['subject'],
+                            body: (string) $data['message'],
+                            event: 'interview_email',
+                            actionUrl: $actionUrl,
+                            actionLabel: $actionUrl ? 'Buka Link Meeting' : null,
+                        );
+
+                        if ($res['ok']) {
+                            Notification::make()
+                                ->title(__('Email undangan interview terkirim ke :email', ['email' => $lamaran?->email]))
+                                ->success()
+                                ->send();
+                        } else {
+                            Notification::make()
+                                ->title(__('Gagal mengirim email'))
+                                ->body((string) $res['error'])
+                                ->danger()
+                                ->send();
+                        }
+                    }),
                 EditAction::make(),
                 DeleteAction::make(),
             ])
             ->toolbarActions([
-                BulkActionGroup::make([DeleteBulkAction::make()]),
+                BulkActionGroup::make([
+                    BulkAction::make('broadcastInterviewEmail')
+                        ->label(__('Broadcast Email'))
+                        ->icon('heroicon-o-megaphone')
+                        ->color('info')
+                        ->modalHeading(__('Broadcast Email ke Peserta Interview Terpilih'))
+                        ->modalDescription(__('Gunakan variabel {nama}, {posisi}, {jenis}, {tanggal}, {meeting_link}, atau {catatan} untuk personalisasi otomatis.'))
+                        ->form([
+                            Select::make('template')
+                                ->label(__('Template Email'))
+                                ->options(CandidateEmailService::interviewTemplateOptions())
+                                ->default('interview_invitation')
+                                ->live()
+                                ->afterStateUpdated(function ($state, Set $set): void {
+                                    $tpl = CandidateEmailService::templateContent((string) $state);
+                                    $set('subject', $tpl['subject']);
+                                    $set('message', $tpl['body']);
+                                })
+                                ->required(),
+                            TextInput::make('subject')
+                                ->label(__('Subjek Email'))
+                                ->default(fn (): string => CandidateEmailService::templateContent('interview_invitation')['subject'])
+                                ->maxLength(200)
+                                ->required(),
+                            Textarea::make('message')
+                                ->label(__('Isi Pesan Email'))
+                                ->default(fn (): string => CandidateEmailService::templateContent('interview_invitation')['body'])
+                                ->helperText(__('Placeholder tersedia: {nama}, {posisi}, {jenis}, {tanggal}, {meeting_link}, {catatan}'))
+                                ->rows(9)
+                                ->required(),
+                        ])
+                        ->action(function (Collection $records, array $data): void {
+                            $records->loadMissing('lamaran.lowongan');
+
+                            $summary = app(CandidateEmailService::class)->sendBroadcast(
+                                records: $records,
+                                resolver: function (Interview $r): array {
+                                    $link = (string) ($r->location_or_link ?? '');
+                                    $actionUrl = filter_var($link, FILTER_VALIDATE_URL) ? $link : null;
+
+                                    return [
+                                        'email' => $r->lamaran?->email,
+                                        'name' => (string) ($r->lamaran?->nama_lengkap ?: 'Kandidat'),
+                                        'vars' => CandidateEmailService::interviewPlaceholders($r),
+                                        'actionUrl' => $actionUrl,
+                                        'actionLabel' => $actionUrl ? 'Buka Link Meeting' : null,
+                                    ];
+                                },
+                                subjectTemplate: (string) $data['subject'],
+                                bodyTemplate: (string) $data['message'],
+                                event: 'interview_broadcast_' . ($data['template'] ?? 'custom'),
+                            );
+
+                            $notif = Notification::make()
+                                ->title(__('Broadcast Email Interview Selesai'))
+                                ->body(__('Terkirim: :sent | Dilewati (tanpa email): :skipped | Gagal: :failed', [
+                                    'sent' => $summary['sent'],
+                                    'skipped' => $summary['skipped'],
+                                    'failed' => $summary['failed'],
+                                ]));
+
+                            if ($summary['failed'] > 0 && $summary['sent'] === 0) {
+                                $notif->danger()->send();
+                            } elseif ($summary['failed'] > 0) {
+                                $notif->warning()->send();
+                            } else {
+                                $notif->success()->send();
+                            }
+                        })
+                        ->deselectRecordsAfterCompletion(),
+                    DeleteBulkAction::make(),
+                ]),
             ]);
     }
 

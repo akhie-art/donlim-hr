@@ -690,4 +690,90 @@ class RecruitmentExpansionTest extends TestCase
             ->assertNotFound()
             ->assertJsonPath('active', false);
     }
+
+    public function test_lamaran_and_interview_email_and_broadcast_service(): void
+    {
+        \Illuminate\Support\Facades\Mail::fake();
+
+        // Halaman admin Lamaran & Interview tampil normal tanpa tombol WA lama
+        $this->actingAs($this->admin)->get('/admin/lamarans')
+            ->assertOk()
+            ->assertDontSee('Kirim Token WA')
+            ->assertDontSee('Kirim Interview WA')
+            ->assertDontSee('Kirim MCU WA');
+
+        $this->actingAs($this->admin)->get('/admin/interviews')->assertOk();
+
+        $lamaran1 = Lamaran::create([
+            'kode_registrasi' => 'DLM-BRC-001',
+            'nama_lengkap' => 'Rina Kartika',
+            'nik' => '3321010101990101',
+            'email' => 'rina@example.com',
+            'no_hp' => '081211112222',
+            'domisili' => 'Semarang',
+            'pendidikan' => 'S1',
+            'pengalaman' => '2 tahun QC',
+            'posisi' => 'QC Staff',
+            'status' => 'interview',
+        ]);
+
+        $lamaran2 = Lamaran::create([
+            'kode_registrasi' => 'DLM-BRC-002',
+            'nama_lengkap' => 'Tanpa Email',
+            'nik' => '3321010101990102',
+            'email' => '',
+            'no_hp' => '081233334444',
+            'domisili' => 'Demak',
+            'pendidikan' => 'SMA',
+            'pengalaman' => 'Fresh Graduate',
+            'posisi' => 'Operator',
+            'status' => 'interview',
+        ]);
+
+        $interview = \App\Models\Interview::create([
+            'lamaran_id' => $lamaran1->id,
+            'interviewer_id' => $this->admin->id,
+            'tahap' => 'HR Interview',
+            'scheduled_at' => now()->addDays(2),
+            'location_or_link' => 'https://meet.google.com/donlim-test',
+            'status' => 'SCHEDULED',
+        ]);
+
+        $service = app(\App\Services\CandidateEmailService::class);
+
+        // Broadcast pada koleksi lamaran (1 terkirim, 1 dilewati karena tanpa email)
+        $summary = $service->sendBroadcast(
+            records: [$lamaran1, $lamaran2],
+            resolver: fn (Lamaran $r): array => [
+                'email' => $r->email,
+                'name' => $r->nama_lengkap,
+                'vars' => \App\Services\CandidateEmailService::lamaranPlaceholders($r),
+            ],
+            subjectTemplate: 'Undangan Seleksi — {posisi}',
+            bodyTemplate: 'Halo {nama}, kode {kode_registrasi} lolos tahap berikutnya.',
+        );
+
+        $this->assertSame(1, $summary['sent']);
+        $this->assertSame(1, $summary['skipped']);
+        $this->assertSame(0, $summary['failed']);
+
+        \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\HrCandidateBroadcastMail::class, function ($mail) {
+            return $mail->hasTo('rina@example.com')
+                && $mail->subjectLine === 'Undangan Seleksi — QC Staff'
+                && str_contains($mail->bodyText, 'Halo Rina Kartika, kode DLM-BRC-001');
+        });
+
+        // Kirim email single untuk jadwal interview
+        $defaults = \App\Services\CandidateEmailService::defaultForInterview($interview);
+        $single = $service->sendSingle(
+            email: $lamaran1->email,
+            name: $lamaran1->nama_lengkap,
+            subject: $defaults['subject'],
+            body: $defaults['body'],
+            event: 'interview_email',
+            actionUrl: $interview->location_or_link,
+            actionLabel: 'Buka Link Meeting',
+        );
+        $this->assertTrue($single['ok']);
+    }
 }

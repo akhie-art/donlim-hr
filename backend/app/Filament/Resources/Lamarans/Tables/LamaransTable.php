@@ -7,7 +7,7 @@ use App\Models\Blacklist;
 use App\Models\Kandidat;
 use App\Models\Lamaran;
 use App\Models\UjianToken;
-use App\Support\WhatsAppHelper;
+use App\Services\CandidateEmailService;
 use Filament\Actions\Action;
 use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
@@ -17,6 +17,7 @@ use Filament\Actions\EditAction;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Tables\Columns\TextColumn;
@@ -225,7 +226,6 @@ class LamaransTable
                             'email' => $record->email ?? ($kandidat?->user?->email ?? '-'),
                             'nik' => $record->nik ?? '-',
                             'no_hp' => $record->no_hp ?? '-',
-                            'wa_url' => WhatsAppHelper::buildUrl($record->no_hp, 'Halo ' . ($record->nama_lengkap ?? '') . ', kami dari Tim HR PT Donlim Technology Indonesia.'),
                             'domisili' => $record->domisili ?? ($kandidat?->domisili ?? '-'),
                             'pendidikan' => $record->pendidikan ?? ($kandidat?->pendidikan ?? '-'),
                             'pengalaman' => $record->pengalaman ?: ($kandidat?->pengalaman ?? ''),
@@ -271,170 +271,174 @@ class LamaransTable
                         ];
                         $livewire->js('window.openDocPreviewModal?.(' . json_encode($payload) . ')');
                     }),
-                Action::make('sendPsikotesWa')
-                    ->label(fn () => __('Kirim Token WA'))
-                    ->icon('heroicon-o-chat-bubble-left-right')
-                    ->color('success')
-                    ->visible(fn (Lamaran $record): bool => $record->status === 'psikotes' && filled(WhatsAppHelper::normalizePhone($record->no_hp)))
-                    ->modalHeading(fn (Lamaran $record): string => __('Kirim Token Psikotes via WA: :name', ['name' => $record->nama_lengkap]))
-                    ->form(fn (Lamaran $record): array => [
-                        Select::make('ujian_token_id')
-                            ->label(__('Pilih Token Ujian'))
-                            ->options(fn () => UjianToken::query()
-                                ->with('ujian')
-                                ->where('is_active', true)
-                                ->orderByDesc('id')
-                                ->get()
-                                ->filter(fn (UjianToken $t): bool => $t->isValidNow())
-                                ->mapWithKeys(fn (UjianToken $t): array => [
-                                    $t->id => "{$t->token} — " . ($t->ujian?->nama_ujian ?? 'Psikotes Online'),
-                                ])
-                                ->all())
-                            ->searchable()
-                            ->preload()
-                            ->live()
-                            ->afterStateUpdated(function ($state, Set $set) use ($record): void {
-                                if (! $state) {
-                                    return;
-                                }
-                                $token = UjianToken::with('ujian')->find($state);
-                                if ($token) {
-                                    $set('message', self::buildPsikotesMessage($record, $token));
-                                }
-                            })
-                            ->required(),
-                        Textarea::make('message')
-                            ->label(__('Pesan WhatsApp'))
-                            ->default(fn (): string => self::buildPsikotesMessage($record, null))
-                            ->rows(8)
-                            ->required(),
-                    ])
-                    ->action(function (Lamaran $record, array $data, $livewire): void {
-                        $waUrl = WhatsAppHelper::buildUrl($record->no_hp, (string) ($data['message'] ?? ''));
-                        if (! $waUrl) {
-                            Notification::make()->title(__('Nomor WhatsApp tidak valid'))->danger()->send();
+                Action::make('sendEmail')
+                    ->label(fn (Lamaran $record): string => match (strtolower((string) $record->status)) {
+                        'psikotes' => __('Kirim Token Email'),
+                        'interview' => __('Kirim Interview Email'),
+                        'mcu' => __('Kirim MCU Email'),
+                        'accepted' => __('Kirim Diterima Email'),
+                        'rejected' => __('Kirim Ditolak Email'),
+                        default => __('Kirim Email'),
+                    })
+                    ->icon('heroicon-o-envelope')
+                    ->color(fn (Lamaran $record): string => $record->status === 'rejected' ? 'danger' : 'primary')
+                    ->visible(fn (Lamaran $record): bool => filter_var((string) $record->email, FILTER_VALIDATE_EMAIL) !== false)
+                    ->modalHeading(fn (Lamaran $record): string => __('Kirim Email ke :name (:email)', [
+                        'name' => $record->nama_lengkap,
+                        'email' => $record->email,
+                    ]))
+                    ->form(function (Lamaran $record): array {
+                        $defaults = CandidateEmailService::defaultForLamaran($record);
+                        $fields = [];
 
-                            return;
+                        if (strtolower((string) $record->status) === 'psikotes') {
+                            $fields[] = Select::make('ujian_token_id')
+                                ->label(__('Pilih Token Psikotes / Ujian'))
+                                ->options(fn () => UjianToken::query()
+                                    ->with('ujian')
+                                    ->where('is_active', true)
+                                    ->orderByDesc('id')
+                                    ->get()
+                                    ->filter(fn (UjianToken $t): bool => $t->isValidNow())
+                                    ->mapWithKeys(fn (UjianToken $t): array => [
+                                        $t->id => "{$t->token} — " . ($t->ujian?->nama_ujian ?? 'Psikotes Online'),
+                                    ])
+                                    ->all())
+                                ->searchable()
+                                ->preload()
+                                ->live()
+                                ->afterStateUpdated(function ($state, Set $set) use ($record): void {
+                                    $token = $state ? UjianToken::with('ujian')->find($state) : null;
+                                    $updated = CandidateEmailService::defaultForLamaran($record, $token);
+                                    $set('subject', $updated['subject']);
+                                    $set('message', $updated['body']);
+                                });
                         }
 
-                        $livewire->js('window.open(' . json_encode($waUrl) . ', "_blank", "noopener,noreferrer");');
-
-                        Notification::make()
-                            ->title(__('Link WhatsApp token psikotes siap'))
-                            ->actions([
-                                Action::make('openWa')
-                                    ->label(__('Buka WhatsApp'))
-                                    ->url($waUrl, shouldOpenInNewTab: true),
-                            ])
-                            ->success()
-                            ->send();
-                    }),
-                Action::make('sendInterviewWa')
-                    ->label(fn () => __('Kirim Interview WA'))
-                    ->icon('heroicon-o-chat-bubble-left-right')
-                    ->color('success')
-                    ->visible(fn (Lamaran $record): bool => strtolower((string) $record->status) === 'interview' && filled(WhatsAppHelper::normalizePhone($record->no_hp)))
-                    ->modalHeading(fn (Lamaran $record): string => __('Kirim Undangan Interview via WA: :name', ['name' => $record->nama_lengkap]))
-                    ->form(fn (Lamaran $record): array => [
-                        Textarea::make('message')
-                            ->label(__('Pesan WhatsApp'))
-                            ->default(fn (): string => self::buildInterviewMessage($record))
+                        $fields[] = TextInput::make('subject')
+                            ->label(__('Subjek Email'))
+                            ->default($defaults['subject'])
+                            ->maxLength(200)
+                            ->required();
+                        $fields[] = Textarea::make('message')
+                            ->label(__('Isi Email'))
+                            ->default($defaults['body'])
                             ->rows(9)
-                            ->required(),
-                    ])
-                    ->action(function (Lamaran $record, array $data, $livewire): void {
-                        $waUrl = WhatsAppHelper::buildUrl($record->no_hp, (string) ($data['message'] ?? ''));
-                        if (! $waUrl) {
-                            Notification::make()->title(__('Nomor WhatsApp tidak valid'))->danger()->send();
+                            ->required();
 
-                            return;
+                        return $fields;
+                    })
+                    ->action(function (Lamaran $record, array $data): void {
+                        $res = app(CandidateEmailService::class)->sendSingle(
+                            email: (string) $record->email,
+                            name: (string) ($record->nama_lengkap ?: 'Kandidat'),
+                            subject: (string) $data['subject'],
+                            body: (string) $data['message'],
+                            event: 'lamaran_email_' . strtolower((string) ($record->status ?? 'info')),
+                        );
+
+                        if ($res['ok']) {
+                            Notification::make()
+                                ->title(__('Email berhasil dikirim ke :email', ['email' => $record->email]))
+                                ->success()
+                                ->send();
+                        } else {
+                            Notification::make()
+                                ->title(__('Gagal mengirim email'))
+                                ->body((string) $res['error'])
+                                ->danger()
+                                ->send();
                         }
-
-                        $livewire->js('window.open(' . json_encode($waUrl) . ', "_blank", "noopener,noreferrer");');
-
-                        Notification::make()
-                            ->title(__('Link WhatsApp undangan interview siap'))
-                            ->actions([
-                                Action::make('openWa')
-                                    ->label(__('Buka WhatsApp'))
-                                    ->url($waUrl, shouldOpenInNewTab: true),
-                            ])
-                            ->success()
-                            ->send();
-                    }),
-                Action::make('sendMcuWa')
-                    ->label(fn () => __('Kirim MCU WA'))
-                    ->icon('heroicon-o-chat-bubble-left-right')
-                    ->color('success')
-                    ->visible(fn (Lamaran $record): bool => strtolower((string) $record->status) === 'mcu' && filled(WhatsAppHelper::normalizePhone($record->no_hp)))
-                    ->modalHeading(fn (Lamaran $record): string => __('Kirim Info MCU via WA: :name', ['name' => $record->nama_lengkap]))
-                    ->form(fn (Lamaran $record): array => [
-                        Textarea::make('message')
-                            ->label(__('Pesan WhatsApp'))
-                            ->default(fn (): string => self::buildMcuMessage($record))
-                            ->rows(9)
-                            ->required(),
-                    ])
-                    ->action(function (Lamaran $record, array $data, $livewire): void {
-                        $waUrl = WhatsAppHelper::buildUrl($record->no_hp, (string) ($data['message'] ?? ''));
-                        if (! $waUrl) {
-                            Notification::make()->title(__('Nomor WhatsApp tidak valid'))->danger()->send();
-
-                            return;
-                        }
-
-                        $livewire->js('window.open(' . json_encode($waUrl) . ', "_blank", "noopener,noreferrer");');
-
-                        Notification::make()
-                            ->title(__('Link WhatsApp info MCU siap'))
-                            ->actions([
-                                Action::make('openWa')
-                                    ->label(__('Buka WhatsApp'))
-                                    ->url($waUrl, shouldOpenInNewTab: true),
-                            ])
-                            ->success()
-                            ->send();
-                    }),
-                Action::make('sendResultWa')
-                    ->label(fn (Lamaran $record): string => $record->status === 'accepted' ? __('Kirim Diterima WA') : __('Kirim Ditolak WA'))
-                    ->icon('heroicon-o-paper-airplane')
-                    ->color(fn (Lamaran $record): string => $record->status === 'accepted' ? 'success' : 'danger')
-                    ->visible(fn (Lamaran $record): bool => in_array($record->status, ['accepted', 'rejected'], true) && filled(WhatsAppHelper::normalizePhone($record->no_hp)))
-                    ->modalHeading(fn (Lamaran $record): string => $record->status === 'accepted'
-                        ? __('Kirim Info Diterima via WA: :name', ['name' => $record->nama_lengkap])
-                        : __('Kirim Info Ditolak via WA: :name', ['name' => $record->nama_lengkap]))
-                    ->form(fn (Lamaran $record): array => [
-                        Textarea::make('message')
-                            ->label(__('Pesan WhatsApp'))
-                            ->default(fn (): string => self::buildResultMessage($record))
-                            ->rows(8)
-                            ->required(),
-                    ])
-                    ->action(function (Lamaran $record, array $data, $livewire): void {
-                        $waUrl = WhatsAppHelper::buildUrl($record->no_hp, (string) ($data['message'] ?? ''));
-                        if (! $waUrl) {
-                            Notification::make()->title(__('Nomor WhatsApp tidak valid'))->danger()->send();
-
-                            return;
-                        }
-
-                        $livewire->js('window.open(' . json_encode($waUrl) . ', "_blank", "noopener,noreferrer");');
-
-                        Notification::make()
-                            ->title(__('Link WhatsApp hasil seleksi siap'))
-                            ->actions([
-                                Action::make('openWa')
-                                    ->label(__('Buka WhatsApp'))
-                                    ->url($waUrl, shouldOpenInNewTab: true),
-                            ])
-                            ->success()
-                            ->send();
                     }),
                 EditAction::make(),
                 DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
+                    BulkAction::make('broadcastEmail')
+                        ->label(__('Broadcast Email'))
+                        ->icon('heroicon-o-megaphone')
+                        ->color('info')
+                        ->modalHeading(__('Broadcast Email ke Pelamar Terpilih'))
+                        ->modalDescription(__('Gunakan variabel {nama}, {posisi}, {kode_registrasi}, atau {catatan} agar setiap pelamar menerima email yang terpersonalisasi.'))
+                        ->form([
+                            Select::make('template')
+                                ->label(__('Template Email'))
+                                ->options(CandidateEmailService::lamaranTemplateOptions())
+                                ->default('custom')
+                                ->live()
+                                ->afterStateUpdated(function ($state, Set $set, $get): void {
+                                    $tokenId = $get('ujian_token_id');
+                                    $token = $tokenId ? UjianToken::with('ujian')->find($tokenId) : null;
+                                    $tpl = CandidateEmailService::templateContent((string) $state, $token);
+                                    $set('subject', $tpl['subject']);
+                                    $set('message', $tpl['body']);
+                                })
+                                ->required(),
+                            Select::make('ujian_token_id')
+                                ->label(__('Token Psikotes (Opsional)'))
+                                ->options(fn () => UjianToken::query()
+                                    ->with('ujian')
+                                    ->where('is_active', true)
+                                    ->orderByDesc('id')
+                                    ->get()
+                                    ->filter(fn (UjianToken $t): bool => $t->isValidNow())
+                                    ->mapWithKeys(fn (UjianToken $t): array => [
+                                        $t->id => "{$t->token} — " . ($t->ujian?->nama_ujian ?? 'Psikotes Online'),
+                                    ])
+                                    ->all())
+                                ->searchable()
+                                ->preload()
+                                ->visible(fn ($get): bool => $get('template') === 'psikotes')
+                                ->live()
+                                ->afterStateUpdated(function ($state, Set $set): void {
+                                    $token = $state ? UjianToken::with('ujian')->find($state) : null;
+                                    $tpl = CandidateEmailService::templateContent('psikotes', $token);
+                                    $set('subject', $tpl['subject']);
+                                    $set('message', $tpl['body']);
+                                }),
+                            TextInput::make('subject')
+                                ->label(__('Subjek Email'))
+                                ->default(fn (): string => CandidateEmailService::templateContent('custom')['subject'])
+                                ->maxLength(200)
+                                ->required(),
+                            Textarea::make('message')
+                                ->label(__('Isi Pesan Email'))
+                                ->default(fn (): string => CandidateEmailService::templateContent('custom')['body'])
+                                ->helperText(__('Placeholder tersedia: {nama}, {posisi}, {kode_registrasi}, {catatan}'))
+                                ->rows(9)
+                                ->required(),
+                        ])
+                        ->action(function (Collection $records, array $data): void {
+                            $summary = app(CandidateEmailService::class)->sendBroadcast(
+                                records: $records,
+                                resolver: fn (Lamaran $r): array => [
+                                    'email' => $r->email,
+                                    'name' => (string) ($r->nama_lengkap ?: 'Kandidat'),
+                                    'vars' => CandidateEmailService::lamaranPlaceholders($r),
+                                ],
+                                subjectTemplate: (string) $data['subject'],
+                                bodyTemplate: (string) $data['message'],
+                                event: 'lamaran_broadcast_' . ($data['template'] ?? 'custom'),
+                            );
+
+                            $notif = Notification::make()
+                                ->title(__('Broadcast Email Selesai'))
+                                ->body(__('Terkirim: :sent | Dilewati (tanpa email): :skipped | Gagal: :failed', [
+                                    'sent' => $summary['sent'],
+                                    'skipped' => $summary['skipped'],
+                                    'failed' => $summary['failed'],
+                                ]));
+
+                            if ($summary['failed'] > 0 && $summary['sent'] === 0) {
+                                $notif->danger()->send();
+                            } elseif ($summary['failed'] > 0) {
+                                $notif->warning()->send();
+                            } else {
+                                $notif->success()->send();
+                            }
+                        })
+                        ->deselectRecordsAfterCompletion(),
                     BulkAction::make('bulkUpdateStatus')
                         ->label(__('Ubah Status Terpilih'))
                         ->icon('heroicon-o-arrow-path')
@@ -520,66 +524,5 @@ class LamaransTable
         }
 
         return false;
-    }
-
-    protected static function buildPsikotesMessage(Lamaran $record, ?UjianToken $token): string
-    {
-        $posisi = $record->posisi ?: ($record->lowongan?->judul ?? '-');
-        $tokenCode = $token?->token ?? '[PILIH_TOKEN]';
-        $ujianName = $token?->ujian?->nama_ujian ?? 'Psikotes Online';
-
-        return "Halo {$record->nama_lengkap},\n\n"
-            . "Selamat! Lamaran Anda untuk posisi {$posisi} ({$record->kode_registrasi}) di PT Donlim Technology Indonesia telah lolos ke tahap Psikotes Online.\n\n"
-            . "Silakan login ke Portal Kandidat dan masukkan token berikut untuk memulai tes:\n"
-            . "Token Ujian: {$tokenCode}\n"
-            . "Materi Ujian: {$ujianName}\n\n"
-            . "Terima kasih.\nTim HR PT Donlim Technology Indonesia";
-    }
-
-    protected static function buildInterviewMessage(Lamaran $record): string
-    {
-        $posisi = $record->posisi ?: ($record->lowongan?->judul ?? '-');
-        $catatan = filled($record->catatan_hr) ? "\nJadwal / Catatan HR: {$record->catatan_hr}\n" : "\nJadwal Interview: [ISI_TANGGAL_DAN_JAM]\nLokasi: PT Donlim Technology Indonesia\n";
-
-        return "Halo {$record->nama_lengkap},\n\n"
-            . "Selamat! Lamaran Anda untuk posisi {$posisi} ({$record->kode_registrasi}) di PT Donlim Technology Indonesia telah lolos ke tahap Interview.\n"
-            . $catatan
-            . "\nMohon konfirmasi kehadiran Anda melalui balasan pesan ini. Terima kasih.\n\n"
-            . 'Tim HR PT Donlim Technology Indonesia';
-    }
-
-    protected static function buildMcuMessage(Lamaran $record): string
-    {
-        $posisi = $record->posisi ?: ($record->lowongan?->judul ?? '-');
-        $catatan = filled($record->catatan_hr)
-            ? "\nJadwal / Catatan HR: {$record->catatan_hr}\n"
-            : "\nJadwal MCU: [ISI_TANGGAL_DAN_JAM]\nLokasi Klinik: [ISI_LOKASI_MCU]\n";
-
-        return "Halo {$record->nama_lengkap},\n\n"
-            . "Selamat! Lamaran Anda untuk posisi {$posisi} ({$record->kode_registrasi}) di PT Donlim Technology Indonesia telah lolos ke tahap Pemberkasan & Medical Check-Up (MCU).\n"
-            . $catatan
-            . "\nMohon segera melengkapi dokumen pemberkasan melalui Portal Kandidat dan hadir sesuai jadwal MCU. Terima kasih.\n\n"
-            . 'Tim HR PT Donlim Technology Indonesia';
-    }
-
-    protected static function buildResultMessage(Lamaran $record): string
-    {
-        $posisi = $record->posisi ?: ($record->lowongan?->judul ?? '-');
-        $catatan = filled($record->catatan_hr) ? "\nCatatan HR: {$record->catatan_hr}\n" : '';
-
-        if ($record->status === 'accepted') {
-            return "Halo {$record->nama_lengkap},\n\n"
-                . "Selamat! Anda dinyatakan DITERIMA untuk posisi {$posisi} ({$record->kode_registrasi}) di PT Donlim Technology Indonesia.\n"
-                . $catatan
-                . "\nTim HR kami akan segera menghubungi Anda terkait jadwal onboarding. Terima kasih.\n\n"
-                . 'Tim HR PT Donlim Technology Indonesia';
-        }
-
-        return "Halo {$record->nama_lengkap},\n\n"
-            . "Terima kasih telah mengikuti proses rekrutmen untuk posisi {$posisi} ({$record->kode_registrasi}) di PT Donlim Technology Indonesia.\n"
-            . "Setelah melalui tahap evaluasi, saat ini kami belum dapat melanjutkan lamaran Anda ke tahap berikutnya.\n"
-            . $catatan
-            . "\nSemoga sukses di kesempatan berikutnya. Terima kasih.\n\n"
-            . 'Tim HR PT Donlim Technology Indonesia';
     }
 }
