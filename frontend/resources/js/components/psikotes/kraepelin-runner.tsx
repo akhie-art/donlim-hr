@@ -37,14 +37,30 @@ function generateGrid(cols: number, rows: number): number[][] {
     );
 }
 
+export interface KraepelinResultPayload {
+    total_dijawab: number;
+    total_benar: number;
+    total_salah: number;
+    akurasi: number;
+    rata_rata_per_kolom: number;
+    per_kolom: Array<{
+        kolom: number;
+        dijawab: number;
+        benar: number;
+        salah: number;
+    }>;
+}
+
 export function KraepelinRunner({
     ujian,
     token,
     inPortal = false,
+    onComplete,
 }: {
     ujian: KraepelinUjianProps;
     token: string;
     inPortal?: boolean;
+    onComplete?: (result: KraepelinResultPayload) => void;
 }) {
     const cfg: KraepelinConfig = {
         jumlah_kolom: ujian.kraepelin_config?.jumlah_kolom ?? 40,
@@ -125,6 +141,22 @@ export function KraepelinRunner({
                 ? Math.round((totalBenar / totalDijawab) * 10000) / 100
                 : 0;
 
+        const resultPayload: KraepelinResultPayload = {
+            total_dijawab: totalDijawab,
+            total_benar: totalBenar,
+            total_salah: totalSalah,
+            akurasi,
+            rata_rata_per_kolom:
+                Math.round((totalDijawab / totalCols) * 100) / 100,
+            per_kolom: perKolom,
+        };
+
+        if (onComplete) {
+            setSubmitting(false);
+            onComplete(resultPayload);
+            return;
+        }
+
         router.post(
             '/psikotes/submit',
             {
@@ -141,15 +173,7 @@ export function KraepelinRunner({
                 nama_ujian: ujian.nama_ujian,
                 total_soal: totalCols * pairsPerCol,
                 jawaban: {},
-                kraepelin_result: {
-                    total_dijawab: totalDijawab,
-                    total_benar: totalBenar,
-                    total_salah: totalSalah,
-                    akurasi,
-                    rata_rata_per_kolom:
-                        Math.round((totalDijawab / totalCols) * 100) / 100,
-                    per_kolom: perKolom,
-                },
+                kraepelin_result: resultPayload,
             },
             {
                 onFinish: () => setSubmitting(false),
@@ -157,6 +181,7 @@ export function KraepelinRunner({
         );
     }, [
         grid,
+        onComplete,
         pairsPerCol,
         token,
         totalCols,

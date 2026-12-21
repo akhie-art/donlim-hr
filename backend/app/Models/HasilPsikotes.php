@@ -28,6 +28,8 @@ class HasilPsikotes extends Model
         'status',
         'catatan_hr',
         'kraepelin_summary',
+        'hasil_disc',
+        'hasil_grafis',
         'detail_jawaban',
         'waktu_selesai',
     ];
@@ -37,6 +39,8 @@ class HasilPsikotes extends Model
         'nilai_manual' => 'decimal:2',
         'nilai' => 'decimal:2',
         'kraepelin_summary' => 'array',
+        'hasil_disc' => 'array',
+        'hasil_grafis' => 'array',
         'detail_jawaban' => 'array',
         'waktu_selesai' => 'datetime',
     ];
@@ -81,36 +85,50 @@ class HasilPsikotes extends Model
      */
     public static function evaluateAnswers(Psikotes $psikotes, array $jawaban, ?array $kraepelinResult = null): array
     {
-        if ($psikotes->tipe_ujian === Ujian::TIPE_KRAEPELIN && $kraepelinResult !== null) {
-            $terjawab = (int) ($kraepelinResult['total_dijawab'] ?? 0);
+        $activeModules = method_exists($psikotes, 'activeModules')
+            ? $psikotes->activeModules()
+            : [$psikotes->tipe_ujian ?? Ujian::TIPE_STANDAR];
+
+        $hasKraepelin = $kraepelinResult !== null && ($psikotes->tipe_ujian === Ujian::TIPE_KRAEPELIN || in_array(Ujian::TIPE_KRAEPELIN, $activeModules, true));
+        $kraepelinSummary = null;
+        $kraepelinScore = null;
+        $kraepelinTerjawab = 0;
+        $catatanAuto = null;
+
+        if ($hasKraepelin) {
+            $kraepelinTerjawab = (int) ($kraepelinResult['total_dijawab'] ?? 0);
             $benar = (int) ($kraepelinResult['total_benar'] ?? 0);
             $salah = (int) ($kraepelinResult['total_salah'] ?? 0);
-            $akurasi = $terjawab > 0
-                ? round(($benar / $terjawab) * 100, 2)
+            $akurasi = $kraepelinTerjawab > 0
+                ? round(($benar / $kraepelinTerjawab) * 100, 2)
                 : round((float) ($kraepelinResult['akurasi'] ?? 0), 2);
             $akurasi = min(100.0, max(0.0, $akurasi));
             $rata = round((float) ($kraepelinResult['rata_rata_per_kolom'] ?? 0), 2);
 
-            $summary = [
-                'total_dijawab' => $terjawab,
+            $kraepelinSummary = [
+                'total_dijawab' => $kraepelinTerjawab,
                 'total_benar' => $benar,
                 'total_salah' => $salah,
                 'akurasi' => $akurasi,
                 'rata_rata_per_kolom' => $rata,
                 'per_kolom' => is_array($kraepelinResult['per_kolom'] ?? null) ? $kraepelinResult['per_kolom'] : [],
             ];
+            $kraepelinScore = $akurasi;
+            $catatanAuto = "Kraepelin: Dijawab {$kraepelinTerjawab}, Benar {$benar}, Salah {$salah}, Akurasi {$akurasi}%, Rata-rata {$rata}/kolom.";
 
-            return [
-                'nilai_otomatis' => $akurasi,
-                'nilai_manual' => 0.0,
-                'nilai' => $akurasi,
-                'status' => self::resolveStatusFromScore($akurasi, false),
-                'terjawab' => $terjawab,
-                'has_manual' => false,
-                'kraepelin_summary' => $summary,
-                'detail_jawaban' => [],
-                'catatan_auto' => "Kraepelin: Dijawab {$terjawab}, Benar {$benar}, Salah {$salah}, Akurasi {$akurasi}%, Rata-rata {$rata}/kolom.",
-            ];
+            if (! in_array(Ujian::TIPE_STANDAR, $activeModules, true) && empty($psikotes->butir_soal)) {
+                return [
+                    'nilai_otomatis' => $akurasi,
+                    'nilai_manual' => 0.0,
+                    'nilai' => $akurasi,
+                    'status' => self::resolveStatusFromScore($akurasi, false),
+                    'terjawab' => $kraepelinTerjawab,
+                    'has_manual' => false,
+                    'kraepelin_summary' => $kraepelinSummary,
+                    'detail_jawaban' => [],
+                    'catatan_auto' => $catatanAuto,
+                ];
+            }
         }
 
         $butirSoals = is_array($psikotes->butir_soal) ? array_values($psikotes->butir_soal) : [];
@@ -189,20 +207,28 @@ class HasilPsikotes extends Model
             ];
         }
 
-        $nilaiOtomatis = $totalBobot > 0
+        $standarScore = $totalBobot > 0
             ? min(100.0, round(($skorAutoMentah / $totalBobot) * 100, 2))
             : 0.0;
+
+        if ($kraepelinScore !== null && $totalBobot > 0) {
+            $nilaiOtomatis = round(($standarScore + $kraepelinScore) / 2, 2);
+        } elseif ($kraepelinScore !== null) {
+            $nilaiOtomatis = $kraepelinScore;
+        } else {
+            $nilaiOtomatis = $standarScore;
+        }
 
         return [
             'nilai_otomatis' => $nilaiOtomatis,
             'nilai_manual' => 0.0,
             'nilai' => $nilaiOtomatis,
             'status' => self::resolveStatusFromScore($nilaiOtomatis, $hasManual),
-            'terjawab' => $terjawab,
+            'terjawab' => $terjawab + $kraepelinTerjawab,
             'has_manual' => $hasManual,
-            'kraepelin_summary' => null,
+            'kraepelin_summary' => $kraepelinSummary,
             'detail_jawaban' => $detailJawaban,
-            'catatan_auto' => null,
+            'catatan_auto' => $catatanAuto,
         ];
     }
 

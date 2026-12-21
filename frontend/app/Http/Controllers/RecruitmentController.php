@@ -252,6 +252,8 @@ class RecruitmentController extends Controller
             'total_soal' => ['required', 'integer', 'min:0'],
             'jawaban' => ['nullable', 'array'],
             'kraepelin_result' => ['nullable', 'array'],
+            'disc_result' => ['nullable', 'array'],
+            'grafis_result' => ['nullable', 'array'],
         ]);
 
         $portalCandidate = $request->session()->get(CandidatePortalController::SESSION_KEY);
@@ -276,6 +278,8 @@ class RecruitmentController extends Controller
             'waktu_mulai' => $waktuMulai,
             'jawaban' => $jawaban,
             'kraepelin_result' => $kraepelinResult,
+            'disc_result' => is_array($validated['disc_result'] ?? null) ? $validated['disc_result'] : null,
+            'grafis_result' => is_array($validated['grafis_result'] ?? null) ? $validated['grafis_result'] : null,
         ];
 
         if (($validated['source_type'] ?? null) === 'psikotes' || ! empty($validated['psikotes_id'])) {

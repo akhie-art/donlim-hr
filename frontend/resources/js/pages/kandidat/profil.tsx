@@ -8,6 +8,7 @@ import {
     FileText,
     FileUp,
     Loader2,
+    Lock,
     Save,
     X,
 } from 'lucide-react';
@@ -740,19 +741,28 @@ function ProfilContent({
                         <div>
                             <Label
                                 htmlFor="prof-name"
-                                className="text-xs font-semibold text-slate-700"
+                                className="flex items-center gap-1.5 text-xs font-semibold text-slate-700"
                             >
                                 {isZh ? '姓名' : 'Nama Lengkap'}
+                                <Lock className="size-3 text-slate-400" />
                             </Label>
                             <Input
                                 id="prof-name"
                                 value={form.data.name}
-                                onChange={(e) =>
-                                    form.setData('name', e.target.value)
-                                }
-                                className={`mt-1.5 h-10 rounded-xl ${GLASS_INPUT}`}
+                                readOnly={Boolean(candidate.name)}
+                                disabled={Boolean(candidate.name)}
+                                className={`mt-1.5 h-10 rounded-xl ${GLASS_INPUT} ${
+                                    candidate.name
+                                        ? 'cursor-not-allowed bg-slate-100/90 text-slate-600 opacity-90'
+                                        : ''
+                                }`}
                                 required
                             />
+                            <p className="mt-1 text-[11px] text-slate-400">
+                                {isZh
+                                    ? '身份信息已锁定，如需修改请联系 HR。'
+                                    : 'Terkunci untuk mencegah penyalahgunaan identitas.'}
+                            </p>
                             {form.errors.name && (
                                 <p className="mt-1 text-xs text-red-600">
                                     {form.errors.name}
@@ -761,27 +771,63 @@ function ProfilContent({
                         </div>
                         <div>
                             <Label
+                                htmlFor="prof-email"
+                                className="flex items-center gap-1.5 text-xs font-semibold text-slate-700"
+                            >
+                                {isZh ? '电子邮箱' : 'Email'}
+                                <Lock className="size-3 text-slate-400" />
+                            </Label>
+                            <Input
+                                id="prof-email"
+                                type="email"
+                                value={candidate.email ?? ''}
+                                readOnly
+                                disabled
+                                className={`mt-1.5 h-10 cursor-not-allowed rounded-xl bg-slate-100/90 text-slate-600 opacity-90 ${GLASS_INPUT}`}
+                            />
+                            <p className="mt-1 text-[11px] text-slate-400">
+                                {isZh
+                                    ? '已验证邮箱不可更改。'
+                                    : 'Email akun terverifikasi tidak dapat diubah.'}
+                            </p>
+                        </div>
+                        <div>
+                            <Label
                                 htmlFor="prof-nik"
-                                className="text-xs font-semibold text-slate-700"
+                                className="flex items-center gap-1.5 text-xs font-semibold text-slate-700"
                             >
                                 {isZh
                                     ? '身份证号 (NIK 16 位)'
                                     : 'NIK KTP (16 Digit)'}
+                                <Lock className="size-3 text-slate-400" />
                             </Label>
                             <Input
                                 id="prof-nik"
                                 inputMode="numeric"
                                 maxLength={16}
                                 value={form.data.nik}
-                                onChange={(e) =>
-                                    form.setData(
-                                        'nik',
-                                        e.target.value.replace(/\D/g, ''),
-                                    )
-                                }
-                                className={`mt-1.5 h-10 rounded-xl font-mono ${GLASS_INPUT}`}
+                                readOnly={/^\d{16}$/.test(candidate.nik ?? '')}
+                                disabled={/^\d{16}$/.test(candidate.nik ?? '')}
+                                onChange={(e) => {
+                                    if (!/^\d{16}$/.test(candidate.nik ?? '')) {
+                                        form.setData(
+                                            'nik',
+                                            e.target.value.replace(/\D/g, ''),
+                                        );
+                                    }
+                                }}
+                                className={`mt-1.5 h-10 rounded-xl font-mono ${GLASS_INPUT} ${
+                                    /^\d{16}$/.test(candidate.nik ?? '')
+                                        ? 'cursor-not-allowed bg-slate-100/90 text-slate-600 opacity-90'
+                                        : ''
+                                }`}
                                 required
                             />
+                            <p className="mt-1 text-[11px] text-slate-400">
+                                {isZh
+                                    ? 'NIK 已锁定，不可更改。'
+                                    : 'NIK KTP terkunci dan tidak dapat diubah.'}
+                            </p>
                             {form.errors.nik && (
                                 <p className="mt-1 text-xs text-red-600">
                                     {form.errors.nik}

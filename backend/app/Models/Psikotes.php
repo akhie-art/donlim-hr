@@ -16,19 +16,36 @@ class Psikotes extends Model
     protected $fillable = [
         'nama_ujian',
         'tipe_ujian',
+        'modules',
         'durasi_menit',
         'jenis',
         'departemen_id',
+        'posisi',
         'karyawan_id',
         'kraepelin_config',
+        'paket_config',
         'butir_soal',
     ];
 
     protected $casts = [
         'durasi_menit' => 'integer',
+        'modules' => 'array',
         'kraepelin_config' => 'array',
+        'paket_config' => 'array',
         'butir_soal' => 'array',
     ];
+
+    /**
+     * @return list<string>
+     */
+    public function activeModules(): array
+    {
+        if (is_array($this->modules) && count($this->modules) > 0) {
+            return array_values($this->modules);
+        }
+
+        return [$this->tipe_ujian ?: 'standar'];
+    }
 
     public function departemen(): BelongsTo
     {

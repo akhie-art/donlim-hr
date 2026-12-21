@@ -111,6 +111,8 @@ Route::middleware('auth:web')->prefix('admin/ujians-builder')->name('admin.ujian
 
 // Endpoint React Psikotes Builder (Tabel psikotes terpisah)
 Route::middleware('auth:web')->prefix('admin/psikotes-builder')->name('admin.psikotes-builder.')->group(function () {
+    Route::get('/templates', [PsikotesBuilderController::class, 'templates'])->name('templates');
+    Route::post('/import-excel', [PsikotesBuilderController::class, 'importExcel'])->name('import-excel');
     Route::post('/', [PsikotesBuilderController::class, 'store'])->name('store');
     Route::put('/{psikotes}', [PsikotesBuilderController::class, 'update'])->name('update');
 });

@@ -150,10 +150,109 @@ class HasilPsikotesResource extends Resource
         return null;
     }
 
+    protected static function renderDiscHtml(HasilPsikotes $record): ?HtmlString
+    {
+        $disc = $record->hasil_disc;
+        if (! is_array($disc) || $disc === []) {
+            return null;
+        }
+
+        $scores = is_array($disc['scores'] ?? null) ? $disc['scores'] : [];
+        $dominant = (string) ($disc['dominant'] ?? '-');
+        $mode = (string) ($disc['mode'] ?? 'most_least');
+
+        $dims = [
+            'D' => ['Dominance', '#dc2626', '#fef2f2'],
+            'I' => ['Influence', '#d97706', '#fffbeb'],
+            'S' => ['Steadiness', '#16a34a', '#f0fdf4'],
+            'C' => ['Compliance', '#2563eb', '#eff6ff'],
+        ];
+
+        $html = '<div style="margin-bottom:8px;font-size:12px;color:#475569;">'
+            .'<strong>Mode:</strong> '.e($mode === 'likert' ? 'Likert (24 Pernyataan)' : 'Most / Least (10 Baris)')
+            .' &nbsp;·&nbsp; <strong>Profil Dominan:</strong> <span style="font-weight:700;color:#0f172a;">'.e($dominant).'</span>'
+            .'</div>';
+        $html .= '<div style="display:grid;grid-template-columns:repeat(4,minmax(80px,1fr));gap:8px;">';
+        foreach ($dims as $key => [$label, $fg, $bg]) {
+            $val = $scores[$key] ?? 0;
+            $html .= '<div style="padding:8px 10px;border-radius:8px;border:1px solid #e2e8f0;background:'.$bg.';">'
+                .'<div style="font-size:11px;color:#64748b;font-weight:600;">'.e($key.' — '.$label).'</div>'
+                .'<div style="font-size:18px;font-weight:700;color:'.$fg.';margin-top:2px;">'.e((string) $val).'</div>'
+                .'</div>';
+        }
+        $html .= '</div>';
+
+        return new HtmlString($html);
+    }
+
+    protected static function renderGrafisHtml(HasilPsikotes $record): ?HtmlString
+    {
+        $grafis = $record->hasil_grafis;
+        if (! is_array($grafis) || $grafis === []) {
+            return null;
+        }
+
+        $img = (string) ($grafis['image_data'] ?? '');
+        $profile = is_array($grafis['profile'] ?? null) ? $grafis['profile'] : [];
+        $fields = [
+            'nama_tokoh' => 'Nama Tokoh',
+            'jenis_kelamin' => 'Jenis Kelamin',
+            'usia' => 'Usia',
+            'pekerjaan' => 'Pekerjaan',
+            'hobi' => 'Hobi',
+            'cita_cita' => 'Cita-cita',
+            'kelebihan' => 'Kelebihan',
+            'kekurangan' => 'Kekurangan',
+        ];
+
+        $html = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;">';
+        $html .= '<div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px;background:#ffffff;text-align:center;">';
+        if (str_starts_with($img, 'data:image/')) {
+            $html .= '<img src="'.e($img).'" alt="Gambar DAP" style="max-width:100%;max-height:340px;margin:0 auto;border-radius:6px;" />';
+        } else {
+            $html .= '<div style="padding:32px;color:#94a3b8;font-size:12px;">Tidak ada gambar</div>';
+        }
+        $html .= '</div>';
+
+        $html .= '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">';
+        foreach ($fields as $key => $label) {
+            $val = trim((string) ($profile[$key] ?? ''));
+            $html .= '<div style="padding:8px 10px;border-radius:8px;border:1px solid #e2e8f0;background:#f8fafc;">'
+                .'<div style="font-size:11px;color:#64748b;font-weight:600;">'.e($label).'</div>'
+                .'<div style="font-size:13px;color:#0f172a;margin-top:2px;">'.e($val !== '' ? $val : '-').'</div>'
+                .'</div>';
+        }
+        $html .= '</div></div>';
+
+        return new HtmlString($html);
+    }
+
     public static function form(Schema $schema): Schema
     {
         return $schema
             ->components([
+                Section::make(fn () => __('Ringkasan Hasil Modul Psikotes'))
+                    ->icon('heroicon-o-chart-bar')
+                    ->visible(fn (?HasilPsikotes $record): bool => $record !== null && (
+                        (is_array($record->kraepelin_summary) && $record->kraepelin_summary !== [])
+                        || (is_array($record->detail_jawaban) && $record->detail_jawaban !== [])
+                        || (is_array($record->hasil_disc) && $record->hasil_disc !== [])
+                        || (is_array($record->hasil_grafis) && $record->hasil_grafis !== [])
+                    ))
+                    ->schema([
+                        Placeholder::make('summary_auto')
+                            ->label(fn () => __('Ringkasan Objektif & Kraepelin'))
+                            ->visible(fn (?HasilPsikotes $record): bool => $record !== null && self::renderSummaryHtml($record) !== null)
+                            ->content(fn (?HasilPsikotes $record): ?HtmlString => $record ? self::renderSummaryHtml($record) : null),
+                        Placeholder::make('summary_disc')
+                            ->label(fn () => __('Profil Kepribadian DISC'))
+                            ->visible(fn (?HasilPsikotes $record): bool => $record !== null && self::renderDiscHtml($record) !== null)
+                            ->content(fn (?HasilPsikotes $record): ?HtmlString => $record ? self::renderDiscHtml($record) : null),
+                        Placeholder::make('summary_grafis')
+                            ->label(fn () => __('Tes Grafis (Draw A Person / DAP)'))
+                            ->visible(fn (?HasilPsikotes $record): bool => $record !== null && self::renderGrafisHtml($record) !== null)
+                            ->content(fn (?HasilPsikotes $record): ?HtmlString => $record ? self::renderGrafisHtml($record) : null),
+                    ]),
                 Section::make(fn () => __('Penilaian Psikotes'))
                     ->icon('heroicon-o-clipboard-document-check')
                     ->columns(2)

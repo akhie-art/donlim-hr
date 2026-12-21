@@ -8,15 +8,20 @@ import {
     Check,
     CheckCircle2,
     Copy,
+    Download,
     Eye,
+    FileSpreadsheet,
     FileText,
     Grid3X3,
+    Layers,
     Loader2,
     PenLine,
     Plus,
     Save,
     Scale,
     Trash2,
+    Upload,
+    UserCheck,
     X,
 } from 'lucide-react';
 import BankSoalModal from './BankSoalModal';
@@ -35,6 +40,49 @@ const DEFAULT_KRAEPELIN = {
     detik_per_kolom: 15,
     arah: 'bawah_ke_atas',
 };
+
+const DEFAULT_PAKET_CONFIG = {
+    disc: {
+        mode: 'most_least',
+        durasi_menit: 10,
+    },
+    grafis: {
+        durasi_menit: 10,
+        instruksi:
+            'Gambarlah sosok manusia secara utuh (Draw A Person / DAP), lalu lengkapi profil karakter tokoh tersebut.',
+    },
+};
+
+const PSIKOTES_MODULE_CARDS = [
+    {
+        id: 'standar',
+        title: 'Soal Standar / Logika',
+        desc: 'Pilihan Ganda, PG Kompleks, Benar/Salah, dan Uraian — mendukung impor dari Bank Soal.',
+        color: 'blue',
+        Icon: FileText,
+    },
+    {
+        id: 'disc',
+        title: 'Tes Kepribadian (DISC)',
+        desc: 'Pemetaan profil D/I/S/C (10 baris Most/Least atau 24 pernyataan Likert).',
+        color: 'amber',
+        Icon: UserCheck,
+    },
+    {
+        id: 'grafis',
+        title: 'Tes Grafis (DAP)',
+        desc: 'Kanvas gambar manusia (Draw A Person) + 8 isian profil karakter tokoh.',
+        color: 'emerald',
+        Icon: PenLine,
+    },
+    {
+        id: 'kraepelin',
+        title: 'Psikotes Kraepelin',
+        desc: 'Tes kecepatan, ketelitian, konsistensi & ketahanan dengan deret kolom angka berwaktu.',
+        color: 'purple',
+        Icon: Grid3X3,
+    },
+];
 
 function createBlankQuestion(defaultBobot = 10) {
     return {
@@ -80,17 +128,42 @@ function normalizeInitialQuestions(list) {
 
 export default function UjianBuilderApp({
     mode = 'create',
+    builderKind = 'ujian',
     canCreateKraepelin = true,
     initialUjian = null,
     departemens = [],
+    posisis = [],
     karyawans = [],
     endpoints = {},
     csrfToken = '',
 }) {
+    const isPsikotes = builderKind === 'psikotes';
+    const initialModules = useMemo(() => {
+        if (
+            Array.isArray(initialUjian?.modules) &&
+            initialUjian.modules.length > 0
+        ) {
+            return initialUjian.modules;
+        }
+        const t = initialUjian?.tipe_ujian ?? 'standar';
+        return t === 'paket' ? ['standar'] : [t];
+    }, [initialUjian]);
+
     const [namaUjian, setNamaUjian] = useState(initialUjian?.nama_ujian ?? '');
     const [tipeUjian, setTipeUjian] = useState(
         initialUjian?.tipe_ujian ?? 'standar',
     );
+    const [selectedModules, setSelectedModules] = useState(initialModules);
+    const [paketConfig, setPaketConfig] = useState(() => ({
+        disc: {
+            ...DEFAULT_PAKET_CONFIG.disc,
+            ...(initialUjian?.paket_config?.disc ?? {}),
+        },
+        grafis: {
+            ...DEFAULT_PAKET_CONFIG.grafis,
+            ...(initialUjian?.paket_config?.grafis ?? {}),
+        },
+    }));
     const [durasiMenit, setDurasiMenit] = useState(
         Number(initialUjian?.durasi_menit ?? 60),
     );
@@ -98,6 +171,7 @@ export default function UjianBuilderApp({
     const [departemenId, setDepartemenId] = useState(
         initialUjian?.departemen_id ? String(initialUjian.departemen_id) : '',
     );
+    const [posisi, setPosisi] = useState(initialUjian?.posisi ?? '');
     const [karyawanId, setKaryawanId] = useState(
         initialUjian?.karyawan_id ? String(initialUjian.karyawan_id) : '',
     );
@@ -108,8 +182,23 @@ export default function UjianBuilderApp({
     const [questions, setQuestions] = useState(() =>
         normalizeInitialQuestions(initialUjian?.butir_soal ?? []),
     );
+    const isMultiModule = isPsikotes && selectedModules.length > 1;
+    const getTesLabel = (modId) => {
+        const idx = selectedModules.indexOf(modId);
+        return idx >= 0 ? `Tes ${idx + 1}` : '';
+    };
+    const tesNumberLabel = (modId, title) =>
+        isMultiModule ? `${getTesLabel(modId)} — ${title}` : title;
+
     const [previewMode, setPreviewMode] = useState(false);
     const [bankModalOpen, setBankModalOpen] = useState(false);
+    const [templateModalOpen, setTemplateModalOpen] = useState(false);
+    const [psikotesTemplates, setPsikotesTemplates] = useState([]);
+    const [loadingTemplates, setLoadingTemplates] = useState(false);
+    const [importModalOpen, setImportModalOpen] = useState(false);
+    const [importFile, setImportFile] = useState(null);
+    const [importingExcel, setImportingExcel] = useState(false);
+    const [importError, setImportError] = useState('');
     const [saving, setSaving] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
     const [savedToast, setSavedToast] = useState('');
@@ -193,6 +282,76 @@ export default function UjianBuilderApp({
         setQuestions((prev) => [...prev, ...imported]);
     };
 
+    const openTemplateModal = async () => {
+        setTemplateModalOpen(true);
+        if (psikotesTemplates.length > 0 || !endpoints.templatesUrl) return;
+        setLoadingTemplates(true);
+        try {
+            const res = await fetch(endpoints.templatesUrl, {
+                headers: { Accept: 'application/json' },
+            });
+            const json = await res.json();
+            setPsikotesTemplates(Array.isArray(json.data) ? json.data : []);
+        } catch {
+            setPsikotesTemplates([]);
+        } finally {
+            setLoadingTemplates(false);
+        }
+    };
+
+    const handleApplyPsikotesTemplate = (tpl) => {
+        const imported = normalizeInitialQuestions(tpl.butir_soal ?? []);
+        setQuestions((prev) => [...prev, ...imported]);
+        if (!namaUjian.trim()) {
+            setNamaUjian(tpl.nama);
+        }
+        setTemplateModalOpen(false);
+    };
+
+    const handleImportExcelSubmit = async (e) => {
+        e.preventDefault();
+        if (!importFile || !endpoints.importExcelUrl) return;
+        setImportError('');
+        setImportingExcel(true);
+        try {
+            const fd = new FormData();
+            fd.append('file', importFile);
+            const res = await fetch(endpoints.importExcelUrl, {
+                method: 'POST',
+                headers: {
+                    Accept: 'application/json',
+                    'X-CSRF-TOKEN': csrfToken,
+                },
+                body: fd,
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                throw new Error(
+                    data.message || 'Gagal mengimpor file Excel soal.',
+                );
+            }
+            const imported = normalizeInitialQuestions(data.items ?? []);
+            if (imported.length === 0) {
+                setImportError(
+                    data.errors?.[0] ||
+                        'Tidak ada butir soal valid yang ditemukan pada file.',
+                );
+                return;
+            }
+            setQuestions((prev) => [...prev, ...imported]);
+            setSavedToast(
+                `Berhasil mengimpor ${imported.length} soal dari Excel.` +
+                    (data.skipped ? ` (${data.skipped} baris dilewati)` : ''),
+            );
+            setImportModalOpen(false);
+            setImportFile(null);
+        } catch (err) {
+            setImportError(err.message || 'Terjadi kesalahan saat import.');
+        } finally {
+            setImportingExcel(false);
+        }
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         setErrorMessage('');
@@ -202,20 +361,33 @@ export default function UjianBuilderApp({
             setErrorMessage('Nama ujian wajib diisi.');
             return;
         }
-        if (jenis === 'departemen' && !departemenId) {
+        if (!isPsikotes && jenis === 'departemen' && !departemenId) {
             setErrorMessage(
                 'Pilih departemen terlebih dahulu untuk target Per Departemen.',
             );
             return;
         }
-        if (jenis === 'perorangan' && !karyawanId) {
+        if (!isPsikotes && jenis === 'perorangan' && !karyawanId) {
             setErrorMessage(
                 'Pilih karyawan terlebih dahulu untuk target Perorangan.',
             );
             return;
         }
 
-        if (tipeUjian === 'standar') {
+        const hasStandar = isPsikotes
+            ? selectedModules.includes('standar')
+            : tipeUjian === 'standar';
+        const hasKraepelin = isPsikotes
+            ? selectedModules.includes('kraepelin')
+            : tipeUjian === 'kraepelin';
+
+        if (hasStandar) {
+            if (isPsikotes && questions.length === 0) {
+                setErrorMessage(
+                    'Tambahkan minimal 1 butir soal untuk modul Soal Standar / Logika.',
+                );
+                return;
+            }
             for (let i = 0; i < questions.length; i++) {
                 const q = questions[i];
                 if (!q.pertanyaan.trim()) {
@@ -240,40 +412,73 @@ export default function UjianBuilderApp({
             }
         }
 
+        const effectiveTipe = isPsikotes
+            ? selectedModules.length > 1
+                ? 'paket'
+                : (selectedModules[0] ?? 'standar')
+            : tipeUjian;
+
+        const computedPsikotesDuration =
+            (selectedModules.includes('standar') ? Number(durasiMenit) || 30 : 0) +
+            (selectedModules.includes('disc')
+                ? Number(paketConfig.disc?.durasi_menit) || 10
+                : 0) +
+            (selectedModules.includes('grafis')
+                ? Number(paketConfig.grafis?.durasi_menit) || 10
+                : 0) +
+            (selectedModules.includes('kraepelin')
+                ? kraepelinEstimatedMinutes
+                : 0);
+
         const payload = {
             nama_ujian: namaUjian.trim(),
-            tipe_ujian: tipeUjian,
-            durasi_menit:
-                tipeUjian === 'kraepelin'
-                    ? kraepelinEstimatedMinutes
-                    : Number(durasiMenit) || 60,
-            jenis,
-            departemen_id:
-                jenis === 'departemen' ? Number(departemenId) : null,
-            karyawan_id: jenis === 'perorangan' ? Number(karyawanId) : null,
-            kraepelin_config:
-                tipeUjian === 'kraepelin' ? kraepelinConfig : null,
-            butir_soal:
-                tipeUjian === 'standar'
-                    ? questions.map((q) => ({
-                          soal_id: q.soal_id,
-                          tipe: q.tipe,
-                          bobot: Number(q.bobot) || 10,
-                          kategori: q.kategori.trim() || null,
-                          pertanyaan: q.pertanyaan.trim(),
-                          opsi:
-                              q.tipe === 'pg' || q.tipe === 'pg_kompleks'
-                                  ? q.opsi.map((text) => text.trim())
-                                  : [],
-                          jawaban_index:
-                              q.tipe === 'pg' ? Number(q.jawaban_index) : null,
-                          kunci_ganda:
-                              q.tipe === 'pg_kompleks' ? q.kunci_ganda : [],
-                          jawaban_singkat:
-                              q.tipe === 'bs' ? q.jawaban_singkat : null,
-                          kunci: q.tipe === 'ur' ? q.kunci.trim() : null,
-                      }))
-                    : [],
+            tipe_ujian: effectiveTipe,
+            durasi_menit: isPsikotes
+                ? Math.max(1, computedPsikotesDuration)
+                : tipeUjian === 'kraepelin'
+                  ? kraepelinEstimatedMinutes
+                  : Number(durasiMenit) || 60,
+            jenis: isPsikotes ? 'rekrutmen' : jenis,
+            departemen_id: isPsikotes
+                ? departemenId
+                    ? Number(departemenId)
+                    : null
+                : jenis === 'departemen'
+                  ? Number(departemenId)
+                  : null,
+            karyawan_id: isPsikotes
+                ? null
+                : jenis === 'perorangan'
+                  ? Number(karyawanId)
+                  : null,
+            ...(isPsikotes
+                ? {
+                      posisi: posisi.trim() || null,
+                      modules: selectedModules,
+                      paket_config: paketConfig,
+                  }
+                : {}),
+            kraepelin_config: hasKraepelin ? kraepelinConfig : null,
+            butir_soal: hasStandar
+                ? questions.map((q) => ({
+                      soal_id: q.soal_id,
+                      tipe: q.tipe,
+                      bobot: Number(q.bobot) || 10,
+                      kategori: q.kategori.trim() || null,
+                      pertanyaan: q.pertanyaan.trim(),
+                      opsi:
+                          q.tipe === 'pg' || q.tipe === 'pg_kompleks'
+                              ? q.opsi.map((text) => text.trim())
+                              : [],
+                      jawaban_index:
+                          q.tipe === 'pg' ? Number(q.jawaban_index) : null,
+                      kunci_ganda:
+                          q.tipe === 'pg_kompleks' ? q.kunci_ganda : [],
+                      jawaban_singkat:
+                          q.tipe === 'bs' ? q.jawaban_singkat : null,
+                      kunci: q.tipe === 'ur' ? q.kunci.trim() : null,
+                  }))
+                : [],
         };
 
         setSaving(true);
@@ -428,60 +633,193 @@ export default function UjianBuilderApp({
 
             {/* Section 1: Informasi & Mode Ujian */}
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs dark:border-white/10 dark:bg-gray-900">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                    1. Informasi & Format Ujian
-                </h3>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                        1. Informasi & Format Ujian
+                    </h3>
+                    {isPsikotes && (
+                        <span
+                            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold ${
+                                selectedModules.length > 1
+                                    ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200 dark:bg-indigo-500/15 dark:text-indigo-300'
+                                    : 'bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300'
+                            }`}
+                        >
+                            <Layers className="size-3.5" />
+                            {selectedModules.length > 1
+                                ? `Mode Paket Gabungan (${selectedModules.length} Modul · 1 Token)`
+                                : 'Klik lebih dari 1 modul untuk membuat Paket Gabungan'}
+                        </span>
+                    )}
+                </div>
 
                 {/* Format Switcher */}
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                    <button
-                        type="button"
-                        onClick={() => setTipeUjian('standar')}
-                        className={`flex cursor-pointer items-start gap-3.5 rounded-xl border p-4 text-left transition-all ${
-                            tipeUjian === 'standar'
-                                ? 'border-blue-500 bg-blue-50/70 ring-2 ring-blue-500/15 dark:border-blue-400 dark:bg-blue-500/15'
-                                : 'border-slate-200 hover:border-slate-300 dark:border-white/10 dark:hover:bg-white/5'
-                        }`}
-                    >
-                        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white">
-                            <FileText className="size-5" />
-                        </div>
-                        <div>
-                            <p className="text-sm font-bold text-slate-900 dark:text-white">
-                                Ujian Soal Standar
-                            </p>
-                            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                                Pilihan Ganda, PG Kompleks, Benar/Salah, dan
-                                Uraian — mendukung impor dari Bank Soal.
-                            </p>
-                        </div>
-                    </button>
+                {isPsikotes ? (
+                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                        {PSIKOTES_MODULE_CARDS.map((card) => {
+                            if (card.id === 'kraepelin' && !canCreateKraepelin) {
+                                return null;
+                            }
+                            const active = selectedModules.includes(card.id);
+                            const Icon = card.Icon;
+                            const colorClasses = {
+                                blue: {
+                                    border: 'border-blue-500 bg-blue-50/70 ring-2 ring-blue-500/15 dark:border-blue-400 dark:bg-blue-500/15',
+                                    icon: 'bg-blue-600',
+                                    badge: 'bg-blue-600 text-white',
+                                },
+                                amber: {
+                                    border: 'border-amber-500 bg-amber-50/70 ring-2 ring-amber-500/15 dark:border-amber-400 dark:bg-amber-500/15',
+                                    icon: 'bg-amber-500',
+                                    badge: 'bg-amber-500 text-white',
+                                },
+                                emerald: {
+                                    border: 'border-emerald-500 bg-emerald-50/70 ring-2 ring-emerald-500/15 dark:border-emerald-400 dark:bg-emerald-500/15',
+                                    icon: 'bg-emerald-600',
+                                    badge: 'bg-emerald-600 text-white',
+                                },
+                                purple: {
+                                    border: 'border-purple-500 bg-purple-50/70 ring-2 ring-purple-500/15 dark:border-purple-400 dark:bg-purple-500/15',
+                                    icon: 'bg-purple-600',
+                                    badge: 'bg-purple-600 text-white',
+                                },
+                            }[card.color];
 
-                    {canCreateKraepelin && (
+                            return (
+                                <button
+                                    key={card.id}
+                                    type="button"
+                                    onClick={() => {
+                                        setSelectedModules((prev) => {
+                                            const exists = prev.includes(card.id);
+                                            if (exists) {
+                                                if (prev.length === 1) {
+                                                    return prev;
+                                                }
+                                                const next = prev.filter(
+                                                    (m) => m !== card.id,
+                                                );
+                                                setTipeUjian(
+                                                    next.length > 1
+                                                        ? 'paket'
+                                                        : next[0],
+                                                );
+                                                return next;
+                                            }
+                                            const order = [
+                                                'standar',
+                                                'disc',
+                                                'grafis',
+                                                'kraepelin',
+                                            ];
+                                            const next = [
+                                                ...prev,
+                                                card.id,
+                                            ].sort(
+                                                (a, b) =>
+                                                    order.indexOf(a) -
+                                                    order.indexOf(b),
+                                            );
+                                            setTipeUjian(
+                                                next.length > 1
+                                                    ? 'paket'
+                                                    : next[0],
+                                            );
+                                            return next;
+                                        });
+                                    }}
+                                    className={`relative flex cursor-pointer items-start gap-3.5 rounded-xl border p-4 text-left transition-all ${
+                                        active
+                                            ? colorClasses.border
+                                            : 'border-slate-200 hover:border-slate-300 dark:border-white/10 dark:hover:bg-white/5'
+                                    }`}
+                                >
+                                    <div
+                                        className={`flex size-10 shrink-0 items-center justify-center rounded-xl text-white ${colorClasses.icon}`}
+                                    >
+                                        <Icon className="size-5" />
+                                    </div>
+                                    <div className="min-w-0 flex-1 pr-6">
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <p className="text-sm font-bold text-slate-900 dark:text-white">
+                                                {card.title}
+                                            </p>
+                                            {isMultiModule && active && (
+                                                <span
+                                                    className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${colorClasses.badge}`}
+                                                >
+                                                    {getTesLabel(card.id)}
+                                                </span>
+                                            )}
+                                        </div>
+                                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                                            {card.desc}
+                                        </p>
+                                    </div>
+                                    <span
+                                        className={`absolute top-3.5 right-3.5 flex size-5 items-center justify-center rounded-full text-[11px] font-bold ${
+                                            active
+                                                ? colorClasses.badge
+                                                : 'border border-slate-300 bg-white text-transparent dark:border-white/20 dark:bg-gray-800'
+                                        }`}
+                                    >
+                                        <Check className="size-3" />
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                ) : (
+                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
                         <button
                             type="button"
-                            onClick={() => setTipeUjian('kraepelin')}
+                            onClick={() => setTipeUjian('standar')}
                             className={`flex cursor-pointer items-start gap-3.5 rounded-xl border p-4 text-left transition-all ${
-                                tipeUjian === 'kraepelin'
-                                    ? 'border-purple-500 bg-purple-50/70 ring-2 ring-purple-500/15 dark:border-purple-400 dark:bg-purple-500/15'
+                                tipeUjian === 'standar'
+                                    ? 'border-blue-500 bg-blue-50/70 ring-2 ring-blue-500/15 dark:border-blue-400 dark:bg-blue-500/15'
                                     : 'border-slate-200 hover:border-slate-300 dark:border-white/10 dark:hover:bg-white/5'
                             }`}
                         >
-                            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-purple-600 text-white">
-                                <Grid3X3 className="size-5" />
+                            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white">
+                                <FileText className="size-5" />
                             </div>
                             <div>
                                 <p className="text-sm font-bold text-slate-900 dark:text-white">
-                                    Psikotes Kraepelin
+                                    Ujian Soal Standar
                                 </p>
                                 <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                                    Tes kecepatan, ketelitian, konsistensi &
-                                    ketahanan dengan deret kolom angka berwaktu.
+                                    Pilihan Ganda, PG Kompleks, Benar/Salah, dan
+                                    Uraian — mendukung impor dari Bank Soal.
                                 </p>
                             </div>
                         </button>
-                    )}
-                </div>
+
+                        {canCreateKraepelin && (
+                            <button
+                                type="button"
+                                onClick={() => setTipeUjian('kraepelin')}
+                                className={`flex cursor-pointer items-start gap-3.5 rounded-xl border p-4 text-left transition-all ${
+                                    tipeUjian === 'kraepelin'
+                                        ? 'border-purple-500 bg-purple-50/70 ring-2 ring-purple-500/15 dark:border-purple-400 dark:bg-purple-500/15'
+                                        : 'border-slate-200 hover:border-slate-300 dark:border-white/10 dark:hover:bg-white/5'
+                                }`}
+                            >
+                                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-purple-600 text-white">
+                                    <Grid3X3 className="size-5" />
+                                </div>
+                                <div>
+                                    <p className="text-sm font-bold text-slate-900 dark:text-white">
+                                        Psikotes Kraepelin
+                                    </p>
+                                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                                        Tes kecepatan, ketelitian, konsistensi &
+                                        ketahanan dengan deret kolom angka berwaktu.
+                                    </p>
+                                </div>
+                            </button>
+                        )}
+                    </div>
+                )}
 
                 {/* Metadata Grid */}
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -505,18 +843,36 @@ export default function UjianBuilderApp({
 
                     <div>
                         <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
-                            Durasi Pengerjaan (Menit){' '}
+                            {isPsikotes && selectedModules.includes('standar') && selectedModules.length > 1
+                                ? 'Durasi Soal Standar (Menit)'
+                                : 'Durasi Pengerjaan (Menit)'}{' '}
                             <span className="text-rose-500">*</span>
                         </label>
                         <input
                             type="number"
                             min={1}
                             max={480}
-                            disabled={tipeUjian === 'kraepelin'}
+                            disabled={
+                                isPsikotes
+                                    ? !selectedModules.includes('standar')
+                                    : tipeUjian === 'kraepelin'
+                            }
                             value={
-                                tipeUjian === 'kraepelin'
-                                    ? kraepelinEstimatedMinutes
-                                    : durasiMenit
+                                isPsikotes
+                                    ? selectedModules.includes('standar')
+                                        ? durasiMenit
+                                        : (selectedModules.includes('disc')
+                                              ? Number(paketConfig.disc?.durasi_menit) || 10
+                                              : 0) +
+                                          (selectedModules.includes('grafis')
+                                              ? Number(paketConfig.grafis?.durasi_menit) || 10
+                                              : 0) +
+                                          (selectedModules.includes('kraepelin')
+                                              ? kraepelinEstimatedMinutes
+                                              : 0)
+                                    : tipeUjian === 'kraepelin'
+                                      ? kraepelinEstimatedMinutes
+                                      : durasiMenit
                             }
                             onChange={(e) =>
                                 setDurasiMenit(Number(e.target.value))
@@ -524,88 +880,311 @@ export default function UjianBuilderApp({
                             className="mt-1.5 h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none focus:border-blue-500 disabled:bg-slate-100 disabled:text-slate-500 dark:border-white/10 dark:bg-gray-800 dark:text-white dark:disabled:bg-white/5"
                             required
                         />
-                        {tipeUjian === 'kraepelin' && (
+                        {((!isPsikotes && tipeUjian === 'kraepelin') ||
+                            (isPsikotes && !selectedModules.includes('standar'))) && (
                             <p className="mt-1 text-[11px] text-slate-400">
-                                Dihitung otomatis dari jumlah kolom × detik per
-                                kolom.
+                                Dihitung otomatis dari durasi modul yang dipilih.
                             </p>
                         )}
                     </div>
 
-                    <div>
-                        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
-                            Target Peserta{' '}
-                            <span className="text-rose-500">*</span>
-                        </label>
-                        <select
-                            value={jenis}
-                            onChange={(e) => setJenis(e.target.value)}
-                            className="mt-1.5 h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-white/10 dark:bg-gray-800 dark:text-white"
-                        >
-                            <option value="karyawan_baru">
-                                Semua Karyawan Baru
-                            </option>
-                            <option value="departemen">Per Departemen</option>
-                            <option value="perorangan">Perorangan</option>
-                        </select>
-                    </div>
-
-                    {jenis === 'departemen' && (
-                        <div>
-                            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
-                                Departemen{' '}
-                                <span className="text-rose-500">*</span>
-                            </label>
-                            <select
-                                value={departemenId}
-                                onChange={(e) =>
-                                    setDepartemenId(e.target.value)
-                                }
-                                className="mt-1.5 h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-white/10 dark:bg-gray-800 dark:text-white"
-                                required
-                            >
-                                <option value="">Pilih Departemen...</option>
-                                {departemens.map((d) => (
-                                    <option key={d.id} value={d.id}>
-                                        {d.nama}
+                    {isPsikotes ? (
+                        <>
+                            <div>
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                                    Departemen
+                                </label>
+                                <select
+                                    value={departemenId}
+                                    onChange={(e) =>
+                                        setDepartemenId(e.target.value)
+                                    }
+                                    className="mt-1.5 h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-white/10 dark:bg-gray-800 dark:text-white"
+                                >
+                                    <option value="">
+                                        Semua / Pilih Departemen...
                                     </option>
-                                ))}
-                            </select>
-                        </div>
-                    )}
+                                    {departemens.map((d) => (
+                                        <option key={d.id} value={d.id}>
+                                            {d.nama}
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
 
-                    {jenis === 'perorangan' && (
-                        <div>
-                            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
-                                Karyawan{' '}
-                                <span className="text-rose-500">*</span>
-                            </label>
-                            <select
-                                value={karyawanId}
-                                onChange={(e) => setKaryawanId(e.target.value)}
-                                className="mt-1.5 h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-white/10 dark:bg-gray-800 dark:text-white"
-                                required
-                            >
-                                <option value="">Pilih Karyawan...</option>
-                                {karyawans.map((k) => (
-                                    <option key={k.id} value={k.id}>
-                                        {k.label}
+                            <div>
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                                    Posisi
+                                </label>
+                                <select
+                                    value={posisi}
+                                    onChange={(e) => setPosisi(e.target.value)}
+                                    className="mt-1.5 h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-white/10 dark:bg-gray-800 dark:text-white"
+                                >
+                                    <option value="">
+                                        Semua / Pilih Posisi...
                                     </option>
-                                ))}
-                            </select>
-                        </div>
+                                    {posisi &&
+                                        !posisis.some((p) => p.nama === posisi) && (
+                                            <option value={posisi}>
+                                                {posisi}
+                                            </option>
+                                        )}
+                                    {posisis.map((p) => (
+                                        <option key={p.id} value={p.nama}>
+                                            {p.nama}
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+                        </>
+                    ) : (
+                        <>
+                            <div>
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                                    Target Peserta{' '}
+                                    <span className="text-rose-500">*</span>
+                                </label>
+                                <select
+                                    value={jenis}
+                                    onChange={(e) => setJenis(e.target.value)}
+                                    className="mt-1.5 h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-white/10 dark:bg-gray-800 dark:text-white"
+                                >
+                                    <option value="karyawan_baru">
+                                        Semua Karyawan Baru
+                                    </option>
+                                    <option value="departemen">
+                                        Per Departemen
+                                    </option>
+                                    <option value="perorangan">
+                                        Perorangan
+                                    </option>
+                                </select>
+                            </div>
+
+                            {jenis === 'departemen' && (
+                                <div>
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                                        Departemen{' '}
+                                        <span className="text-rose-500">*</span>
+                                    </label>
+                                    <select
+                                        value={departemenId}
+                                        onChange={(e) =>
+                                            setDepartemenId(e.target.value)
+                                        }
+                                        className="mt-1.5 h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-white/10 dark:bg-gray-800 dark:text-white"
+                                        required
+                                    >
+                                        <option value="">
+                                            Pilih Departemen...
+                                        </option>
+                                        {departemens.map((d) => (
+                                            <option key={d.id} value={d.id}>
+                                                {d.nama}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+                            )}
+
+                            {jenis === 'perorangan' && (
+                                <div>
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                                        Karyawan{' '}
+                                        <span className="text-rose-500">*</span>
+                                    </label>
+                                    <select
+                                        value={karyawanId}
+                                        onChange={(e) =>
+                                            setKaryawanId(e.target.value)
+                                        }
+                                        className="mt-1.5 h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-white/10 dark:bg-gray-800 dark:text-white"
+                                        required
+                                    >
+                                        <option value="">
+                                            Pilih Karyawan...
+                                        </option>
+                                        {karyawans.map((k) => (
+                                            <option key={k.id} value={k.id}>
+                                                {k.label}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+                            )}
+                        </>
                     )}
                 </div>
             </div>
 
-            {/* Section 2: Kraepelin OR Standard Question Builder */}
-            {tipeUjian === 'kraepelin' ? (
-                <KraepelinPanel
-                    config={kraepelinConfig}
-                    onChange={setKraepelinConfig}
-                />
-            ) : (
+            {/* Section 2A: DISC Configuration (Psikotes) */}
+            {isPsikotes && selectedModules.includes('disc') && (
+                <div className="rounded-2xl border border-amber-200 bg-white p-5 shadow-2xs dark:border-amber-500/20 dark:bg-gray-900">
+                    <div className="flex items-center gap-2.5">
+                        <div className="flex size-8 items-center justify-center rounded-lg bg-amber-500 text-white">
+                            <UserCheck className="size-4" />
+                        </div>
+                        <div>
+                            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                                {tesNumberLabel(
+                                    'disc',
+                                    'Konfigurasi Tes Kepribadian (DISC)',
+                                )}
+                            </h3>
+                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                                Template DISC sudah tersedia otomatis. Pilih format pertanyaan dan durasi pengerjaan.
+                            </p>
+                        </div>
+                    </div>
+                    <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                                Format DISC
+                            </label>
+                            <select
+                                value={paketConfig.disc?.mode ?? 'most_least'}
+                                onChange={(e) =>
+                                    setPaketConfig((prev) => ({
+                                        ...prev,
+                                        disc: {
+                                            ...prev.disc,
+                                            mode: e.target.value,
+                                        },
+                                    }))
+                                }
+                                className="mt-1.5 h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none focus:border-amber-500 dark:border-white/10 dark:bg-gray-800 dark:text-white"
+                            >
+                                <option value="most_least">
+                                    Most / Least — 10 Baris (Operator / Staf)
+                                </option>
+                                <option value="likert">
+                                    Skala Likert 1–5 — 24 Pernyataan (Managerial)
+                                </option>
+                            </select>
+                        </div>
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                                Durasi DISC (Menit)
+                            </label>
+                            <input
+                                type="number"
+                                min={1}
+                                max={120}
+                                value={paketConfig.disc?.durasi_menit ?? 10}
+                                onChange={(e) =>
+                                    setPaketConfig((prev) => ({
+                                        ...prev,
+                                        disc: {
+                                            ...prev.disc,
+                                            durasi_menit: Number(e.target.value),
+                                        },
+                                    }))
+                                }
+                                className="mt-1.5 h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none focus:border-amber-500 dark:border-white/10 dark:bg-gray-800 dark:text-white"
+                            />
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Section 2B: Grafis DAP Configuration (Psikotes) */}
+            {isPsikotes && selectedModules.includes('grafis') && (
+                <div className="rounded-2xl border border-emerald-200 bg-white p-5 shadow-2xs dark:border-emerald-500/20 dark:bg-gray-900">
+                    <div className="flex items-center gap-2.5">
+                        <div className="flex size-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
+                            <PenLine className="size-4" />
+                        </div>
+                        <div>
+                            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                                {tesNumberLabel(
+                                    'grafis',
+                                    'Konfigurasi Tes Grafis (Draw A Person / DAP)',
+                                )}
+                            </h3>
+                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                                Kandidat akan menggambar sosok manusia di kanvas digital lalu mengisi 8 profil karakter tokoh.
+                            </p>
+                        </div>
+                    </div>
+                    <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                                Durasi Grafis (Menit)
+                            </label>
+                            <input
+                                type="number"
+                                min={1}
+                                max={120}
+                                value={paketConfig.grafis?.durasi_menit ?? 10}
+                                onChange={(e) =>
+                                    setPaketConfig((prev) => ({
+                                        ...prev,
+                                        grafis: {
+                                            ...prev.grafis,
+                                            durasi_menit: Number(e.target.value),
+                                        },
+                                    }))
+                                }
+                                className="mt-1.5 h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none focus:border-emerald-500 dark:border-white/10 dark:bg-gray-800 dark:text-white"
+                            />
+                        </div>
+                        <div className="sm:col-span-2">
+                            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                                Instruksi untuk Kandidat
+                            </label>
+                            <input
+                                type="text"
+                                value={paketConfig.grafis?.instruksi ?? ''}
+                                onChange={(e) =>
+                                    setPaketConfig((prev) => ({
+                                        ...prev,
+                                        grafis: {
+                                            ...prev.grafis,
+                                            instruksi: e.target.value,
+                                        },
+                                    }))
+                                }
+                                className="mt-1.5 h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none focus:border-emerald-500 dark:border-white/10 dark:bg-gray-800 dark:text-white"
+                            />
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Section 2C: Kraepelin */}
+            {(isPsikotes ? selectedModules.includes('kraepelin') : tipeUjian === 'kraepelin') && (
+                <div className="space-y-2">
+                    {isMultiModule && (
+                        <div className="flex items-center gap-2 px-1">
+                            <span className="rounded-lg bg-purple-600 px-2.5 py-0.5 text-xs font-bold text-white">
+                                {getTesLabel('kraepelin')}
+                            </span>
+                            <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                                Psikotes Kraepelin
+                            </span>
+                        </div>
+                    )}
+                    <KraepelinPanel
+                        config={kraepelinConfig}
+                        onChange={setKraepelinConfig}
+                    />
+                </div>
+            )}
+
+            {/* Section 2D: Standard Question Builder */}
+            {(isPsikotes ? selectedModules.includes('standar') : tipeUjian === 'standar') && (
                 <div className="space-y-4">
+                    {isMultiModule && (
+                        <div className="flex items-center gap-2 px-1">
+                            <span className="rounded-lg bg-blue-600 px-2.5 py-0.5 text-xs font-bold text-white">
+                                {getTesLabel('standar')}
+                            </span>
+                            <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                                Soal Standar / Logika
+                            </span>
+                        </div>
+                    )}
                     {/* Toolbar */}
                     <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-3.5 shadow-2xs dark:border-white/10 dark:bg-gray-900">
                         <div className="flex flex-wrap items-center gap-2">
@@ -625,6 +1204,30 @@ export default function UjianBuilderApp({
                                 <BookOpen className="size-3.5 text-blue-600" />
                                 Ambil dari Bank Soal
                             </button>
+                            {isPsikotes && endpoints.templatesUrl && (
+                                <button
+                                    type="button"
+                                    onClick={openTemplateModal}
+                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300"
+                                >
+                                    <Layers className="size-3.5" />
+                                    Ambil Soal Psikotes
+                                </button>
+                            )}
+                            {isPsikotes && endpoints.importExcelUrl && (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setImportError('');
+                                        setImportFile(null);
+                                        setImportModalOpen(true);
+                                    }}
+                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300"
+                                >
+                                    <Upload className="size-3.5" />
+                                    Import Excel
+                                </button>
+                            )}
                             {questions.length > 0 && (
                                 <button
                                     type="button"
@@ -1119,6 +1722,160 @@ export default function UjianBuilderApp({
                 existingSoalIds={existingSoalIds}
                 onImport={handleImportFromBank}
             />
+
+            {templateModalOpen && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
+                    <div className="w-full max-w-2xl rounded-2xl border border-slate-200 bg-white p-5 shadow-xl dark:border-white/10 dark:bg-gray-900">
+                        <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-white/10">
+                            <div>
+                                <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                                    Ambil Soal Logika per Posisi
+                                </h4>
+                                <p className="text-xs text-slate-500 dark:text-slate-400">
+                                    Pilih paket soal standar/logika dari folder Psikotes untuk dimasukkan ke daftar soal.
+                                </p>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => setTemplateModalOpen(false)}
+                                className="cursor-pointer rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                            >
+                                <X className="size-4" />
+                            </button>
+                        </div>
+
+                        <div className="mt-4 max-h-96 space-y-2 overflow-y-auto pr-1">
+                            {loadingTemplates ? (
+                                <div className="flex items-center justify-center py-8 text-xs text-slate-500">
+                                    <Loader2 className="mr-2 size-4 animate-spin" />
+                                    Memuat daftar soal...
+                                </div>
+                            ) : psikotesTemplates.length === 0 ? (
+                                <p className="py-6 text-center text-xs text-slate-500">
+                                    Belum ada data soal psikotes.
+                                </p>
+                            ) : (
+                                psikotesTemplates.map((tpl) => (
+                                    <button
+                                        key={tpl.id}
+                                        type="button"
+                                        onClick={() =>
+                                            handleApplyPsikotesTemplate(tpl)
+                                        }
+                                        className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-slate-200 px-4 py-3 text-left transition hover:border-indigo-400 hover:bg-indigo-50/50 dark:border-white/10 dark:hover:bg-white/5"
+                                    >
+                                        <div>
+                                            <p className="text-sm font-bold text-slate-900 dark:text-white">
+                                                {tpl.nama}
+                                            </p>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                                                {tpl.departemen
+                                                    ? `Departemen ${tpl.departemen} · `
+                                                    : ''}
+                                                {tpl.durasi_menit} Menit
+                                            </p>
+                                        </div>
+                                        <span className="rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
+                                            {tpl.soal_count} Soal
+                                        </span>
+                                    </button>
+                                ))
+                            )}
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {importModalOpen && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
+                    <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-5 shadow-xl dark:border-white/10 dark:bg-gray-900">
+                        <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-white/10">
+                            <div className="flex items-center gap-2">
+                                <FileSpreadsheet className="size-4 text-emerald-600" />
+                                <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                                    Import Soal Standar / Logika (Excel)
+                                </h4>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => setImportModalOpen(false)}
+                                className="cursor-pointer rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                            >
+                                <X className="size-4" />
+                            </button>
+                        </div>
+
+                        <div className="mt-4 space-y-4">
+                            {endpoints.templateExcelUrl && (
+                                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 dark:border-emerald-500/30 dark:bg-emerald-500/10">
+                                    <div>
+                                        <p className="text-xs font-bold text-emerald-900 dark:text-emerald-200">
+                                            Belum memiliki format template?
+                                        </p>
+                                        <p className="text-[11px] text-emerald-700 dark:text-emerald-300">
+                                            Unduh template Excel resmi agar soal, opsi, dan kunci terbaca otomatis.
+                                        </p>
+                                    </div>
+                                    <a
+                                        href={endpoints.templateExcelUrl}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-700"
+                                    >
+                                        <Download className="size-3.5" />
+                                        Download Template (.xlsx)
+                                    </a>
+                                </div>
+                            )}
+
+                            {importError && (
+                                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
+                                    {importError}
+                                </div>
+                            )}
+
+                            <div className="space-y-2">
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                                    Pilih File Excel / CSV (.xlsx, .xls, .csv)
+                                </label>
+                                <input
+                                    type="file"
+                                    accept=".xlsx,.xls,.csv"
+                                    onChange={(e) =>
+                                        setImportFile(
+                                            e.target.files?.[0] ?? null,
+                                        )
+                                    }
+                                    className="block w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-blue-600 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-blue-700 dark:border-white/10 dark:bg-gray-800 dark:text-slate-200"
+                                />
+                            </div>
+
+                            <div className="flex justify-end gap-2 pt-1">
+                                <button
+                                    type="button"
+                                    onClick={() => setImportModalOpen(false)}
+                                    className="cursor-pointer rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-white/10 dark:text-slate-300"
+                                >
+                                    Batal
+                                </button>
+                                <button
+                                    type="button"
+                                    disabled={!importFile || importingExcel}
+                                    onClick={handleImportExcelSubmit}
+                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-50"
+                                >
+                                    {importingExcel ? (
+                                        <Loader2 className="size-3.5 animate-spin" />
+                                    ) : (
+                                        <Upload className="size-3.5" />
+                                    )}
+                                    Import Soal
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
         </form>
     );
 }

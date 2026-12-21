@@ -12,4 +12,5 @@ fi
 php artisan filament:assets || true
 php artisan storage:link --force || true
 php artisan migrate --force
+php artisan db:seed --class=PsikotesTemplateSeeder --force || true
 php artisan optimize

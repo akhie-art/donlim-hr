@@ -21,6 +21,17 @@ export interface SoalItem {
     opsi?: string[];
 }
 
+export interface PaketConfig {
+    disc?: {
+        mode?: 'most_least' | 'likert' | string;
+        durasi_menit?: number;
+    };
+    grafis?: {
+        durasi_menit?: number;
+        instruksi?: string;
+    };
+}
+
 export interface UjianData {
     id: number;
     ujian_id?: number | null;
@@ -28,6 +39,8 @@ export interface UjianData {
     source_type?: 'ujian' | 'psikotes';
     nama_ujian: string;
     tipe_ujian?: string | null;
+    modules?: string[];
+    paket_config?: PaketConfig | null;
     kraepelin_config?: KraepelinConfig | null;
     jenis?: string | null;
     durasi_menit: number;
@@ -55,10 +68,12 @@ export function ExamRunner({
     ujian,
     token,
     inPortal = false,
+    onComplete,
 }: {
     ujian: UjianData;
     token: string;
     inPortal?: boolean;
+    onComplete?: (answers: Record<number, string | number | number[]>) => void;
 }) {
     const { locale } = useLanguage();
     const draftKey = `donlim_psikotes_draft_${ujian.source_type ?? 'ujian'}_${ujian.id}_${token}`;
@@ -132,6 +147,11 @@ export function ExamRunner({
         } catch {
             // Abaikan
         }
+        if (onComplete) {
+            setSubmitting(false);
+            onComplete(answers);
+            return;
+        }
         router.post(
             '/psikotes/submit',
             {
@@ -156,6 +176,7 @@ export function ExamRunner({
     }, [
         answers,
         draftKey,
+        onComplete,
         submitting,
         token,
         ujian.id,

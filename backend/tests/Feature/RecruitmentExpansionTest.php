@@ -785,13 +785,93 @@ class RecruitmentExpansionTest extends TestCase
 
         $this->assertSame($beforeSoalCount, \App\Models\Soal::count());
 
-        $templates = \App\Models\Psikotes::where('nama_ujian', 'like', 'Template Psikotes — %')->get();
+        $templates = \App\Models\Psikotes::where('nama_ujian', 'like', 'Psikotes %')->get();
         $this->assertCount(11, $templates);
 
-        $managerial = $templates->firstWhere('nama_ujian', 'Template Psikotes — Level Managerial');
+        $managerial = $templates->firstWhere('nama_ujian', 'Psikotes Level Managerial');
         $this->assertNotNull($managerial);
+        $this->assertSame(['standar'], $managerial->activeModules());
+        $this->assertSame('Managerial', $managerial->posisi);
         $this->assertCount(50, $managerial->butir_soal);
         $this->assertSame(25, $managerial->durasi_menit);
         $this->assertIsInt($managerial->butir_soal[0]['jawaban_index']);
+    }
+
+    public function test_paket_psikotes_gabungan_stores_and_evaluates_all_four_modules(): void
+    {
+        $psikotes = \App\Models\Psikotes::create([
+            'nama_ujian' => 'Paket Gabungan Operator Produksi',
+            'tipe_ujian' => 'paket',
+            'modules' => ['standar', 'disc', 'grafis', 'kraepelin'],
+            'paket_config' => [
+                'disc' => ['mode' => 'most_least', 'durasi_menit' => 10],
+                'grafis' => ['durasi_menit' => 10, 'instruksi' => 'Gambar manusia utuh'],
+            ],
+            'kraepelin_config' => [
+                'jumlah_kolom' => 10,
+                'angka_per_kolom' => 15,
+                'detik_per_kolom' => 15,
+                'arah' => 'bawah_ke_atas',
+            ],
+            'jenis' => 'karyawan_baru',
+            'durasi_menit' => 45,
+            'butir_soal' => [
+                [
+                    'soal_id' => 1,
+                    'tipe' => 'pg',
+                    'bobot' => 10,
+                    'pertanyaan' => '2 + 2 = ?',
+                    'opsi' => ['3', '4', '5', '6'],
+                    'jawaban_index' => 1,
+                ],
+            ],
+        ]);
+
+        $token = \App\Models\UjianToken::create([
+            'psikotes_id' => $psikotes->id,
+            'token' => 'PKT4MOD',
+            'is_active' => true,
+        ]);
+
+        $this->seed(\Database\Seeders\RoleAndPermissionSeeder::class);
+        $admin = \App\Models\User::factory()->create();
+        $admin->assignRole('Super Admin');
+        \Laravel\Sanctum\Sanctum::actingAs($admin);
+
+        $response = $this->postJson('/api/recruitment/psikotes/submit', [
+            'psikotes_id' => $psikotes->id,
+            'source_type' => 'psikotes',
+            'token' => $token->token,
+            'nama_ujian' => $psikotes->nama_ujian,
+            'nama_peserta' => 'Budi Santoso',
+            'nik' => '3201010101010009',
+            'jawaban' => [1 => 1],
+            'kraepelin_result' => [
+                'total_dijawab' => 20,
+                'total_benar' => 16,
+                'total_salah' => 4,
+                'akurasi' => 80,
+                'rata_rata_per_kolom' => 2,
+                'per_kolom' => [],
+            ],
+            'disc_result' => [
+                'mode' => 'most_least',
+                'scores' => ['D' => 8, 'I' => 4, 'S' => 2, 'C' => 6],
+                'dominant' => 'D',
+                'answers' => [],
+            ],
+            'grafis_result' => [
+                'image_data' => 'data:image/png;base64,iVBORw0KGgo=',
+                'profile' => ['nama_tokoh' => 'Andi', 'usia' => '25'],
+            ],
+        ]);
+
+        $response->assertCreated();
+
+        $hasil = \App\Models\HasilPsikotes::where('psikotes_id', $psikotes->id)->firstOrFail();
+        $this->assertSame(90.0, (float) $hasil->nilai_otomatis);
+        $this->assertSame('Menunggu Penilaian', $hasil->status);
+        $this->assertSame('D', $hasil->hasil_disc['dominant']);
+        $this->assertSame('Andi', $hasil->hasil_grafis['profile']['nama_tokoh']);
     }
 }

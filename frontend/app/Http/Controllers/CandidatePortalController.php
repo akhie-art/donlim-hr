@@ -837,10 +837,14 @@ class CandidatePortalController extends Controller
             'npwp_bpjs' => 'NPWP / BPJS',
         ]);
 
+        // Kunci identitas terverifikasi (Nama Lengkap & NIK) di sisi server agar tidak bisa dimanipulasi
+        $lockedName = trim((string) ($candidate['name'] ?? ''));
+        $lockedNik = trim((string) ($candidate['nik'] ?? ''));
+
         // Simpan biodata + dokumen profil langsung ke tabel kandidats (tidak masuk pemberkasan sebelum lolos tahap MCU)
         $profilePayload = [
-            'name' => $validated['name'],
-            'nik' => $validated['nik'],
+            'name' => $lockedName !== '' ? $lockedName : $validated['name'],
+            'nik' => preg_match('/^\d{16}$/', $lockedNik) ? $lockedNik : $validated['nik'],
             'no_hp' => $validated['no_hp'],
             'sumber_rekrutmen' => (string) ($validated['sumber_rekrutmen'] ?? ''),
             'sumber_rekrutmen_lainnya' => (string) ($validated['sumber_rekrutmen_lainnya'] ?? ''),

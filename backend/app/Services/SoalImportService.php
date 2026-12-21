@@ -9,6 +9,91 @@ use PhpOffice\PhpWord\IOFactory as WordIOFactory;
 
 class SoalImportService
 {
+    public static function parseForBuilder(string $filePath): array
+    {
+        $rows = self::bacaExcel($filePath);
+        $items = [];
+        $skipped = 0;
+        $errors = [];
+
+        foreach ($rows as $i => $row) {
+            $baris = $i + 2;
+            $tipeRaw = Str::lower(trim($row['tipe_soal'] ?? ''));
+            $pertanyaan = trim($row['pertanyaan'] ?? '');
+
+            if ($pertanyaan === '' || $tipeRaw === '') {
+                $skipped++;
+                continue;
+            }
+
+            $tipe = match (true) {
+                str_contains($tipeRaw, 'pilihan ganda') || $tipeRaw === 'pg' => 'pg',
+                str_contains($tipeRaw, 'benar') || $tipeRaw === 'bs' => 'bs',
+                str_contains($tipeRaw, 'uraian') || $tipeRaw === 'ur' => 'ur',
+                default => null,
+            };
+
+            if (! $tipe) {
+                $errors[] = "Baris {$baris}: tipe soal \"{$row['tipe_soal']}\" tidak dikenali.";
+                $skipped++;
+                continue;
+            }
+
+            $item = [
+                'soal_id' => null,
+                'tipe' => $tipe,
+                'bobot' => 10,
+                'pertanyaan' => $pertanyaan,
+                'kategori' => trim($row['kategori'] ?? '') ?: '',
+                'opsi' => ['', '', '', ''],
+                'jawaban_index' => 0,
+                'kunci_ganda' => [0],
+                'jawaban_singkat' => 'benar',
+                'kunci' => '',
+            ];
+
+            if ($tipe === 'pg') {
+                $opsi = array_values(array_filter([
+                    trim($row['pilihan_a'] ?? ''),
+                    trim($row['pilihan_b'] ?? ''),
+                    trim($row['pilihan_c'] ?? ''),
+                    trim($row['pilihan_d'] ?? ''),
+                    trim($row['pilihan_e'] ?? ''),
+                ], fn ($v) => $v !== ''));
+
+                $hurufBenar = Str::upper(trim($row['jawaban_benar'] ?? ''));
+                $index = $hurufBenar !== '' ? (ord($hurufBenar) - 65) : -1;
+
+                if (count($opsi) < 2 || $index < 0 || $index >= count($opsi)) {
+                    $errors[] = "Baris {$baris}: opsi pilihan ganda / jawaban benar tidak valid.";
+                    $skipped++;
+                    continue;
+                }
+
+                $item['opsi'] = $opsi;
+                $item['jawaban_index'] = $index;
+            } elseif ($tipe === 'bs') {
+                $nilai = Str::lower(trim($row['jawaban_benar'] ?? ''));
+                if (! in_array($nilai, ['benar', 'salah'])) {
+                    $errors[] = "Baris {$baris}: Jawaban Benar harus \"Benar\" atau \"Salah\".";
+                    $skipped++;
+                    continue;
+                }
+                $item['jawaban_singkat'] = $nilai;
+            } else {
+                $item['kunci'] = trim($row['jawaban_benar'] ?? '') ?: '';
+            }
+
+            $items[] = $item;
+        }
+
+        return [
+            'items' => $items,
+            'skipped' => $skipped,
+            'errors' => $errors,
+        ];
+    }
+
     public static function import(string $filePath, string $format): array
     {
         $rows = $format === 'excel'

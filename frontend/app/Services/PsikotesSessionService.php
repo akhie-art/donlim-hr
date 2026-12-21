@@ -122,6 +122,12 @@ class PsikotesSessionService
                     'source_type' => 'psikotes',
                     'nama_ujian' => $rawPsikotes['nama_ujian'] ?? 'Psikotes Online',
                     'tipe_ujian' => $rawPsikotes['tipe_ujian'] ?? 'standar',
+                    'modules' => is_array($rawPsikotes['modules'] ?? null)
+                        ? array_values($rawPsikotes['modules'])
+                        : [($rawPsikotes['tipe_ujian'] ?? 'standar') === 'paket' ? 'standar' : ($rawPsikotes['tipe_ujian'] ?? 'standar')],
+                    'paket_config' => is_array($rawPsikotes['paket_config'] ?? null)
+                        ? $rawPsikotes['paket_config']
+                        : null,
                     'kraepelin_config' => is_array($rawPsikotes['kraepelin_config'] ?? null)
                         ? $rawPsikotes['kraepelin_config']
                         : null,

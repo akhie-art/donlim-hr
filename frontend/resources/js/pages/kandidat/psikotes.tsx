@@ -14,6 +14,7 @@ import {
     type UjianData,
 } from '@/components/psikotes/exam-runner';
 import { KraepelinRunner } from '@/components/psikotes/kraepelin-runner';
+import { PaketRunner } from '@/components/psikotes/paket-runner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -80,6 +81,22 @@ function PsikotesContent({
     });
 
     if (activeUjian) {
+        const mods = activeUjian.modules ?? [];
+        const usePaketRunner =
+            activeUjian.tipe_ujian === 'paket' ||
+            mods.length > 1 ||
+            mods.includes('disc') ||
+            mods.includes('grafis');
+
+        if (usePaketRunner) {
+            return (
+                <PaketRunner
+                    ujian={activeUjian}
+                    token={activeToken}
+                    inPortal
+                />
+            );
+        }
         if (activeUjian.tipe_ujian === 'kraepelin') {
             return (
                 <KraepelinRunner

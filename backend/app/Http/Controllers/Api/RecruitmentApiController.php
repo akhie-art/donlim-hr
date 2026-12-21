@@ -276,6 +276,8 @@ class RecruitmentApiController extends Controller
             'kraepelin_result.akurasi' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'kraepelin_result.rata_rata_per_kolom' => ['nullable', 'numeric', 'min:0'],
             'kraepelin_result.per_kolom' => ['nullable', 'array'],
+            'disc_result' => ['nullable', 'array'],
+            'grafis_result' => ['nullable', 'array'],
         ]);
 
         if (empty($validated['ujian_id']) && empty($validated['psikotes_id'])) {
@@ -358,6 +360,12 @@ class RecruitmentApiController extends Controller
                     }
 
                     $eval = HasilPsikotes::evaluateAnswers($psikotes, $jawaban, $kraepelinResult);
+                    $discResult = is_array($validated['disc_result'] ?? null) ? $validated['disc_result'] : null;
+                    $grafisResult = is_array($validated['grafis_result'] ?? null) ? $validated['grafis_result'] : null;
+
+                    $activeModules = method_exists($psikotes, 'activeModules') ? $psikotes->activeModules() : [$psikotes->tipe_ujian ?? 'standar'];
+                    $needsManualReview = $eval['has_manual'] || in_array('grafis', $activeModules, true) || ($grafisResult !== null && $grafisResult !== []);
+                    $finalStatus = $needsManualReview ? 'Menunggu Penilaian' : $eval['status'];
 
                     $hasilPsikotes = HasilPsikotes::create([
                         'psikotes_id' => $psikotes->id,
@@ -368,9 +376,11 @@ class RecruitmentApiController extends Controller
                         'nilai_otomatis' => $eval['nilai_otomatis'],
                         'nilai_manual' => $eval['nilai_manual'],
                         'nilai' => $eval['nilai'],
-                        'status' => $eval['status'],
+                        'status' => $finalStatus,
                         'catatan_hr' => $eval['catatan_auto'],
                         'kraepelin_summary' => $eval['kraepelin_summary'],
+                        'hasil_disc' => $discResult,
+                        'hasil_grafis' => $grafisResult,
                         'detail_jawaban' => $eval['detail_jawaban'] !== [] ? $eval['detail_jawaban'] : null,
                         'waktu_selesai' => $waktuSelesai->format('Y-m-d H:i:s'),
                     ]);
