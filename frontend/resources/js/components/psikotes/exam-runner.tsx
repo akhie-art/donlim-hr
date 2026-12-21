@@ -3,12 +3,14 @@ import {
     ChevronLeft,
     ChevronRight,
     Clock,
+    FileText,
     Loader2,
     Send,
 } from 'lucide-react';
 import * as React from 'react';
 import { useLanguage } from '@/components/language-provider';
 import { type KraepelinConfig } from '@/components/psikotes/kraepelin-runner';
+import { TestIntroCard } from '@/components/psikotes/test-intro-card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -99,7 +101,24 @@ export function ExamRunner({
         return {};
     });
 
-    const [endTime] = React.useState<number>(() => {
+    const [started, setStarted] = React.useState<boolean>(() => {
+        if (typeof window === 'undefined') return false;
+        try {
+            const saved = window.localStorage.getItem(draftKey);
+            if (saved) {
+                const parsed = JSON.parse(saved) as { endTime?: number };
+                return (
+                    typeof parsed.endTime === 'number' &&
+                    parsed.endTime > Date.now()
+                );
+            }
+        } catch {
+            // Abaikan jika storage tidak tersedia
+        }
+        return false;
+    });
+
+    const [endTime, setEndTime] = React.useState<number>(() => {
         const defaultDurationMs =
             Math.max(60, (ujian.durasi_menit || 30) * 60) * 1000;
         if (typeof window === 'undefined')
@@ -120,6 +139,14 @@ export function ExamRunner({
         }
         return Date.now() + defaultDurationMs;
     });
+
+    const handleStartExam = React.useCallback(() => {
+        const defaultDurationMs =
+            Math.max(60, (ujian.durasi_menit || 30) * 60) * 1000;
+        setEndTime(Date.now() + defaultDurationMs);
+        setSecondsLeft(Math.max(60, (ujian.durasi_menit || 30) * 60));
+        setStarted(true);
+    }, [ujian.durasi_menit]);
 
     const [secondsLeft, setSecondsLeft] = React.useState(() =>
         Math.max(0, Math.ceil((endTime - Date.now()) / 1000)),
@@ -188,6 +215,7 @@ export function ExamRunner({
     ]);
 
     React.useEffect(() => {
+        if (!started) return;
         if (secondsLeft <= 0) {
             submitExam();
             return;
@@ -200,13 +228,42 @@ export function ExamRunner({
             setSecondsLeft(remaining);
         }, 1000);
         return () => window.clearInterval(timer);
-    }, [endTime, secondsLeft, submitExam]);
+    }, [endTime, secondsLeft, started, submitExam]);
 
     const currentSoal = ujian.soal[currentIdx];
     const isAnswerFilled = (v: string | number | number[] | undefined) =>
         Array.isArray(v) ? v.length > 0 : v !== undefined && v !== '';
     const answeredCount = Object.values(answers).filter(isAnswerFilled).length;
     const isLowTime = secondsLeft < 300;
+
+    if (!started && ujian.soal.length > 0) {
+        return (
+            <TestIntroCard
+                icon={<FileText className="size-5" />}
+                category="Psikotes Soal Standar / Logika"
+                title={ujian.nama_ujian}
+                inPortal={inPortal}
+                readSeconds={30}
+                startLabel="Mulai Tes Logika"
+                onStart={handleStartExam}
+                stats={[
+                    { label: 'Jumlah Soal', value: ujian.soal.length },
+                    {
+                        label: 'Durasi',
+                        value: `${ujian.durasi_menit || 30} mnt`,
+                        highlight: true,
+                    },
+                    { label: 'Format', value: 'Pilihan / Isian' },
+                    { label: 'Simpan Otomatis', value: 'Aktif' },
+                ]}
+                instructions={[
+                    'Baca setiap pertanyaan dengan teliti sebelum memilih atau mengetik jawaban.',
+                    'Anda dapat berpindah antar nomor soal menggunakan tombol Sebelumnya / Berikutnya atau panel nomor soal.',
+                    'Jawaban akan tersimpan otomatis sementara di perangkat hingga Anda menekan tombol Kirim Jawaban.',
+                ]}
+            />
+        );
+    }
 
     if (!currentSoal) {
         return (

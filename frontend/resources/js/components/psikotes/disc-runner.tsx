@@ -1,5 +1,6 @@
 import { CheckCircle2, Clock, Send, UserCheck } from 'lucide-react';
 import * as React from 'react';
+import { TestIntroCard } from '@/components/psikotes/test-intro-card';
 import { Button } from '@/components/ui/button';
 
 export interface DiscResultPayload {
@@ -105,19 +106,24 @@ const DISC_LIKERT: Array<{ text: string; dim: 'D' | 'I' | 'S' | 'C' }> = [
 ];
 
 export function DiscRunner({
+    title = 'Tes Kepribadian (DISC)',
     mode = 'most_least',
     durasiMenit = 10,
     onComplete,
     submitLabel = 'Lanjut ke Tahap Berikutnya',
+    inPortal = true,
 }: {
+    title?: string;
     mode?: 'most_least' | 'likert' | string;
     durasiMenit?: number;
     onComplete: (result: DiscResultPayload) => void;
     submitLabel?: string;
+    inPortal?: boolean;
 }) {
     const normalizedMode: 'most_least' | 'likert' =
         mode === 'likert' ? 'likert' : 'most_least';
 
+    const [started, setStarted] = React.useState(false);
     const [mostChoices, setMostChoices] = React.useState<Record<number, number>>({});
     const [leastChoices, setLeastChoices] = React.useState<Record<number, number>>({});
     const [likertAnswers, setLikertAnswers] = React.useState<Record<number, number>>({});
@@ -177,13 +183,66 @@ export function DiscRunner({
     );
 
     React.useEffect(() => {
+        if (!started) return;
         if (secondsLeft <= 0) {
             computeAndSubmit(true);
             return;
         }
         const t = window.setInterval(() => setSecondsLeft((s) => Math.max(0, s - 1)), 1000);
         return () => window.clearInterval(t);
-    }, [secondsLeft, computeAndSubmit]);
+    }, [secondsLeft, started, computeAndSubmit]);
+
+    if (!started) {
+        return (
+            <TestIntroCard
+                icon={<UserCheck className="size-5" />}
+                category="Tes Kepribadian (DISC)"
+                title={title}
+                inPortal={inPortal}
+                readSeconds={30}
+                startLabel="Mulai Tes DISC"
+                onStart={() => setStarted(true)}
+                stats={[
+                    {
+                        label: 'Jumlah Item',
+                        value:
+                            normalizedMode === 'most_least'
+                                ? `${DISC_ROWS.length} Kelompok`
+                                : `${DISC_LIKERT.length} Butir`,
+                    },
+                    {
+                        label: 'Durasi',
+                        value: `${durasiMenit} mnt`,
+                        highlight: true,
+                    },
+                    {
+                        label: 'Format',
+                        value:
+                            normalizedMode === 'most_least'
+                                ? 'Most / Least'
+                                : 'Skala 1–5',
+                    },
+                    { label: 'Jawaban Benar', value: 'Tidak Ada' },
+                ]}
+                instructions={
+                    normalizedMode === 'most_least'
+                        ? [
+                              <>
+                                  Pada setiap kelompok pernyataan, pilih{' '}
+                                  <strong>1 yang Paling Sesuai (P)</strong> dan{' '}
+                                  <strong>1 yang Kurang Sesuai (K)</strong>{' '}
+                                  dengan diri Anda.
+                              </>,
+                              'Tidak ada jawaban benar atau salah — jawablah secara jujur dan spontan.',
+                          ]
+                        : [
+                              'Beri penilaian skala 1 (Sangat Tidak Setuju) sampai 5 (Sangat Setuju) pada setiap pernyataan.',
+                              'Tidak ada jawaban benar atau salah — jawablah sesuai kondisi diri Anda.',
+                          ]
+                }
+            />
+        );
+    }
 
     const mins = Math.floor(secondsLeft / 60);
     const secs = secondsLeft % 60;

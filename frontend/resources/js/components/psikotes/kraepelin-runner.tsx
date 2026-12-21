@@ -12,6 +12,7 @@ import {
     Send,
 } from 'lucide-react';
 import * as React from 'react';
+import { TestIntroCard } from '@/components/psikotes/test-intro-card';
 import { Button } from '@/components/ui/button';
 
 export interface KraepelinConfig {
@@ -267,58 +268,26 @@ export function KraepelinRunner({
 
     if (!started) {
         return (
-            <section
-                className={
-                    inPortal
-                        ? 'mx-auto max-w-2xl'
-                        : 'mx-auto max-w-2xl px-4 py-12 sm:px-6'
-                }
-            >
-                <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-                    <div className="flex items-center gap-3">
-                        <div className="flex size-11 items-center justify-center rounded-2xl bg-blue-50 text-[#0547D4]">
-                            <Grid3X3 className="size-5" />
-                        </div>
-                        <div>
-                            <p className="text-[11px] font-bold tracking-wider text-[#0547D4] uppercase">
-                                Psikotes Kraepelin
-                            </p>
-                            <h1 className="font-heading text-xl font-bold text-[#0B2545] sm:text-2xl">
-                                {ujian.nama_ujian}
-                            </h1>
-                        </div>
-                    </div>
-
-                    <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                        <div className="rounded-2xl border border-slate-100 bg-slate-50 p-3.5 text-center">
-                            <p className="text-[11px] font-medium text-slate-500">
-                                Jumlah Kolom
-                            </p>
-                            <p className="mt-1 font-mono text-lg font-bold text-[#0B2545]">
-                                {totalCols}
-                            </p>
-                        </div>
-                        <div className="rounded-2xl border border-slate-100 bg-slate-50 p-3.5 text-center">
-                            <p className="text-[11px] font-medium text-slate-500">
-                                Angka / Kolom
-                            </p>
-                            <p className="mt-1 font-mono text-lg font-bold text-[#0B2545]">
-                                {rowsPerCol}
-                            </p>
-                        </div>
-                        <div className="rounded-2xl border border-slate-100 bg-slate-50 p-3.5 text-center">
-                            <p className="text-[11px] font-medium text-slate-500">
-                                Waktu / Kolom
-                            </p>
-                            <p className="mt-1 font-mono text-lg font-bold text-[#0547D4]">
-                                {secondsPerCol} dtk
-                            </p>
-                        </div>
-                        <div className="rounded-2xl border border-slate-100 bg-slate-50 p-3.5 text-center">
-                            <p className="text-[11px] font-medium text-slate-500">
-                                Arah
-                            </p>
-                            <p className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-[#0B2545]">
+            <TestIntroCard
+                icon={<Grid3X3 className="size-5" />}
+                category="Psikotes Kraepelin"
+                title={ujian.nama_ujian}
+                inPortal={inPortal}
+                readSeconds={30}
+                startLabel="Mulai Tes Kraepelin"
+                onStart={() => setStarted(true)}
+                stats={[
+                    { label: 'Jumlah Kolom', value: totalCols },
+                    { label: 'Angka / Kolom', value: rowsPerCol },
+                    {
+                        label: 'Waktu / Kolom',
+                        value: `${secondsPerCol} dtk`,
+                        highlight: true,
+                    },
+                    {
+                        label: 'Arah',
+                        value: (
+                            <span className="inline-flex items-center gap-1 text-xs font-bold">
                                 {isBottomUp ? (
                                     <>
                                         <ArrowUp className="size-3.5 text-[#0547D4]" />
@@ -330,56 +299,24 @@ export function KraepelinRunner({
                                         Atas → Bawah
                                     </>
                                 )}
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50/60 p-4 text-xs leading-relaxed text-slate-700">
-                        <p className="flex items-center gap-1.5 font-bold text-[#0B2545]">
-                            <Calculator className="size-4 text-[#0547D4]" />
-                            Petunjuk Pengerjaan
-                        </p>
-                        <ul className="mt-2 list-disc space-y-1 pl-5">
-                            <li>
-                                Jumlahkan <strong>2 angka yang disorot</strong>,
-                                lalu ketik <strong>digit satuannya saja</strong>{' '}
-                                (contoh: <code>7 + 8 = 15</code> → ketik{' '}
-                                <strong>5</strong>).
-                            </li>
-                            <li>
-                                Gunakan tombol angka di keyboard (0–9) atau
-                                numpad layar untuk menjawab cepat.
-                            </li>
-                            <li>
-                                Setiap <strong>{secondsPerCol} detik</strong>,
-                                kolom akan berpindah otomatis ke kolom
-                                berikutnya hingga seluruh {totalCols} kolom
-                                selesai.
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                        <Button
-                            type="button"
-                            variant="outline"
-                            onClick={() => router.post('/psikotes/cancel')}
-                            className="w-full rounded-xl sm:w-auto"
-                        >
-                            Kembali
-                        </Button>
-                        <Button
-                            type="button"
-                            size="lg"
-                            onClick={() => setStarted(true)}
-                            className="w-full rounded-xl bg-[#0547D4] font-semibold hover:bg-[#043bb2] sm:w-auto sm:px-8"
-                        >
-                            <Play className="mr-2 size-4" />
-                            Mulai Tes Kraepelin
-                        </Button>
-                    </div>
-                </div>
-            </section>
+                            </span>
+                        ),
+                    },
+                ]}
+                instructions={[
+                    <>
+                        Jumlahkan <strong>2 angka yang disorot</strong>, lalu
+                        ketik <strong>digit satuannya saja</strong> (contoh:{' '}
+                        <code>7 + 8 = 15</code> → ketik <strong>5</strong>).
+                    </>,
+                    'Gunakan tombol angka di keyboard (0–9) atau numpad layar untuk menjawab cepat.',
+                    <>
+                        Setiap <strong>{secondsPerCol} detik</strong>, kolom
+                        akan berpindah otomatis ke kolom berikutnya hingga
+                        seluruh {totalCols} kolom selesai.
+                    </>,
+                ]}
+            />
         );
     }
 

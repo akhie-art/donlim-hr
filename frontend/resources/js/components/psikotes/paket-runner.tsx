@@ -130,6 +130,8 @@ export function PaketRunner({
 
             {activeModule === 'disc' && (
                 <DiscRunner
+                    title={ujian.nama_ujian}
+                    inPortal={inPortal}
                     mode={ujian.paket_config?.disc?.mode ?? 'most_least'}
                     durasiMenit={ujian.paket_config?.disc?.durasi_menit ?? 10}
                     submitLabel={isLast ? 'Kirim Semua Jawaban' : 'Lanjut ke Tahap Berikutnya'}
@@ -146,6 +148,8 @@ export function PaketRunner({
 
             {activeModule === 'grafis' && (
                 <GrafisRunner
+                    title={ujian.nama_ujian}
+                    inPortal={inPortal}
                     durasiMenit={ujian.paket_config?.grafis?.durasi_menit ?? 10}
                     instruksi={ujian.paket_config?.grafis?.instruksi}
                     submitLabel={isLast ? 'Kirim Semua Jawaban' : 'Lanjut ke Tahap Berikutnya'}

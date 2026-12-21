@@ -1,5 +1,6 @@
 import { Clock, Eraser, PenLine, RotateCcw, Send, Trash2 } from 'lucide-react';
 import * as React from 'react';
+import { TestIntroCard } from '@/components/psikotes/test-intro-card';
 import { Button } from '@/components/ui/button';
 
 export interface GrafisResultPayload {
@@ -17,16 +18,21 @@ export interface GrafisResultPayload {
 }
 
 export function GrafisRunner({
+    title = 'Tes Grafis (Draw A Person / DAP)',
     durasiMenit = 10,
     instruksi = 'Gambarlah sosok manusia secara utuh (Draw A Person / DAP), lalu lengkapi profil karakter tokoh tersebut.',
     onComplete,
     submitLabel = 'Lanjut ke Tahap Berikutnya',
+    inPortal = true,
 }: {
+    title?: string;
     durasiMenit?: number;
     instruksi?: string;
     onComplete: (result: GrafisResultPayload) => void;
     submitLabel?: string;
+    inPortal?: boolean;
 }) {
+    const [started, setStarted] = React.useState(false);
     const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
     const historyRef = React.useRef<string[]>([]);
     const drawingRef = React.useRef(false);
@@ -50,6 +56,7 @@ export function GrafisRunner({
     });
 
     React.useEffect(() => {
+        if (!started) return;
         const canvas = canvasRef.current;
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
@@ -57,7 +64,7 @@ export function GrafisRunner({
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         historyRef.current = [canvas.toDataURL('image/png')];
-    }, []);
+    }, [started]);
 
     const getPos = (e: React.PointerEvent<HTMLCanvasElement>) => {
         const canvas = canvasRef.current!;
@@ -143,6 +150,7 @@ export function GrafisRunner({
     );
 
     React.useEffect(() => {
+        if (!started) return;
         if (secondsLeft <= 0) {
             submitGrafis(true);
             return;
@@ -152,7 +160,36 @@ export function GrafisRunner({
             1000,
         );
         return () => window.clearInterval(t);
-    }, [secondsLeft, submitGrafis]);
+    }, [secondsLeft, started, submitGrafis]);
+
+    if (!started) {
+        return (
+            <TestIntroCard
+                icon={<PenLine className="size-5" />}
+                category="Tes Grafis (DAP)"
+                title={title}
+                inPortal={inPortal}
+                readSeconds={30}
+                startLabel="Mulai Tes Grafis"
+                onStart={() => setStarted(true)}
+                stats={[
+                    { label: 'Media', value: 'Kanvas Digital' },
+                    {
+                        label: 'Durasi',
+                        value: `${durasiMenit} mnt`,
+                        highlight: true,
+                    },
+                    { label: 'Profil Tokoh', value: '8 Isian' },
+                    { label: 'Alat Bantu', value: 'Undo / Warna' },
+                ]}
+                instructions={[
+                    instruksi,
+                    'Gunakan mouse, trackpad, atau layar sentuh untuk menggambar langsung di kanvas.',
+                    'Setelah selesai menggambar, lengkapi 8 kolom profil karakter tokoh di sebelah kanan.',
+                ]}
+            />
+        );
+    }
 
     const mins = Math.floor(secondsLeft / 60);
     const secs = secondsLeft % 60;
