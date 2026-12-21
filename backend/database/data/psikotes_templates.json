@@ -1,0 +1,5351 @@
+[
+  {
+    "nama_ujian": "Template Psikotes — Posisi Admin",
+    "tipe_ujian": "standar",
+    "durasi_menit": 20,
+    "jenis": "eksternal",
+    "departemen": "HRGA",
+    "butir_soal": [
+      {
+        "id": 1,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah surat masuk yang diarsipkan staff admin baru dalam 5 minggu berturut-turut mengikuti pola: 3, 5, 8, 12, 17, ...?",
+        "opsi": [
+          "21",
+          "22",
+          "23",
+          "24"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 2,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah formulir cuti yang diproses berkurang tiap bulan mengikuti pola: 400, 200, 100, 50, ...?",
+        "opsi": [
+          "20",
+          "25",
+          "30",
+          "40"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 3,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Kode Arsip",
+        "pertanyaan": "Kode label arsip dokumen kantor mengikuti pola: A2, B4, C6, D8, E10, ...?",
+        "opsi": [
+          "F10",
+          "F11",
+          "F12",
+          "F13"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 4,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Istilah Perkantoran",
+        "pertanyaan": "STAPLER : MENYATUKAN KERTAS = PERFORATOR : ...?",
+        "opsi": [
+          "Melubangi kertas untuk arsip",
+          "Menghapus tulisan pada kertas",
+          "Memotong kertas menjadi dua",
+          "Menandai kertas dengan warna"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 5,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Istilah Perkantoran",
+        "pertanyaan": "ADMINISTRASI : PENGELOLAAN DOKUMEN = SOP (Standard Operating Procedure) : ...?",
+        "opsi": [
+          "Panduan langkah kerja baku",
+          "Jadwal cuti karyawan",
+          "Daftar gaji karyawan",
+          "Data pelanggan"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 6,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Prosedur Administrasi",
+        "pertanyaan": "Prosedur otorisasi kas kecil mewajibkan setiap pengeluaran disetujui dan dicatat oleh atasan sebelum uang dikeluarkan (demi kontrol keuangan). Saat ini seorang staff admin sedang mengeluarkan uang kas kecil sesuai prosedur yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Uang belum disetujui",
+          "Pengeluaran sudah disetujui dan dicatat oleh atasan",
+          "Kas kecil kosong",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 7,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Prosedur Administrasi",
+        "pertanyaan": "Setiap pengiriman dokumen penting (kontrak) wajib memiliki tanda terima yang ditandatangani sebelum dokumen dikirim (demi keamanan dokumen). Saat ini seorang staff admin sedang mengirim dokumen kontrak sesuai prosedur yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Tanda terima belum ditandatangani",
+          "Tanda terima sudah ditandatangani",
+          "Dokumen tersebut hilang",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 8,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Administrasi & Statistik",
+        "pertanyaan": "Sebuah kantor memproses total 500.000 lembar dokumen dalam setahun dan tercatat 5 kasus kesalahan input data. Berapa Error Rate per 1.000.000 dokumen? (Error Rate = jumlah kesalahan × 1.000.000 ÷ total dokumen)",
+        "opsi": [
+          "10",
+          "8",
+          "12",
+          "5"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 9,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Administrasi & Statistik",
+        "pertanyaan": "Sebuah gudang ATK menyimpan 15 dus kertas, masing-masing berisi 48 rim. Jika 5% dari total rim rusak karena lembap, berapa rim yang rusak?",
+        "opsi": [
+          "36",
+          "32",
+          "40",
+          "28"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 10,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analisis Argumen",
+        "pertanyaan": "Setelah kantor menerapkan sistem arsip digital baru, jumlah dokumen hilang tercatat turun 25% dalam sebulan. Manajer Admin menyimpulkan penerapan sistem digital adalah satu-satunya penyebab penurunan dokumen hilang. Kelemahan utama kesimpulan tersebut adalah...",
+        "opsi": [
+          "Sistem digital mahal untuk diterapkan",
+          "Kantor cabang lebih kecil dari kantor pusat",
+          "Tidak mempertimbangkan kemungkinan faktor lain yang juga berubah pada waktu yang sama, misalnya pelatihan tambahan atau perbaikan prosedur",
+          "Data 25% tidak akurat"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 11,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah pengajuan cuti yang diterima per hari mengikuti pola: 5, 8, 14, 23, 35, ...?",
+        "opsi": [
+          "50",
+          "48",
+          "47",
+          "52"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 12,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Administrasi & Statistik",
+        "pertanyaan": "Sebuah rak menyimpan 240 map dokumen. Jika 35% map sudah diverifikasi, berapa map yang belum diverifikasi?",
+        "opsi": [
+          "84",
+          "156",
+          "150",
+          "165"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 13,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Administrasi & Statistik",
+        "pertanyaan": "Satu dus kertas HVS memuat 6 lapis dengan 8 rim per lapis. Berapa dus yang dibutuhkan untuk menyimpan 1.200 rim kertas?",
+        "opsi": [
+          "20",
+          "24",
+          "25",
+          "30"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 14,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Administrasi & Statistik",
+        "pertanyaan": "Stok ATK (alat tulis kantor) awal 2.850 unit. Kemudian keluar (didistribusikan) 1.175 unit, masuk (pembelian baru) 640 unit, lalu keluar lagi 890 unit. Berapa stok akhir?",
+        "opsi": [
+          "1.435",
+          "1.325",
+          "1.525",
+          "1.425"
+        ],
+        "jawaban_index": 3
+      },
+      {
+        "id": 15,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Administrasi & Statistik",
+        "pertanyaan": "Perbandingan jumlah map merah : map biru = 3 : 5 dan totalnya 240 unit. Berapa unit map biru?",
+        "opsi": [
+          "150",
+          "90",
+          "120",
+          "100"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 16,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Administrasi & Statistik",
+        "pertanyaan": "Seorang staff admin dapat memindai (scan) 12 lembar dokumen setiap 30 menit. Berapa lembar yang dapat dipindai dalam 4 jam kerja tanpa henti?",
+        "opsi": [
+          "48",
+          "96",
+          "84",
+          "120"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 17,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Administrasi & Statistik",
+        "pertanyaan": "Harga satu rim kertas HVS Rp 84.000. Pembelian minimal 50 rim mendapat diskon 15%. Berapa total bayar untuk 60 rim?",
+        "opsi": [
+          "Rp 4.536.000",
+          "Rp 4.200.000",
+          "Rp 4.284.000",
+          "Rp 4.410.000"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 18,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Administrasi & Statistik",
+        "pertanyaan": "Sebuah lemari arsip berukuran 200 cm x 150 cm x 120 cm (panjang x lebar x tinggi). Kotak arsip berukuran 50 cm x 30 cm x 40 cm. Berapa kotak maksimal yang muat dalam lemari tersebut (disusun rapi)?",
+        "opsi": [
+          "72",
+          "48",
+          "90",
+          "60"
+        ],
+        "jawaban_index": 3
+      },
+      {
+        "id": 19,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Administrasi & Statistik",
+        "pertanyaan": "Jumlah surat masuk yang diproses selama 4 hari: 120, 135, 150, dan 111. Berapa rata-rata surat per hari?",
+        "opsi": [
+          "129",
+          "128",
+          "130",
+          "132"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 20,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Administrasi & Statistik",
+        "pertanyaan": "Gudang ATK berkapasitas 5.000 unit dan saat ini terisi 3.750 unit. Berapa persen kapasitas yang masih kosong?",
+        "opsi": [
+          "75%",
+          "25%",
+          "20%",
+          "30%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 21,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Administrasi & Statistik",
+        "pertanyaan": "Berat satu dus kertas 18 kg. Kapasitas maksimum lift barang 1,5 ton (1 ton = 1.000 kg). Berapa dus maksimal yang boleh diangkat dalam satu kali angkat?",
+        "opsi": [
+          "84",
+          "80",
+          "83",
+          "75"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 22,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Administrasi",
+        "pertanyaan": "Berapa berkas karyawan yang lengkap dengan benar (dari yang diperiksa)?",
+        "opsi": [
+          "380",
+          "381",
+          "341",
+          "361"
+        ],
+        "jawaban_index": 3
+      },
+      {
+        "id": 23,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Administrasi",
+        "pertanyaan": "Berapa persen berkas yang TIDAK lengkap dibandingkan yang diperiksa?",
+        "opsi": [
+          "5%",
+          "4,75%",
+          "4,5%",
+          "6%"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 24,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Administrasi",
+        "pertanyaan": "Berapa total poin catatan administrasi yang dicatat dari 19 berkas yang tidak lengkap pada audit ini?",
+        "opsi": [
+          "270 poin",
+          "285 poin",
+          "300 poin",
+          "315 poin"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 25,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Administrasi",
+        "pertanyaan": "Tindakan yang PALING TEPAT terhadap temuan berkas tidak lengkap tersebut adalah...",
+        "opsi": [
+          "Membiarkan karena mayoritas berkas sudah lengkap",
+          "Mencatat temuan, menghubungi 19 karyawan tsb untuk melengkapi berkas dalam batas waktu tertentu, lalu melapor ke atasan",
+          "Memberi sanksi pemecatan langsung tanpa konfirmasi",
+          "Menunda tindakan sampai audit berikutnya"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 26,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Administrasi",
+        "pertanyaan": "Jika total poin catatan pada audit ini ditambahkan ke total poin sebelumnya, berapa total poin catatan administrasi sekarang?",
+        "opsi": [
+          "1.525 poin",
+          "1.555 poin",
+          "1.240 poin",
+          "1.269 poin"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 27,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Administrasi",
+        "pertanyaan": "Urutan pengerjaan yang PALING TEPAT agar tidak ada tugas yang terlambat adalah...",
+        "opsi": [
+          "P → R → Q",
+          "Q → R → P",
+          "P → Q → R",
+          "R → P → Q"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 28,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Administrasi",
+        "pertanyaan": "Jika urutan yang tepat dijalankan, pukul berapa seluruh tugas selesai?",
+        "opsi": [
+          "10.55",
+          "10.25",
+          "11.15",
+          "10.40"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 29,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Administrasi",
+        "pertanyaan": "Pukul 09.00 Anda baru menyelesaikan Tugas P. Atasan menambahkan Tugas S (permintaan dokumen darurat dari klien, butuh 30 menit, batas waktu 09.45). Tindakan yang PALING TEPAT adalah...",
+        "opsi": [
+          "Mengerjakan S sesuai rencana awal (setelah R dan Q) tanpa memberi tahu siapa pun",
+          "Mengabaikan S karena tidak ada dalam daftar tugas awal",
+          "Segera mengerjakan S karena bersifat mendesak, menunda R/Q, dan melapor ke atasan terkait perubahan prioritas",
+          "Menyelesaikan R dan Q dulu baru mengerjakan S"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 30,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Administrasi",
+        "pertanyaan": "Sejak pukul 09.00, Anda dibantu satu staff admin lain (kecepatan sama): rekan tersebut menangani Tugas S (30 menit) sementara Anda melanjutkan Tugas R (40 menit), keduanya mulai pukul 09.00. Pukul berapa Tugas S dan Tugas R sama-sama selesai?",
+        "opsi": [
+          "09.30",
+          "09.40",
+          "10.00",
+          "10.10"
+        ],
+        "jawaban_index": 1
+      }
+    ]
+  },
+  {
+    "nama_ujian": "Template Psikotes — Dept. Exim (Ekspor-Impor)",
+    "tipe_ujian": "standar",
+    "durasi_menit": 20,
+    "jenis": "eksternal",
+    "departemen": "Exim",
+    "butir_soal": [
+      {
+        "id": 1,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah kontainer yang diekspor per bulan mengikuti pola: 15, 18, 22, 27, 33, ...?",
+        "opsi": [
+          "38",
+          "39",
+          "40",
+          "42"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 2,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah dokumen PIB yang masih tertunda proses customs berkurang tiap minggu mengikuti pola: 480, 240, 120, 60, ...?",
+        "opsi": [
+          "20",
+          "25",
+          "30",
+          "35"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 3,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Kode Dokumen Ekspor",
+        "pertanyaan": "Kode nomor pengajuan PEB mengikuti pola: PEB02, PEB04, PEB06, PEB08, PEB10, ...?",
+        "opsi": [
+          "PEB11",
+          "PEB12",
+          "PEB13",
+          "PEB14"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 4,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Istilah Ekspor-Impor",
+        "pertanyaan": "PEB : BARANG EKSPOR = PIB : ...?",
+        "opsi": [
+          "Barang impor yang masuk",
+          "Proses produksi berjalan",
+          "Perawatan mesin",
+          "Penggajian karyawan"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 5,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Istilah Ekspor-Impor",
+        "pertanyaan": "INCOTERMS : ATURAN PENYERAHAN & BIAYA BARANG = PACKING LIST : ...?",
+        "opsi": [
+          "Daftar rincian isi dan jumlah kemasan barang",
+          "Jadwal produksi",
+          "Daftar gaji",
+          "Denah pabrik"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 6,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Prosedur Ekspor-Impor",
+        "pertanyaan": "Prosedur ekspor mewajibkan setiap barang yang akan dikirim memiliki PEB yang telah disetujui Bea Cukai sebelum dimuat ke kapal (demi kelancaran proses ekspor). Saat ini sebuah kontainer sedang dimuat ke kapal sesuai prosedur yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Kontainer tersebut belum memiliki PEB",
+          "Kontainer tersebut sudah memiliki PEB yang disetujui",
+          "Kontainer tersebut rusak",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 7,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Prosedur Ekspor-Impor",
+        "pertanyaan": "Setiap barang impor wajib memiliki PIB yang telah mendapat SPPB (Surat Persetujuan Pengeluaran Barang) sebelum keluar dari area pelabuhan (demi memastikan kepatuhan kepabeanan). Saat ini sebuah truk sedang membawa barang keluar dari area pelabuhan sesuai prosedur yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Barang tersebut belum memiliki SPPB",
+          "Barang tersebut sudah memiliki SPPB",
+          "Barang tersebut cacat",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 8,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Ekspor-Impor & Logistik",
+        "pertanyaan": "Sebuah pengiriman ekspor berisi 800 unit barang, diambil sampel 80 unit untuk pemeriksaan karantina/surveyor. Berapa persen sampel dari total pengiriman?",
+        "opsi": [
+          "8%",
+          "10%",
+          "12%",
+          "15%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 9,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Ekspor-Impor & Logistik",
+        "pertanyaan": "Dari 300 dokumen PIB yang diproses, 12 dokumen ditolak karena kelengkapan tidak sesuai. Berapa persen tingkat penolakannya?",
+        "opsi": [
+          "3%",
+          "4%",
+          "5%",
+          "6%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 10,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analisis Argumen",
+        "pertanyaan": "Setelah menerapkan sistem pengajuan dokumen ekspor secara online, waktu proses customs clearance tercatat turun 30% dalam sebulan. Manajer Exim menyimpulkan sistem online adalah satu-satunya penyebab penurunan waktu proses. Kelemahan utama kesimpulan tersebut adalah...",
+        "opsi": [
+          "Sistem online butuh biaya tambahan",
+          "Jumlah pengajuan lebih sedikit dari bulan sebelumnya",
+          "Tidak mempertimbangkan kemungkinan faktor lain yang juga berubah pada waktu yang sama, misalnya perubahan kebijakan Bea Cukai atau volume pengiriman",
+          "Data 30% tidak akurat"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 11,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah shipment yang mengalami keterlambatan (delay) tercatat per minggu mengikuti pola: 4, 7, 13, 22, 34, ...?",
+        "opsi": [
+          "46",
+          "48",
+          "49",
+          "52"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 12,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Ekspor-Impor & Logistik",
+        "pertanyaan": "Sebuah pengiriman berisi 150 kontainer. Jika 30% kontainer sudah menyelesaikan proses customs clearance, berapa kontainer yang belum diproses?",
+        "opsi": [
+          "95",
+          "100",
+          "105",
+          "110"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 13,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Ekspor-Impor & Logistik",
+        "pertanyaan": "Satu kontainer dapat memuat 4 lapis dengan 10 pallet per lapis. Berapa kontainer dibutuhkan untuk mengirim 800 pallet?",
+        "opsi": [
+          "16",
+          "18",
+          "20",
+          "22"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 14,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Ekspor-Impor & Logistik",
+        "pertanyaan": "Stok kontainer kosong di depo awal 500 unit. Kemudian keluar (disewa) 180 unit, masuk (dikembalikan) 120 unit, lalu keluar lagi 90 unit. Berapa stok akhir?",
+        "opsi": [
+          "350",
+          "340",
+          "360",
+          "330"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 15,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Ekspor-Impor & Logistik",
+        "pertanyaan": "Perbandingan jumlah dokumen PEB yang disetujui : ditolak = 9 : 1 dan totalnya 400 dokumen. Berapa dokumen yang ditolak?",
+        "opsi": [
+          "30",
+          "35",
+          "40",
+          "45"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 16,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Ekspor-Impor & Logistik",
+        "pertanyaan": "Satu staff dokumen ekspor dapat menyelesaikan 24 dokumen PEB setiap 20 menit. Berapa dokumen yang dapat diselesaikan dalam 5 jam kerja tanpa henti?",
+        "opsi": [
+          "320",
+          "340",
+          "360",
+          "380"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 17,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Ekspor-Impor & Logistik",
+        "pertanyaan": "Biaya demurrage satu kontainer yang terlambat dikeluarkan dari pelabuhan adalah Rp 15.000. Dari 400 kontainer yang diperiksa, 20 kontainer dikenai denda demurrage. Berapa total biaya demurrage?",
+        "opsi": [
+          "Rp 250.000",
+          "Rp 280.000",
+          "Rp 300.000",
+          "Rp 320.000"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 18,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Ekspor-Impor & Logistik",
+        "pertanyaan": "Sebuah rak penyimpanan arsip dokumen ekspor berukuran 200 cm x 100 cm x 100 cm (panjang x lebar x tinggi). Satu dus arsip berukuran 25 cm x 20 cm x 20 cm. Berapa dus maksimal yang muat dalam rak tersebut (disusun rapi)?",
+        "opsi": [
+          "180",
+          "190",
+          "200",
+          "220"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 19,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Ekspor-Impor & Logistik",
+        "pertanyaan": "Jumlah shipment yang tertunda selama 4 hari pengamatan: 18, 22, 26, dan 14. Berapa rata-rata shipment tertunda per hari?",
+        "opsi": [
+          "18",
+          "19",
+          "20",
+          "21"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 20,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Ekspor-Impor & Logistik",
+        "pertanyaan": "Gudang transit ekspor berkapasitas 1.000 kontainer dan saat ini terisi 650 kontainer. Berapa persen kapasitas yang masih kosong?",
+        "opsi": [
+          "30%",
+          "35%",
+          "40%",
+          "45%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 21,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Ekspor-Impor & Logistik",
+        "pertanyaan": "Berat satu dus arsip dokumen ekspor 4 kg. Kapasitas maksimum troli pengangkut arsip 80 kg. Berapa dus maksimal yang boleh diangkat dalam satu kali angkat?",
+        "opsi": [
+          "16",
+          "18",
+          "20",
+          "22"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 22,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Ekspor-Impor",
+        "pertanyaan": "Berapa dokumen dari sampel yang dinyatakan sesuai (lolos) audit?",
+        "opsi": [
+          "55",
+          "56",
+          "57",
+          "60"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 23,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Ekspor-Impor",
+        "pertanyaan": "Berapa persen dokumen bermasalah dibandingkan sampel yang diperiksa (60 dokumen)?",
+        "opsi": [
+          "3%",
+          "4%",
+          "5%",
+          "6%"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 24,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Ekspor-Impor",
+        "pertanyaan": "Berapa total poin pelanggaran kepatuhan yang dicatat dari 3 dokumen bermasalah pada audit ini?",
+        "opsi": [
+          "40 poin",
+          "50 poin",
+          "60 poin",
+          "70 poin"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 25,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Ekspor-Impor",
+        "pertanyaan": "Tindakan yang PALING TEPAT terhadap temuan dokumen bermasalah tersebut adalah...",
+        "opsi": [
+          "Meloloskan seluruh dokumen karena sebagian besar sampel sudah sesuai",
+          "Menahan (hold) proses pengajuan, melakukan verifikasi ulang/memperbesar sampel, dan melaporkan temuan ke eksportir serta atasan",
+          "Langsung menghentikan kerja sama dengan eksportir tanpa klarifikasi",
+          "Menunda tindakan sampai pengajuan berikutnya"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 26,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Ekspor-Impor",
+        "pertanyaan": "Jika total poin pelanggaran pada audit ini ditambahkan ke total poin sebelumnya (140 poin), berapa total poin pelanggaran kepatuhan eksportir tersebut sekarang?",
+        "opsi": [
+          "180 poin",
+          "190 poin",
+          "200 poin",
+          "210 poin"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 27,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Ekspor-Impor",
+        "pertanyaan": "Urutan pengerjaan yang PALING TEPAT agar tidak ada tugas yang terlambat adalah...",
+        "opsi": [
+          "P → R → Q",
+          "Q → R → P",
+          "P → Q → R",
+          "R → P → Q"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 28,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Ekspor-Impor",
+        "pertanyaan": "Jika urutan yang tepat dijalankan, pukul berapa seluruh tugas selesai?",
+        "opsi": [
+          "10.00",
+          "09.50",
+          "10.10",
+          "10.20"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 29,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Ekspor-Impor",
+        "pertanyaan": "Pukul 08.40 Anda baru menyelesaikan Tugas P. Manajer menambahkan Tugas S (dokumen ekspor mendesak permintaan pelanggan, sifat urgent, butuh 25 menit, batas waktu 09.15). Tindakan yang PALING TEPAT adalah...",
+        "opsi": [
+          "Mengerjakan S sesuai rencana awal (setelah R dan Q) tanpa memberi tahu siapa pun",
+          "Mengabaikan S karena tidak ada dalam daftar tugas awal",
+          "Segera mengerjakan S karena bersifat mendesak, menunda R/Q, dan melapor ke manajer terkait perubahan prioritas",
+          "Menyelesaikan R dan Q dulu baru mengerjakan S"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 30,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Ekspor-Impor",
+        "pertanyaan": "Sejak pukul 08.40, Anda dibantu satu staff Exim lain (kecepatan sama): rekan tersebut menangani Tugas S (25 menit) sementara Anda melanjutkan Tugas R (30 menit), keduanya mulai pukul 08.40. Pukul berapa Tugas S dan Tugas R sama-sama selesai (menunggu yang lebih lama)?",
+        "opsi": [
+          "09.00",
+          "09.05",
+          "09.10",
+          "09.15"
+        ],
+        "jawaban_index": 2
+      }
+    ]
+  },
+  {
+    "nama_ujian": "Template Psikotes — Dept. Finance",
+    "tipe_ujian": "standar",
+    "durasi_menit": 20,
+    "jenis": "eksternal",
+    "departemen": "Finance",
+    "butir_soal": [
+      {
+        "id": 1,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah invoice yang diproses tim Accounting per hari mengikuti pola: 12, 15, 19, 24, 30, ...?",
+        "opsi": [
+          "34",
+          "36",
+          "37",
+          "39"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 2,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Saldo piutang tak tertagih (write-off) yang dicatat tiap bulan menurun mengikuti pola: 640, 320, 160, 80, ...?",
+        "opsi": [
+          "30",
+          "35",
+          "40",
+          "45"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 3,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Kode Akun & Pajak",
+        "pertanyaan": "Kode akun buku besar Kas & Bank pada Chart of Account mengikuti pola: 1101, 1103, 1105, 1107, 1109, ...?",
+        "opsi": [
+          "1110",
+          "1111",
+          "1112",
+          "1113"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 4,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Istilah Finance",
+        "pertanyaan": "DEBIT : PENAMBAHAN ASET = KREDIT : ...?",
+        "opsi": [
+          "Penambahan kewajiban atau ekuitas",
+          "Penambahan beban",
+          "Pengurangan pendapatan",
+          "Penghapusan piutang"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 5,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Istilah Finance",
+        "pertanyaan": "PPN : PAJAK ATAS KONSUMSI = PPh 21 : ...?",
+        "opsi": [
+          "Pajak atas penghasilan karyawan",
+          "Pajak atas kendaraan bermotor",
+          "Pajak atas tanah dan bangunan",
+          "Pajak atas ekspor barang"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 6,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Prosedur Finance",
+        "pertanyaan": "Prosedur pembayaran ke supplier mewajibkan setiap invoice dicocokkan (three-way match) dengan Purchase Order dan Surat Jalan/Goods Receipt sebelum dibayar (demi mencegah pembayaran ganda atau salah). Saat ini sebuah invoice sedang diproses untuk pembayaran sesuai prosedur yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Invoice tersebut belum dicocokkan",
+          "Invoice tersebut sudah dicocokkan dengan PO dan Surat Jalan",
+          "Invoice tersebut nilainya salah",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 7,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Prosedur Finance",
+        "pertanyaan": "Setiap pengajuan reimbursement karyawan wajib dilampiri bukti/kuitansi asli dan disetujui atasan sebelum dibayarkan oleh Finance (demi menjaga kontrol biaya). Saat ini sebuah pengajuan reimbursement sedang dibayarkan sesuai prosedur yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Pengajuan tersebut belum disetujui",
+          "Pengajuan tersebut sudah dilampiri bukti asli dan disetujui atasan",
+          "Pengajuan tersebut jumlahnya besar",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 8,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Finance & Pajak",
+        "pertanyaan": "Harga jual sebuah barang sebelum PPN adalah Rp 2.000.000. Jika tarif PPN 11%, berapa total harga termasuk PPN?",
+        "opsi": [
+          "Rp2.200.000",
+          "Rp2.210.000",
+          "Rp2.220.000",
+          "Rp2.250.000"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 9,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Finance & Pajak",
+        "pertanyaan": "Dari total 250 invoice yang diterima bulan ini, 15 invoice ditemukan tidak sesuai (selisih nilai). Berapa persen invoice yang tidak sesuai?",
+        "opsi": [
+          "5%",
+          "6%",
+          "7%",
+          "8%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 10,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analisis Argumen",
+        "pertanyaan": "Setelah menerapkan sistem approval digital untuk reimbursement, waktu proses pembayaran turun 40% dalam sebulan. Manajer Finance menyimpulkan sistem digital adalah satu-satunya penyebab penurunan waktu proses. Kelemahan utama kesimpulan tersebut adalah...",
+        "opsi": [
+          "Sistem digital membutuhkan biaya implementasi",
+          "Jumlah karyawan lebih sedikit dari bulan sebelumnya",
+          "Tidak mempertimbangkan kemungkinan faktor lain yang juga berubah pada waktu yang sama, misalnya penambahan staf approval atau perubahan kebijakan batas nilai",
+          "Data 40% tidak akurat"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 11,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah temuan selisih kas (cash opname) yang dicatat Cost Control per minggu mengikuti pola: 3, 5, 9, 15, 23, ...?",
+        "opsi": [
+          "30",
+          "31",
+          "33",
+          "35"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 12,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Finance & Pajak",
+        "pertanyaan": "Sebuah perusahaan memiliki total biaya produksi Rp 180.000.000 untuk 3.000 unit. Jika 40% dari biaya tersebut adalah biaya bahan baku, berapa total biaya bahan baku?",
+        "opsi": [
+          "Rp70.000.000",
+          "Rp72.000.000",
+          "Rp75.000.000",
+          "Rp80.000.000"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 13,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Finance & Pajak",
+        "pertanyaan": "Aset tetap senilai Rp 240.000.000 disusutkan (depresiasi garis lurus) selama 8 tahun tanpa nilai residu. Berapa beban penyusutan per tahun?",
+        "opsi": [
+          "Rp28.000.000",
+          "Rp30.000.000",
+          "Rp32.000.000",
+          "Rp34.000.000"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 14,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Finance & Pajak",
+        "pertanyaan": "Kas awal bulan Rp 50.000.000. Selama bulan berjalan terdapat penerimaan Rp 35.000.000, pengeluaran Rp 42.000.000, lalu penerimaan tambahan Rp 18.000.000. Berapa saldo kas akhir bulan?",
+        "opsi": [
+          "Rp58.000.000",
+          "Rp60.000.000",
+          "Rp61.000.000",
+          "Rp63.000.000"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 15,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Finance & Pajak",
+        "pertanyaan": "Perbandingan biaya tetap : biaya variabel dalam total biaya produksi = 3 : 7 dan totalnya Rp 500.000.000. Berapa besar biaya tetap?",
+        "opsi": [
+          "Rp120.000.000",
+          "Rp140.000.000",
+          "Rp150.000.000",
+          "Rp160.000.000"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 16,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Finance & Pajak",
+        "pertanyaan": "Satu staf Accounting dapat memposting 18 jurnal setiap 30 menit. Berapa jurnal yang dapat diposting dalam 6 jam kerja tanpa henti?",
+        "opsi": [
+          "200",
+          "210",
+          "216",
+          "220"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 17,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Finance & Pajak",
+        "pertanyaan": "Denda keterlambatan pembayaran pajak adalah 2% per bulan dari pokok pajak. Jika pokok pajak Rp 25.000.000 dan terlambat 3 bulan, berapa total denda?",
+        "opsi": [
+          "Rp1.250.000",
+          "Rp1.500.000",
+          "Rp1.750.000",
+          "Rp2.000.000"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 18,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Finance & Pajak",
+        "pertanyaan": "Gudang arsip dokumen keuangan berkapasitas 1.200 boks dan saat ini terisi 780 boks. Berapa persen kapasitas yang masih kosong?",
+        "opsi": [
+          "30%",
+          "35%",
+          "40%",
+          "45%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 19,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Finance & Pajak",
+        "pertanyaan": "Selisih hasil cash opname harian selama 5 hari tercatat sebagai kekurangan kas: Rp40.000, Rp55.000, Rp30.000, Rp65.000, dan Rp60.000. Berapa rata-rata kekurangan kas per hari?",
+        "opsi": [
+          "Rp45.000",
+          "Rp48.000",
+          "Rp50.000",
+          "Rp52.000"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 20,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Finance & Pajak",
+        "pertanyaan": "Piutang usaha awal periode Rp 320.000.000. Selama periode terjadi penjualan kredit Rp 210.000.000 dan pelunasan piutang oleh pelanggan Rp 260.000.000. Berapa saldo piutang usaha akhir periode?",
+        "opsi": [
+          "Rp260.000.000",
+          "Rp265.000.000",
+          "Rp270.000.000",
+          "Rp275.000.000"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 21,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Finance & Pajak",
+        "pertanyaan": "Rasio lancar (current ratio) dihitung dari aset lancar Rp 900.000.000 dibagi liabilitas lancar Rp 450.000.000. Berapa nilai current ratio tersebut?",
+        "opsi": [
+          "1,5x",
+          "1,8x",
+          "2,0x",
+          "2,5x"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 22,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Finance",
+        "pertanyaan": "Berapa saldo kas kecil menurut catatan (buku) setelah pengeluaran dan pengisian ulang tersebut?",
+        "opsi": [
+          "Rp3.600.000",
+          "Rp3.700.000",
+          "Rp3.800.000",
+          "Rp3.900.000"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 23,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Finance",
+        "pertanyaan": "Berapa selisih antara saldo menurut catatan dan saldo fisik hasil cash count?",
+        "opsi": [
+          "Rp100.000",
+          "Rp150.000",
+          "Rp200.000",
+          "Rp250.000"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 24,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Finance",
+        "pertanyaan": "Berapa persen selisih tersebut dibandingkan saldo menurut catatan?",
+        "opsi": [
+          "≈4%",
+          "≈5%",
+          "≈6%",
+          "≈7%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 25,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Finance",
+        "pertanyaan": "Tindakan yang PALING TEPAT terhadap selisih kas kecil tersebut adalah...",
+        "opsi": [
+          "Menutup selisih dengan mencatatnya sebagai pendapatan lain-lain tanpa investigasi",
+          "Mendiamkan selisih karena nilainya kecil",
+          "Menelusuri penyebab selisih, mendokumentasikan temuan, dan melaporkannya ke atasan/internal audit sesuai kebijakan",
+          "Meminta pemegang kas kecil mengganti langsung tanpa pencatatan"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 26,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Finance",
+        "pertanyaan": "Jika selisih kekurangan kas ini adalah temuan ke-3 pada pemegang kas kecil yang sama dalam tahun berjalan, langkah PALING TEPAT selanjutnya adalah...",
+        "opsi": [
+          "Mengabaikan karena sudah pernah terjadi sebelumnya",
+          "Meningkatkan pengawasan/kontrol dan mengevaluasi kelayakan pemegang kas kecil tersebut sesuai kebijakan internal",
+          "Langsung memberhentikan pemegang kas kecil tanpa proses",
+          "Menaikkan saldo kas kecil agar selisih tidak terlihat"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 27,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Finance",
+        "pertanyaan": "Urutan pengerjaan yang PALING TEPAT agar tidak ada tugas yang terlambat adalah...",
+        "opsi": [
+          "P → R → Q",
+          "Q → R → P",
+          "P → Q → R",
+          "R → P → Q"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 28,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Finance",
+        "pertanyaan": "Jika urutan yang tepat dijalankan, pukul berapa seluruh tugas selesai?",
+        "opsi": [
+          "10.00",
+          "09.50",
+          "10.10",
+          "10.20"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 29,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Finance",
+        "pertanyaan": "Pukul 08.40 Anda baru menyelesaikan Tugas P. Atasan menambahkan Tugas S (permintaan data mendesak dari auditor eksternal, butuh 25 menit, batas waktu 09.15). Tindakan yang PALING TEPAT adalah...",
+        "opsi": [
+          "Mengerjakan S sesuai rencana awal (setelah R dan Q) tanpa memberi tahu siapa pun",
+          "Mengabaikan S karena tidak ada dalam daftar tugas awal",
+          "Segera mengerjakan S karena bersifat mendesak, menunda R/Q, dan melapor ke atasan terkait perubahan prioritas",
+          "Menyelesaikan R dan Q dulu baru mengerjakan S"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 30,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Finance",
+        "pertanyaan": "Sejak pukul 08.40, Anda dibantu satu staf Accounting lain (kecepatan sama): rekan tersebut menangani Tugas S (25 menit) sementara Anda melanjutkan Tugas R (30 menit), keduanya mulai pukul 08.40. Pukul berapa Tugas S dan Tugas R sama-sama selesai (menunggu yang lebih lama)?",
+        "opsi": [
+          "09.00",
+          "09.05",
+          "09.10",
+          "09.15"
+        ],
+        "jawaban_index": 2
+      }
+    ]
+  },
+  {
+    "nama_ujian": "Template Psikotes — Dept. HR",
+    "tipe_ujian": "standar",
+    "durasi_menit": 20,
+    "jenis": "eksternal",
+    "departemen": "Human Resources",
+    "butir_soal": [
+      {
+        "id": 1,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah pelamar yang mendaftar posisi Staff Admin melalui portal rekrutmen per minggu mengikuti pola: 15, 18, 22, 27, 33, ...?",
+        "opsi": [
+          "38",
+          "39",
+          "40",
+          "42"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 2,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah karyawan yang mengajukan resign per bulan menurun mengikuti pola: 480, 240, 120, 60, ...?",
+        "opsi": [
+          "20",
+          "25",
+          "30",
+          "35"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 3,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Kode Administrasi HR",
+        "pertanyaan": "Kode induk karyawan (NIK internal) baru mengikuti pola: E2, E4, E6, E8, E10, ...?",
+        "opsi": [
+          "E11",
+          "E12",
+          "E13",
+          "E14"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 4,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Istilah HR",
+        "pertanyaan": "REKRUTMEN : PROSES MENCARI & MENYELEKSI KARYAWAN BARU = ONBOARDING : ...?",
+        "opsi": [
+          "Proses memperkenalkan dan mengintegrasikan karyawan baru ke perusahaan",
+          "Proses menegosiasikan gaji",
+          "Proses pemutusan hubungan kerja",
+          "Proses audit kehadiran"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 5,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Istilah HR",
+        "pertanyaan": "KPI : TOLOK UKUR PENILAIAN KINERJA = SOP : ...?",
+        "opsi": [
+          "Panduan langkah kerja baku",
+          "Daftar gaji karyawan",
+          "Jadwal cuti tahunan",
+          "Struktur organisasi"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 6,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Prosedur HR",
+        "pertanyaan": "Prosedur perusahaan mewajibkan setiap karyawan baru menandatangani kontrak kerja dan mengikuti orientasi sebelum mendapatkan akses sistem internal (demi kepatuhan administrasi). Saat ini seorang karyawan baru sedang menggunakan akses sistem internal sesuai prosedur yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Karyawan tersebut belum menandatangani kontrak",
+          "Karyawan tersebut sudah menandatangani kontrak dan mengikuti orientasi",
+          "Karyawan tersebut akan mengundurkan diri",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 7,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Prosedur HR",
+        "pertanyaan": "Setiap pengajuan cuti wajib disetujui atasan langsung dan tercatat di sistem HRIS sebelum tanggal cuti berlaku (demi menjaga kelancaran operasional). Saat ini seorang karyawan sedang menjalani cuti sesuai prosedur yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Cuti tersebut belum disetujui",
+          "Cuti tersebut sudah disetujui atasan dan tercatat di HRIS",
+          "Cuti tersebut akan dibatalkan",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 8,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan HR & Statistik",
+        "pertanyaan": "Sebuah perusahaan memiliki 800 karyawan, dan tim HR melakukan survei kepuasan kerja terhadap sampel 80 karyawan. Berapa persen sampel dari total karyawan?",
+        "opsi": [
+          "8%",
+          "10%",
+          "12%",
+          "15%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 9,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan HR & Statistik",
+        "pertanyaan": "Dari 300 karyawan yang mengikuti asesmen tahunan, 12 orang dinyatakan perlu pelatihan tambahan (below standard). Berapa persen tingkat below standard-nya?",
+        "opsi": [
+          "3%",
+          "4%",
+          "5%",
+          "6%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 10,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analisis Argumen",
+        "pertanyaan": "Setelah menerapkan sistem absensi digital, jumlah keterlambatan karyawan tercatat turun 30% dalam sebulan. Manajer HR menyimpulkan penerapan absensi digital adalah satu-satunya penyebab penurunan keterlambatan. Kelemahan utama kesimpulan tersebut adalah...",
+        "opsi": [
+          "Absensi digital butuh biaya instalasi",
+          "Jumlah karyawan lebih sedikit dari bulan sebelumnya",
+          "Tidak mempertimbangkan kemungkinan faktor lain yang juga berubah pada waktu yang sama, misalnya perubahan jadwal shift atau kebijakan baru",
+          "Data 30% tidak akurat"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 11,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah keluhan karyawan (employee complaint) yang dicatat HR per minggu mengikuti pola: 4, 7, 13, 22, 34, ...?",
+        "opsi": [
+          "46",
+          "48",
+          "49",
+          "52"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 12,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan HR & Statistik",
+        "pertanyaan": "Sebuah perusahaan menerima 150 lamaran kerja. Jika 30% lamaran sudah diverifikasi HR, berapa lamaran yang belum diverifikasi?",
+        "opsi": [
+          "95",
+          "100",
+          "105",
+          "110"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 13,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan HR & Statistik",
+        "pertanyaan": "Satu rak arsip berkas karyawan menampung 4 baris dengan 10 folder per baris. Berapa rak dibutuhkan untuk menyimpan 800 folder karyawan?",
+        "opsi": [
+          "16",
+          "18",
+          "20",
+          "22"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 14,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan HR & Statistik",
+        "pertanyaan": "Stok formulir cuti di HR awalnya 500 lembar. Kemudian keluar (dipakai) 180 lembar, masuk (pengadaan baru) 120 lembar, lalu keluar lagi 90 lembar. Berapa stok akhir?",
+        "opsi": [
+          "350",
+          "340",
+          "360",
+          "330"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 15,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan HR & Statistik",
+        "pertanyaan": "Perbandingan jumlah karyawan tetap : karyawan kontrak = 9 : 1 dan totalnya 400 orang. Berapa jumlah karyawan kontrak?",
+        "opsi": [
+          "30",
+          "35",
+          "40",
+          "45"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 16,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan HR & Statistik",
+        "pertanyaan": "Satu staf HR dapat memproses 24 berkas administrasi setiap 20 menit. Berapa berkas yang dapat diproses dalam 5 jam kerja tanpa henti?",
+        "opsi": [
+          "320",
+          "340",
+          "360",
+          "380"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 17,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan HR & Statistik",
+        "pertanyaan": "Biaya cetak dan administrasi satu Surat Peringatan (SP) adalah Rp 15.000. Dari 400 karyawan yang dievaluasi, 20 orang menerima SP. Berapa total biaya administrasi SP tersebut?",
+        "opsi": [
+          "Rp 250.000",
+          "Rp 280.000",
+          "Rp 300.000",
+          "Rp 320.000"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 18,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan HR & Statistik",
+        "pertanyaan": "Sebuah lemari arsip berukuran 200 cm x 100 cm x 100 cm (panjang x lebar x tinggi). Satu boks arsip berukuran 25 cm x 20 cm x 20 cm. Berapa boks maksimal yang muat dalam lemari tersebut (disusun rapi)?",
+        "opsi": [
+          "180",
+          "190",
+          "200",
+          "220"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 19,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan HR & Statistik",
+        "pertanyaan": "Jumlah karyawan yang absen tanpa keterangan selama 4 hari kerja: 18, 22, 26, dan 14. Berapa rata-rata absen per hari?",
+        "opsi": [
+          "18",
+          "19",
+          "20",
+          "21"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 20,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan HR & Statistik",
+        "pertanyaan": "Ruang arsip HR berkapasitas 1.000 berkas dan saat ini terisi 650 berkas. Berapa persen kapasitas yang masih kosong?",
+        "opsi": [
+          "30%",
+          "35%",
+          "40%",
+          "45%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 21,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan HR & Statistik",
+        "pertanyaan": "Berat satu boks arsip karyawan 4 kg. Kapasitas maksimum troli pengangkut 80 kg. Berapa boks maksimal yang boleh diangkat dalam satu kali angkat?",
+        "opsi": [
+          "16",
+          "18",
+          "20",
+          "22"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 22,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus HR",
+        "pertanyaan": "Berapa berkas pelamar yang dinyatakan sesuai syarat (lolos) dari sampel yang diperiksa?",
+        "opsi": [
+          "55",
+          "56",
+          "57",
+          "60"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 23,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus HR",
+        "pertanyaan": "Berapa persen berkas TMS dibandingkan sampel yang diperiksa (60 berkas)?",
+        "opsi": [
+          "3%",
+          "4%",
+          "5%",
+          "6%"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 24,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus HR",
+        "pertanyaan": "Berapa total poin catatan ketidaksesuaian yang dicatat dari 3 berkas TMS pada verifikasi ini?",
+        "opsi": [
+          "40 poin",
+          "50 poin",
+          "60 poin",
+          "70 poin"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 25,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus HR",
+        "pertanyaan": "Tindakan yang PALING TEPAT terhadap temuan berkas TMS tersebut adalah...",
+        "opsi": [
+          "Meloloskan seluruh pelamar karena sebagian besar berkas sudah sesuai",
+          "Menahan (hold) berkas TMS, melakukan verifikasi ulang/konfirmasi ke pelamar, dan melaporkan temuan ke atasan sesuai SOP",
+          "Langsung mendiskualifikasi seluruh pelamar tanpa klarifikasi",
+          "Menunda tindakan sampai tahap seleksi berikutnya"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 26,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus HR",
+        "pertanyaan": "Jika total poin catatan pada verifikasi ini ditambahkan ke total poin sebelumnya (140 poin), berapa total poin catatan ketidaksesuaian sekarang?",
+        "opsi": [
+          "180 poin",
+          "190 poin",
+          "200 poin",
+          "210 poin"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 27,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus HR",
+        "pertanyaan": "Urutan pengerjaan yang PALING TEPAT agar tidak ada tugas yang terlambat adalah...",
+        "opsi": [
+          "P → R → Q",
+          "Q → R → P",
+          "P → Q → R",
+          "R → P → Q"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 28,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus HR",
+        "pertanyaan": "Jika urutan yang tepat dijalankan, pukul berapa seluruh tugas selesai?",
+        "opsi": [
+          "10.00",
+          "09.50",
+          "10.10",
+          "10.20"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 29,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus HR",
+        "pertanyaan": "Pukul 08.40 Anda baru menyelesaikan Tugas P. Atasan menambahkan Tugas S (permintaan mendesak dari karyawan terkait masalah gaji yang perlu klarifikasi cepat, butuh 25 menit, batas waktu 09.15). Tindakan yang PALING TEPAT adalah...",
+        "opsi": [
+          "Mengerjakan S sesuai rencana awal (setelah R dan Q) tanpa memberi tahu siapa pun",
+          "Mengabaikan S karena tidak ada dalam daftar tugas awal",
+          "Segera mengerjakan S karena bersifat mendesak, menunda R/Q, dan melapor ke atasan terkait perubahan prioritas",
+          "Menyelesaikan R dan Q dulu baru mengerjakan S"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 30,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus HR",
+        "pertanyaan": "Sejak pukul 08.40, Anda dibantu satu staf HR lain (kecepatan sama): rekan tersebut menangani Tugas S (25 menit) sementara Anda melanjutkan Tugas R (30 menit), keduanya mulai pukul 08.40. Pukul berapa Tugas S dan Tugas R sama-sama selesai (menunggu yang lebih lama)?",
+        "opsi": [
+          "09.00",
+          "09.05",
+          "09.10",
+          "09.15"
+        ],
+        "jawaban_index": 2
+      }
+    ]
+  },
+  {
+    "nama_ujian": "Template Psikotes — Dept. HSE",
+    "tipe_ujian": "standar",
+    "durasi_menit": 20,
+    "jenis": "eksternal",
+    "departemen": "HSE",
+    "butir_soal": [
+      {
+        "id": 1,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah pelaksanaan Toolbox Meeting (TBM) yang diikuti operator baru dalam 5 minggu berturut-turut mengikuti pola: 3, 5, 8, 12, 17, ...?",
+        "opsi": [
+          "21",
+          "22",
+          "23",
+          "24"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 2,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah APD (Alat Pelindung Diri) yang diganti karena rusak berkurang tiap bulan mengikuti pola: 400, 200, 100, 50, ...?",
+        "opsi": [
+          "20",
+          "25",
+          "30",
+          "40"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 3,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Kode Area K3",
+        "pertanyaan": "Kode label pemeriksaan APAR (Alat Pemadam Api Ringan) mengikuti pola: A2, B4, C6, D8, E10, ...?",
+        "opsi": [
+          "F10",
+          "F11",
+          "F12",
+          "F13"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 4,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Istilah K3",
+        "pertanyaan": "APAR : MEMADAMKAN API = EARPLUG : ...?",
+        "opsi": [
+          "Melindungi pendengaran",
+          "Melindungi mata",
+          "Melindungi tangan",
+          "Melindungi kepala"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 5,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Istilah K3",
+        "pertanyaan": "K3 : KESELAMATAN KERJA = MSDS (Material Safety Data Sheet) : ...?",
+        "opsi": [
+          "Informasi bahaya bahan kimia",
+          "Prosedur evakuasi",
+          "Jadwal inspeksi",
+          "Data produksi"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 6,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Prosedur K3",
+        "pertanyaan": "Prosedur LOTO (Lockout Tagout) mewajibkan mesin dimatikan, dikunci, dan diberi label sebelum perbaikan dilakukan (demi keselamatan teknisi). Saat ini seorang teknisi sedang memperbaiki mesin sesuai prosedur yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Mesin belum dimatikan",
+          "Mesin sudah dimatikan, dikunci, dan diberi label",
+          "Mesin sedang rusak berat",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 7,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Prosedur K3",
+        "pertanyaan": "Setiap pekerjaan panas (hot work) seperti pengelasan wajib memiliki izin kerja (Permit to Work) yang disetujui sebelum pekerjaan dimulai (demi keselamatan). Saat ini seorang pekerja sedang melakukan pengelasan sesuai prosedur yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Izin kerja belum disetujui",
+          "Izin kerja sudah disetujui",
+          "Pekerjaan tersebut ilegal",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 8,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan K3 & Statistik",
+        "pertanyaan": "Sebuah pabrik memiliki total 500.000 jam kerja dalam setahun dan tercatat 5 kasus kecelakaan kerja. Berapa Frequency Rate (FR) per 1.000.000 jam kerja? (FR = jumlah kecelakaan × 1.000.000 ÷ total jam kerja)",
+        "opsi": [
+          "10",
+          "8",
+          "12",
+          "5"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 9,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan K3 & Statistik",
+        "pertanyaan": "Sebuah gudang bahan kimia menyimpan 15 drum, masing-masing berisi 48 liter. Jika terjadi tumpahan sebesar 5% dari total volume, berapa liter yang tumpah?",
+        "opsi": [
+          "36",
+          "32",
+          "40",
+          "28"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 10,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analisis Argumen",
+        "pertanyaan": "Setelah perusahaan memasang poster keselamatan baru di area produksi, jumlah kecelakaan kerja tercatat turun 25% dalam sebulan. Manajer HSE menyimpulkan pemasangan poster adalah satu-satunya penyebab penurunan kecelakaan. Kelemahan utama kesimpulan tersebut adalah...",
+        "opsi": [
+          "Poster mahal untuk dicetak",
+          "Area produksi lebih kecil dari pabrik lain",
+          "Tidak mempertimbangkan kemungkinan faktor lain yang juga berubah pada waktu yang sama, misalnya pelatihan tambahan atau perbaikan mesin",
+          "Data 25% tidak akurat"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 11,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah laporan near-miss yang dilaporkan per hari mengikuti pola: 5, 8, 14, 23, 35, ...?",
+        "opsi": [
+          "50",
+          "48",
+          "47",
+          "52"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 12,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan K3 & Statistik",
+        "pertanyaan": "Sebuah truk mengangkut 240 tabung gas. Jika 35% tabung sudah diturunkan dan diperiksa, berapa tabung yang belum diperiksa?",
+        "opsi": [
+          "84",
+          "156",
+          "150",
+          "165"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 13,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan K3 & Statistik",
+        "pertanyaan": "Satu palet APD (helm) memuat 6 lapis dengan 8 dus per lapis. Berapa palet yang dibutuhkan untuk menyimpan 1.200 dus helm?",
+        "opsi": [
+          "20",
+          "24",
+          "25",
+          "30"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 14,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan K3 & Statistik",
+        "pertanyaan": "Stok APD awal 2.850 unit. Kemudian keluar (didistribusikan) 1.175 unit, masuk (pembelian baru) 640 unit, lalu keluar lagi 890 unit. Berapa stok akhir?",
+        "opsi": [
+          "1.435",
+          "1.325",
+          "1.525",
+          "1.425"
+        ],
+        "jawaban_index": 3
+      },
+      {
+        "id": 15,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan K3 & Statistik",
+        "pertanyaan": "Perbandingan jumlah APAR jenis CO2 : Powder = 3 : 5 dan totalnya 240 unit. Berapa unit APAR jenis Powder?",
+        "opsi": [
+          "150",
+          "90",
+          "120",
+          "100"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 16,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan K3 & Statistik",
+        "pertanyaan": "Sebuah tim HSE dapat menginspeksi 12 titik APAR setiap 30 menit. Berapa titik yang dapat diperiksa dalam 4 jam kerja tanpa henti?",
+        "opsi": [
+          "48",
+          "96",
+          "84",
+          "120"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 17,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan K3 & Statistik",
+        "pertanyaan": "Harga satu unit APD lengkap (coverall) Rp 84.000. Pembelian minimal 50 unit mendapat diskon 15%. Berapa total bayar untuk 60 unit?",
+        "opsi": [
+          "Rp 4.536.000",
+          "Rp 4.200.000",
+          "Rp 4.284.000",
+          "Rp 4.410.000"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 18,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan K3 & Statistik",
+        "pertanyaan": "Sebuah lemari penyimpanan APD berukuran 200 cm x 150 cm x 120 cm (panjang x lebar x tinggi). Kotak APD berukuran 50 cm x 30 cm x 40 cm. Berapa kotak maksimal yang muat dalam lemari tersebut (disusun rapi)?",
+        "opsi": [
+          "72",
+          "48",
+          "90",
+          "60"
+        ],
+        "jawaban_index": 3
+      },
+      {
+        "id": 19,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan K3 & Statistik",
+        "pertanyaan": "Jumlah temuan unsafe condition selama 4 hari inspeksi: 120, 135, 150, dan 111. Berapa rata-rata temuan per hari?",
+        "opsi": [
+          "129",
+          "128",
+          "130",
+          "132"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 20,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan K3 & Statistik",
+        "pertanyaan": "Gudang APD berkapasitas 5.000 unit dan saat ini terisi 3.750 unit. Berapa persen kapasitas yang masih kosong?",
+        "opsi": [
+          "75%",
+          "25%",
+          "20%",
+          "30%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 21,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan K3 & Statistik",
+        "pertanyaan": "Berat satu tabung gas 18 kg. Kapasitas maksimum forklift pengangkut tabung 1,5 ton (1 ton = 1.000 kg). Berapa tabung maksimal yang boleh diangkat dalam satu kali angkat?",
+        "opsi": [
+          "84",
+          "80",
+          "83",
+          "75"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 22,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus K3",
+        "pertanyaan": "Berapa karyawan yang memakai APD lengkap dengan benar (dari yang hadir)?",
+        "opsi": [
+          "380",
+          "381",
+          "341",
+          "361"
+        ],
+        "jawaban_index": 3
+      },
+      {
+        "id": 23,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus K3",
+        "pertanyaan": "Berapa persen karyawan yang TIDAK memakai APD lengkap dibandingkan yang hadir?",
+        "opsi": [
+          "5%",
+          "4,75%",
+          "4,5%",
+          "6%"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 24,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus K3",
+        "pertanyaan": "Berapa total poin pelanggaran K3 yang dicatat dari 19 karyawan yang tidak memakai APD lengkap pada sidak ini?",
+        "opsi": [
+          "270 poin",
+          "285 poin",
+          "300 poin",
+          "315 poin"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 25,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus K3",
+        "pertanyaan": "Tindakan yang PALING TEPAT terhadap temuan pelanggaran APD tersebut adalah...",
+        "opsi": [
+          "Membiarkan karena mayoritas karyawan sudah memakai APD",
+          "Menghentikan sementara pekerjaan 19 karyawan tsb, mencatat pelanggaran, memberikan APD dan edukasi ulang, lalu melapor ke atasan",
+          "Memberi sanksi pemecatan langsung tanpa pembinaan",
+          "Menunda tindakan sampai sidak berikutnya"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 26,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus K3",
+        "pertanyaan": "Jika total poin pelanggaran pada sidak ini ditambahkan ke total poin sebelumnya, berapa total poin pelanggaran K3 area tersebut sekarang?",
+        "opsi": [
+          "1.525 poin",
+          "1.555 poin",
+          "1.240 poin",
+          "1.269 poin"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 27,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus K3",
+        "pertanyaan": "Urutan pengerjaan yang PALING TEPAT agar tidak ada tugas yang terlambat/insiden tidak tertangani adalah...",
+        "opsi": [
+          "P → R → Q",
+          "Q → R → P",
+          "P → Q → R",
+          "R → P → Q"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 28,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus K3",
+        "pertanyaan": "Jika urutan yang tepat dijalankan, pukul berapa seluruh tugas selesai?",
+        "opsi": [
+          "10.55",
+          "10.25",
+          "11.15",
+          "10.40"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 29,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus K3",
+        "pertanyaan": "Pukul 09.00 Anda baru menyelesaikan Tugas P. Supervisor menambahkan Tugas S (tumpahan bahan kimia, sifat darurat, butuh 30 menit, batas waktu 09.45). Tindakan yang PALING TEPAT adalah...",
+        "opsi": [
+          "Mengerjakan S sesuai rencana awal (setelah R dan Q) tanpa memberi tahu siapa pun",
+          "Mengabaikan S karena tidak ada dalam daftar tugas awal",
+          "Segera mengerjakan S karena bersifat darurat, menunda R/Q, dan melapor ke supervisor terkait perubahan prioritas",
+          "Menyelesaikan R dan Q dulu baru mengerjakan S"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 30,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus K3",
+        "pertanyaan": "Sejak pukul 09.00, Anda dibantu satu petugas HSE lain (kecepatan sama): rekan tersebut menangani Tugas S (30 menit) sementara Anda melanjutkan Tugas R (40 menit), keduanya mulai pukul 09.00. Pukul berapa Tugas S dan Tugas R sama-sama selesai?",
+        "opsi": [
+          "09.30",
+          "09.40",
+          "10.00",
+          "10.10"
+        ],
+        "jawaban_index": 1
+      }
+    ]
+  },
+  {
+    "nama_ujian": "Template Psikotes — Level Managerial",
+    "tipe_ujian": "standar",
+    "durasi_menit": 25,
+    "jenis": "eksternal",
+    "departemen": null,
+    "butir_soal": [
+      {
+        "id": 1,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Target penjualan bulanan tim Sales meningkat mengikuti pola: 40, 46, 53, 61, 70, ...?",
+        "opsi": [
+          "78",
+          "79",
+          "80",
+          "81"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 2,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah komplain pelanggan yang belum terselesaikan tiap minggu menurun mengikuti pola: 243, 162, 108, 72, 48, ...?",
+        "opsi": [
+          "30",
+          "32",
+          "34",
+          "36"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 3,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah karyawan baru yang direkrut tiap kuartal mengikuti pola: 5, 8, 13, 20, 29, ...?",
+        "opsi": [
+          "38",
+          "39",
+          "40",
+          "41"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 4,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Persentase pencapaian target produksi tiap bulan mencatat pola: 70%, 75%, 81%, 88%, ...?",
+        "opsi": [
+          "94%",
+          "95%",
+          "96%",
+          "97%"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 5,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Skor engagement karyawan hasil survei tahunan mengikuti pola: 62, 65, 70, 77, 86, ...?",
+        "opsi": [
+          "93",
+          "95",
+          "97",
+          "99"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 6,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah proyek yang berhasil diselesaikan tim tiap bulan mengikuti pola: 2, 3, 5, 8, 13, ...?",
+        "opsi": [
+          "18",
+          "19",
+          "20",
+          "21"
+        ],
+        "jawaban_index": 3
+      },
+      {
+        "id": 7,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Manajemen",
+        "pertanyaan": "DELEGASI : PEMBERIAN WEWENANG = SUPERVISI : ...?",
+        "opsi": [
+          "Pengawasan pelaksanaan tugas",
+          "Penambahan beban kerja",
+          "Pemberian sanksi",
+          "Penentuan gaji"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 8,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Manajemen",
+        "pertanyaan": "KPI : UKURAN KINERJA = SOP : ...?",
+        "opsi": [
+          "Standar prosedur pelaksanaan kerja",
+          "Jumlah insentif karyawan",
+          "Struktur organisasi",
+          "Rencana anggaran tahunan"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 9,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Manajemen",
+        "pertanyaan": "MENTOR : MEMBIMBING = INSPEKTUR : ...?",
+        "opsi": [
+          "Memeriksa/mengaudit kepatuhan",
+          "Memotivasi tim",
+          "Merekrut karyawan",
+          "Menetapkan gaji"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 10,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Manajemen",
+        "pertanyaan": "TURNOVER TINGGI : BIAYA REKRUTMEN MENINGKAT = ABSENSI TINGGI : ...?",
+        "opsi": [
+          "Produktivitas menurun",
+          "Gaji karyawan naik",
+          "Jumlah pelanggan bertambah",
+          "Laba perusahaan otomatis naik"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 11,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Kepemimpinan",
+        "pertanyaan": "Kebijakan perusahaan mewajibkan setiap keputusan pemberhentian karyawan (PHK) disetujui oleh HR Manager dan Direktur sebelum dieksekusi. Saat ini seorang karyawan resmi diberhentikan sesuai kebijakan yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Keputusan tersebut belum disetujui HR Manager",
+          "Keputusan tersebut telah disetujui HR Manager dan Direktur",
+          "Karyawan tersebut melakukan pelanggaran berat",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 12,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Kepemimpinan",
+        "pertanyaan": "Setiap proposal anggaran di atas Rp 500 juta wajib melalui review komite anggaran sebelum disetujui Direktur. Saat ini proposal senilai Rp 700 juta sedang menunggu persetujuan akhir Direktur sesuai prosedur yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Proposal tersebut belum direview komite anggaran",
+          "Proposal tersebut telah melalui review komite anggaran",
+          "Proposal tersebut pasti disetujui",
+          "Proposal tersebut nilainya salah"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 13,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Kepemimpinan",
+        "pertanyaan": "Semua manajer di divisi Produksi wajib menghadiri rapat evaluasi mingguan setiap Senin. Budi adalah manajer di divisi Produksi. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Budi tidak pernah absen rapat",
+          "Budi wajib menghadiri rapat evaluasi mingguan setiap Senin",
+          "Budi adalah manajer terbaik",
+          "Budi memimpin rapat tersebut"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 14,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Kepemimpinan",
+        "pertanyaan": "Kebijakan cuti tahunan mengharuskan pengajuan diajukan minimal 3 hari kerja sebelumnya dan disetujui atasan langsung. Saat ini cuti seorang staf telah disetujui dan berjalan sesuai kebijakan yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Staf tersebut mengajukan cuti mendadak",
+          "Pengajuan cuti sudah diajukan sesuai tenggat dan disetujui atasan",
+          "Atasan sedang cuti juga",
+          "Staf tersebut akan cuti selama sebulan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 15,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Kepemimpinan",
+        "pertanyaan": "Jika target produksi bulanan tidak tercapai tiga bulan berturut-turut, manajer wajib menyusun rencana perbaikan (corrective action plan) dan mempresentasikannya ke Direktur. Departemen Produksi saat ini tidak mencapai target selama 3 bulan berturut-turut. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Manajer akan diberhentikan",
+          "Manajer wajib menyusun dan mempresentasikan rencana perbaikan ke Direktur",
+          "Target akan diturunkan",
+          "Departemen akan ditutup"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 16,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Kepemimpinan",
+        "pertanyaan": "Tidak ada karyawan yang boleh mengakses data gaji tanpa otorisasi dari HR Manager. Saat ini seorang staf sedang mengakses data gaji perusahaan sesuai kebijakan yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Staf tersebut melanggar kebijakan",
+          "Staf tersebut telah mendapat otorisasi dari HR Manager",
+          "Staf tersebut adalah bagian dari tim HR",
+          "Tidak dapat disimpulkan apa pun"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 17,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Bisnis & Anggaran",
+        "pertanyaan": "Anggaran operasional divisi Marketing tahun ini Rp 1.200.000.000 dengan realisasi hingga bulan ke-9 sebesar Rp 810.000.000. Berapa persen anggaran yang sudah terealisasi?",
+        "opsi": [
+          "65%",
+          "67,5%",
+          "70%",
+          "72,5%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 18,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Bisnis & Anggaran",
+        "pertanyaan": "Target penjualan tahunan Rp 24.000.000.000. Hingga akhir kuartal ke-3 tercapai Rp 16.800.000.000. Berapa sisa target yang harus dicapai pada kuartal ke-4?",
+        "opsi": [
+          "Rp6.800.000.000",
+          "Rp7.000.000.000",
+          "Rp7.200.000.000",
+          "Rp7.400.000.000"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 19,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Bisnis & Anggaran",
+        "pertanyaan": "Biaya operasional tim sebesar Rp 450.000.000 per bulan menghasilkan output senilai Rp 630.000.000. Berapa rasio efisiensi (output/biaya) tim tersebut?",
+        "opsi": [
+          "1,2x",
+          "1,3x",
+          "1,4x",
+          "1,5x"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 20,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Bisnis & Anggaran",
+        "pertanyaan": "Sebuah tim terdiri dari 8 orang menyelesaikan proyek dalam 15 hari kerja. Jika tim ditambah menjadi 12 orang dengan produktivitas per orang sama, berapa hari yang dibutuhkan untuk proyek yang sama?",
+        "opsi": [
+          "8 hari",
+          "9 hari",
+          "10 hari",
+          "11 hari"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 21,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Bisnis & Anggaran",
+        "pertanyaan": "Perusahaan menargetkan penurunan biaya produksi sebesar 12% dari biaya saat ini Rp 2.500.000.000. Berapa target biaya produksi setelah penurunan?",
+        "opsi": [
+          "Rp2.150.000.000",
+          "Rp2.200.000.000",
+          "Rp2.250.000.000",
+          "Rp2.300.000.000"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 22,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Bisnis & Anggaran",
+        "pertanyaan": "Rasio profit margin dihitung dari laba bersih Rp 360.000.000 dibagi total pendapatan Rp 1.800.000.000. Berapa persen profit margin tersebut?",
+        "opsi": [
+          "15%",
+          "18%",
+          "20%",
+          "22%"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 23,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Bisnis & Anggaran",
+        "pertanyaan": "Jumlah karyawan di sebuah divisi 60 orang, dengan turnover rate 15% per tahun. Berapa jumlah karyawan yang diperkirakan keluar dalam setahun?",
+        "opsi": [
+          "6 orang",
+          "8 orang",
+          "9 orang",
+          "10 orang"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 24,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Bisnis & Anggaran",
+        "pertanyaan": "Sebuah tim mencapai 340 unit produksi dari target 400 unit dalam sebulan. Bulan berikutnya target dinaikkan 10%. Jika tim mempertahankan tingkat pencapaian yang sama (85%), berapa unit yang diperkirakan tercapai bulan depan?",
+        "opsi": [
+          "360 unit",
+          "368 unit",
+          "374 unit",
+          "380 unit"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 25,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Bisnis & Anggaran",
+        "pertanyaan": "Anggaran pelatihan karyawan dialokasikan Rp 5.000.000 per orang untuk 40 orang. Jika anggaran total dipangkas 20%, berapa jumlah karyawan maksimal yang masih bisa mengikuti pelatihan dengan alokasi per orang tetap sama?",
+        "opsi": [
+          "28 orang",
+          "30 orang",
+          "32 orang",
+          "34 orang"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 26,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Bisnis & Anggaran",
+        "pertanyaan": "Break-even point sebuah lini produksi tercapai pada 5.000 unit dengan harga jual Rp 150.000/unit dan biaya variabel Rp 90.000/unit. Berapa total biaya tetap (fixed cost) lini tersebut?",
+        "opsi": [
+          "Rp250.000.000",
+          "Rp280.000.000",
+          "Rp300.000.000",
+          "Rp320.000.000"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 27,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Bisnis & Anggaran",
+        "pertanyaan": "Dua orang manajer proyek bekerja dengan kecepatan berbeda: Manajer A menyelesaikan laporan tahunan dalam 12 hari, Manajer B dalam 8 hari. Jika keduanya bekerja bersama pada laporan yang sama, berapa hari yang dibutuhkan untuk menyelesaikannya?",
+        "opsi": [
+          "4,2 hari",
+          "4,5 hari",
+          "4,8 hari",
+          "5,2 hari"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 28,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Bisnis & Anggaran",
+        "pertanyaan": "Kenaikan gaji tahunan rata-rata karyawan sebesar 8% diterapkan pada total biaya gaji saat ini Rp 3.600.000.000. Berapa total biaya gaji setelah kenaikan?",
+        "opsi": [
+          "Rp3.780.000.000",
+          "Rp3.850.000.000",
+          "Rp3.888.000.000",
+          "Rp3.920.000.000"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 29,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analisis Argumen",
+        "pertanyaan": "Setelah menerapkan kebijakan kerja hybrid, produktivitas tim meningkat 15% dalam tiga bulan. Manajer menyimpulkan kebijakan hybrid adalah satu-satunya penyebab kenaikan produktivitas. Kelemahan utama argumen tersebut adalah...",
+        "opsi": [
+          "Kebijakan hybrid membutuhkan biaya tambahan",
+          "Tidak semua karyawan menyukai kerja hybrid",
+          "Tidak mempertimbangkan kemungkinan faktor lain yang berubah pada waktu yang sama, misalnya proyek baru atau perubahan target",
+          "Data 15% tidak akurat"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 30,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analisis Argumen",
+        "pertanyaan": "Seorang direktur menyimpulkan bahwa tim dengan turnover rendah pasti memiliki kinerja terbaik, hanya berdasarkan data turnover tanpa melihat data kinerja aktual. Kelemahan utama kesimpulan tersebut adalah...",
+        "opsi": [
+          "Turnover rendah tidak mungkin terjadi",
+          "Kesimpulan diambil tanpa data kinerja yang relevan untuk mendukungnya",
+          "Data turnover selalu tidak akurat",
+          "Turnover tinggi lebih baik bagi perusahaan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 31,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analisis Argumen",
+        "pertanyaan": "Setelah mengadakan pelatihan kepemimpinan selama 2 hari, seorang HR Manager menyimpulkan bahwa seluruh manajer di perusahaan kini pasti menjadi pemimpin yang lebih baik. Kelemahan utama kesimpulan tersebut adalah...",
+        "opsi": [
+          "Pelatihan 2 hari terlalu singkat untuk pengukuran valid dan tidak menjamin perubahan perilaku tanpa evaluasi lanjutan",
+          "Pelatihan kepemimpinan tidak penting",
+          "Semua manajer pasti menolak pelatihan",
+          "Biaya pelatihan terlalu mahal"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 32,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analisis Argumen",
+        "pertanyaan": "Seorang manajer produksi berargumen bahwa karena mesin baru lebih mahal, maka pasti akan menghasilkan output yang lebih tinggi dibanding mesin lama. Kelemahan utama argumen tersebut adalah...",
+        "opsi": [
+          "Harga mesin tidak selalu berbanding lurus dengan output/produktivitas yang dihasilkan",
+          "Mesin baru pasti akan rusak",
+          "Mesin lama lebih murah untuk dirawat",
+          "Argumen tersebut menggunakan data yang salah"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 33,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analisis Argumen",
+        "pertanyaan": "Divisi Sales mencatat kenaikan closing rate setelah menerapkan skrip penjualan baru. Manajer Sales langsung menyimpulkan skrip baru adalah faktor tunggal penyebab kenaikan tersebut, tanpa mengecek perubahan lain seperti musim, promo, atau perubahan harga. Kelemahan utama kesimpulan tersebut adalah...",
+        "opsi": [
+          "Skrip penjualan tidak boleh diubah",
+          "Tidak mengeliminasi kemungkinan penyebab lain yang terjadi bersamaan",
+          "Closing rate tidak penting diukur",
+          "Data kenaikan tidak mungkin benar"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 34,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analisis Argumen",
+        "pertanyaan": "Seorang manajer menyatakan bahwa karena karyawan senior lebih produktif dibanding karyawan baru pada bulan ini, maka usia kerja pasti menjadi penentu tunggal produktivitas karyawan. Kelemahan utama pernyataan tersebut adalah...",
+        "opsi": [
+          "Mengabaikan kemungkinan faktor lain seperti pengalaman spesifik tugas, beban kerja, atau pelatihan yang diterima",
+          "Karyawan senior pasti digaji lebih besar",
+          "Karyawan baru pasti kurang termotivasi",
+          "Produktivitas tidak dapat diukur"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 35,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Manajerial",
+        "pertanyaan": "Urutan pengerjaan yang PALING TEPAT agar tidak ada tugas yang terlambat adalah...",
+        "opsi": [
+          "P→R→Q",
+          "Q→P→R",
+          "R→P→Q",
+          "P→Q→R"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 36,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Manajerial",
+        "pertanyaan": "Jika urutan yang tepat dijalankan, pukul berapa seluruh tugas selesai?",
+        "opsi": [
+          "10.00",
+          "10.15",
+          "10.30",
+          "10.45"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 37,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Manajerial",
+        "pertanyaan": "Pukul 08.45 Anda baru menyelesaikan Tugas P. Atasan tiba-tiba meminta Tugas S (permintaan data produksi mendesak dari Direktur, butuh 20 menit, batas waktu 09.15). Tindakan yang PALING TEPAT adalah...",
+        "opsi": [
+          "Mengerjakan S sesuai rencana awal (setelah R dan Q) tanpa memberi tahu siapa pun",
+          "Mengabaikan S karena tidak ada dalam daftar tugas awal",
+          "Segera mengerjakan S karena mendesak dan berasal dari Direktur, menunda R/Q sementara, dan mengomunikasikan perubahan prioritas ke pihak terkait",
+          "Menyelesaikan R dan Q dulu baru mengerjakan S"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 38,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Manajerial",
+        "pertanyaan": "Sejak pukul 08.45, Anda dibantu satu supervisor lain (kecepatan kerja sama): supervisor tersebut menangani Tugas S (20 menit) sementara Anda melanjutkan Tugas R (30 menit), keduanya mulai pukul 08.45. Pukul berapa Tugas S dan Tugas R sama-sama selesai (menunggu yang lebih lama)?",
+        "opsi": [
+          "09.05",
+          "09.10",
+          "09.15",
+          "09.20"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 39,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Manajerial",
+        "pertanyaan": "Jika Tugas Q (briefing keselamatan) ternyata harus mundur ke pukul 10.00 karena ruangan belum siap, dan Anda tetap harus menyelesaikan Tugas R sebelum 09.30, tindakan manajerial yang PALING TEPAT adalah...",
+        "opsi": [
+          "Membatalkan briefing keselamatan tanpa penjadwalan ulang",
+          "Tetap memulai briefing pada pukul 09.00 meski ruangan belum siap",
+          "Menggunakan waktu luang sebelum pukul 10.00 untuk menyelesaikan Tugas R lebih awal, lalu memulai briefing tepat waktu pada pukul 10.00",
+          "Menugaskan operator baru untuk briefing sendiri tanpa pengawasan"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 40,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Manajerial",
+        "pertanyaan": "Total kebutuhan staf ideal untuk kedua proyek adalah 11 orang (6+5), sementara staf yang tersedia hanya 9 orang. Berapa kekurangan staf yang harus diantisipasi manajer?",
+        "opsi": [
+          "1 orang",
+          "2 orang",
+          "3 orang",
+          "4 orang"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 41,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Manajerial",
+        "pertanyaan": "Mengingat Proyek Y memiliki deadline lebih dekat (1 minggu) dibanding Proyek X (2 minggu), langkah alokasi staf yang PALING TEPAT adalah...",
+        "opsi": [
+          "Mengalokasikan seluruh staf ke Proyek X karena nilainya lebih besar",
+          "Memastikan Proyek Y tetap mendapat staf yang memadai untuk memenuhi deadline terdekat, sambil menjaga progres minimum Proyek X",
+          "Membiarkan kedua proyek berjalan tanpa staf tambahan",
+          "Menghentikan sementara Proyek X sepenuhnya tanpa komunikasi ke klien"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 42,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Manajerial",
+        "pertanyaan": "Dua anggota tim (Andi dan Sari) berselisih pendapat secara terbuka di depan tim lain mengenai cara pembagian tugas pada Proyek Y. Sebagai manajer, tindakan PALING TEPAT adalah...",
+        "opsi": [
+          "Membiarkan keduanya menyelesaikan sendiri di depan tim",
+          "Memihak salah satu pihak agar cepat selesai",
+          "Menghentikan perselisihan di depan tim, lalu mendiskusikan penyelesaiannya secara privat dengan kedua pihak",
+          "Memindahkan salah satu dari mereka ke proyek lain tanpa klarifikasi"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 43,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Manajerial",
+        "pertanyaan": "Klien Proyek X menghubungi Anda dan meminta percepatan deadline dari 2 minggu menjadi 10 hari, sementara staf yang tersedia tidak bertambah. Respons manajerial yang PALING TEPAT adalah...",
+        "opsi": [
+          "Langsung menyetujui tanpa mengevaluasi kapasitas tim",
+          "Menolak mentah-mentah tanpa penjelasan",
+          "Mengevaluasi kembali cakupan pekerjaan dan kapasitas tim, lalu mengomunikasikan opsi realistis (misalnya penyesuaian lingkup atau penambahan sumber daya) kepada klien",
+          "Mengabaikan permintaan klien"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 44,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Manajerial",
+        "pertanyaan": "Staf yang sakit ternyata akan absen selama 5 hari kerja penuh. Untuk menjaga progres kedua proyek tanpa staf tambahan, langkah manajerial yang PALING TEPAT adalah...",
+        "opsi": [
+          "Menambah jam kerja seluruh tim secara paksa tanpa evaluasi beban kerja",
+          "Meninjau ulang prioritas tugas, mendistribusikan ulang beban kerja secara proporsional, dan memantau risiko kelelahan tim",
+          "Mengabaikan proyek yang lebih kecil sepenuhnya",
+          "Menunda kedua proyek tanpa pemberitahuan ke klien"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 45,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Manajerial",
+        "pertanyaan": "Setelah proyek selesai, evaluasi menunjukkan Proyek Y selesai tepat waktu namun Proyek X mengalami keterlambatan 3 hari. Tindak lanjut manajerial yang PALING TEPAT adalah...",
+        "opsi": [
+          "Menyalahkan staf yang ditugaskan di Proyek X tanpa evaluasi lebih lanjut",
+          "Melakukan evaluasi penyebab keterlambatan secara objektif dan menggunakan temuan tersebut untuk perencanaan alokasi sumber daya berikutnya",
+          "Mengabaikan keterlambatan karena proyek sudah selesai",
+          "Menghentikan seluruh proyek serupa di masa depan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 46,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Manajerial",
+        "pertanyaan": "Berapa perkiraan anggaran tahun depan setelah efisiensi 8% diterapkan pada anggaran tahun ini (Rp 1.800.000.000)?",
+        "opsi": [
+          "Rp1.600.000.000",
+          "Rp1.656.000.000",
+          "Rp1.700.000.000",
+          "Rp1.750.000.000"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 47,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Manajerial",
+        "pertanyaan": "Mengingat anggaran turun namun target kinerja naik 15%, pendekatan manajerial yang PALING TEPAT untuk menyusun rencana adalah...",
+        "opsi": [
+          "Menuntut tim bekerja lebih lama tanpa perubahan proses",
+          "Mengidentifikasi proses yang tidak efisien dan mencari cara kerja yang lebih produktif (mis. otomatisasi, prioritisasi tugas) untuk mencapai target dengan anggaran lebih kecil",
+          "Menolak target baru tanpa memberikan alternatif",
+          "Meminta penambahan anggaran tanpa data pendukung"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 48,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Manajerial",
+        "pertanyaan": "Realisasi anggaran tahun ini adalah 91,7% dari total anggaran. Jika sisa anggaran yang tidak terpakai (Rp 150.000.000) ingin dialokasikan untuk pelatihan tim guna mendukung target baru, dan biaya pelatihan per orang Rp 7.500.000, berapa orang maksimal yang bisa mengikuti pelatihan?",
+        "opsi": [
+          "16 orang",
+          "18 orang",
+          "20 orang",
+          "22 orang"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 49,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Manajerial",
+        "pertanyaan": "Direktur juga meminta laporan kinerja tim disusun berdasarkan data objektif, bukan opini pribadi manajer. Tindakan yang PALING TEPAT untuk memenuhi permintaan tersebut adalah...",
+        "opsi": [
+          "Menyusun laporan berdasarkan kesan umum terhadap tim",
+          "Menggunakan data KPI terukur (capaian target, efisiensi biaya, kualitas output) sebagai dasar laporan kinerja",
+          "Menyusun laporan berdasarkan senioritas anggota tim",
+          "Menyusun laporan berdasarkan siapa yang paling sering terlihat sibuk"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 50,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Manajerial",
+        "pertanyaan": "Setelah rencana anggaran dan target baru disosialisasikan, seorang anggota tim senior mengeluhkan target dianggap tidak realistis. Sebagai manajer, respons PALING TEPAT adalah...",
+        "opsi": [
+          "Mengabaikan keluhan karena keputusan sudah final",
+          "Memberi sanksi kepada anggota tim yang mengeluh",
+          "Mendengarkan keluhan secara terbuka, menjelaskan dasar penetapan target, dan menampung masukan untuk penyesuaian rencana pelaksanaan bila relevan",
+          "Menurunkan target secara sepihak tanpa evaluasi"
+        ],
+        "jawaban_index": 2
+      }
+    ]
+  },
+  {
+    "nama_ujian": "Template Psikotes — Mandarin Speaker / Translator",
+    "tipe_ujian": "standar",
+    "durasi_menit": 20,
+    "jenis": "eksternal",
+    "departemen": null,
+    "butir_soal": [
+      {
+        "id": 1,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah dokumen yang diterjemahkan staff baru dalam 5 minggu berturut-turut mengikuti pola: 3, 5, 8, 12, 17, ...?",
+        "opsi": [
+          "21",
+          "22",
+          "23",
+          "24"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 2,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah revisi terjemahan yang diminta klien berkurang tiap bulan mengikuti pola: 400, 200, 100, 50, ...?",
+        "opsi": [
+          "20",
+          "25",
+          "30",
+          "40"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 3,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Kode Proyek Terjemahan",
+        "pertanyaan": "Kode proyek terjemahan mengikuti pola: A2, B4, C6, D8, E10, ...?",
+        "opsi": [
+          "F10",
+          "F11",
+          "F12",
+          "F13"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 4,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Istilah Penerjemahan",
+        "pertanyaan": "KAMUS : MENCARI ARTI KATA = GLOSARIUM : ...?",
+        "opsi": [
+          "Menyediakan daftar istilah khusus suatu bidang",
+          "Menghitung jumlah kata",
+          "Menerjemahkan otomatis",
+          "Memeriksa tata bahasa"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 5,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Istilah Penerjemahan",
+        "pertanyaan": "PENERJEMAH : TEKS TERTULIS = JURU BAHASA (INTERPRETER) : ...?",
+        "opsi": [
+          "Bahasa lisan/percakapan langsung",
+          "Dokumen resmi",
+          "Kamus dwibahasa",
+          "Kontrak kerja"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 6,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Prosedur Penerjemahan",
+        "pertanyaan": "Prosedur kerahasiaan mewajibkan penerjemah menandatangani NDA (Non-Disclosure Agreement) sebelum menerima dokumen rahasia klien (demi kerahasiaan informasi). Saat ini seorang staff penerjemah sedang mengerjakan dokumen rahasia klien sesuai prosedur yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "NDA belum ditandatangani",
+          "NDA sudah ditandatangani",
+          "Dokumen tersebut bukan rahasia",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 7,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Prosedur Penerjemahan",
+        "pertanyaan": "Setiap hasil terjemahan dokumen resmi wajib melalui proofreading oleh reviewer kedua sebelum dikirim ke klien (demi akurasi). Saat ini sebuah dokumen terjemahan sedang dikirim ke klien sesuai prosedur yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Proofreading belum dilakukan",
+          "Proofreading sudah dilakukan oleh reviewer kedua",
+          "Dokumen tersebut salah terjemahan",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 8,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Penerjemahan & Statistik",
+        "pertanyaan": "Seorang penerjemah menerjemahkan total 500.000 kata dalam setahun dan tercatat 5 kasus komplain kesalahan terjemahan. Berapa Error Rate per 1.000.000 kata? (Error Rate = jumlah komplain × 1.000.000 ÷ total kata)",
+        "opsi": [
+          "10",
+          "8",
+          "12",
+          "5"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 9,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Penerjemahan & Statistik",
+        "pertanyaan": "Sebuah folder berisi 15 dokumen, masing-masing 48 halaman. Jika 5% dari total halaman perlu direvisi, berapa halaman yang direvisi?",
+        "opsi": [
+          "36",
+          "32",
+          "40",
+          "28"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 10,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analisis Argumen",
+        "pertanyaan": "Setelah perusahaan menggunakan software CAT Tool (Computer-Assisted Translation) baru, jumlah komplain klien tercatat turun 25% dalam sebulan. Manajer Penerjemahan menyimpulkan penerapan CAT Tool adalah satu-satunya penyebab penurunan komplain. Kelemahan utama kesimpulan tersebut adalah...",
+        "opsi": [
+          "CAT Tool mahal untuk diterapkan",
+          "Tim penerjemah cabang lebih kecil dari tim pusat",
+          "Tidak mempertimbangkan kemungkinan faktor lain yang juga berubah pada waktu yang sama, misalnya pelatihan tambahan atau perbaikan proses review",
+          "Data 25% tidak akurat"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 11,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah permintaan interpreting (juru bahasa) yang diterima per hari mengikuti pola: 5, 8, 14, 23, 35, ...?",
+        "opsi": [
+          "50",
+          "48",
+          "47",
+          "52"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 12,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Penerjemahan & Statistik",
+        "pertanyaan": "Sebuah rak menyimpan 240 dokumen kontrak bilingual. Jika 35% dokumen sudah diverifikasi terjemahannya, berapa dokumen yang belum diverifikasi?",
+        "opsi": [
+          "84",
+          "156",
+          "150",
+          "165"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 13,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Penerjemahan & Statistik",
+        "pertanyaan": "Satu folder arsip terjemahan memuat 6 lapis dengan 8 dokumen per lapis. Berapa folder yang dibutuhkan untuk menyimpan 1.200 dokumen?",
+        "opsi": [
+          "20",
+          "24",
+          "25",
+          "30"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 14,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Penerjemahan & Statistik",
+        "pertanyaan": "Stok formulir terjemahan tersumpah awal 2.850 lembar. Kemudian keluar (digunakan) 1.175 lembar, masuk (cetak baru) 640 lembar, lalu keluar lagi 890 lembar. Berapa stok akhir?",
+        "opsi": [
+          "1.435",
+          "1.325",
+          "1.525",
+          "1.425"
+        ],
+        "jawaban_index": 3
+      },
+      {
+        "id": 15,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Penerjemahan & Statistik",
+        "pertanyaan": "Perbandingan jumlah dokumen berbahasa Mandarin : berbahasa Inggris = 3 : 5 dan totalnya 240 unit. Berapa unit dokumen berbahasa Inggris?",
+        "opsi": [
+          "150",
+          "90",
+          "120",
+          "100"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 16,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Penerjemahan & Statistik",
+        "pertanyaan": "Seorang staff penerjemah dapat menerjemahkan 12 kalimat setiap 30 menit. Berapa kalimat yang dapat diterjemahkan dalam 4 jam kerja tanpa henti?",
+        "opsi": [
+          "48",
+          "96",
+          "84",
+          "120"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 17,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Penerjemahan & Statistik",
+        "pertanyaan": "Tarif jasa terjemahan tersumpah per halaman Rp 84.000. Pemesanan minimal 50 halaman mendapat diskon 15%. Berapa total bayar untuk 60 halaman?",
+        "opsi": [
+          "Rp 4.536.000",
+          "Rp 4.200.000",
+          "Rp 4.284.000",
+          "Rp 4.410.000"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 18,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Penerjemahan & Statistik",
+        "pertanyaan": "Sebuah lemari arsip dokumen terjemahan berukuran 200 cm x 150 cm x 120 cm (panjang x lebar x tinggi). Kotak arsip berukuran 50 cm x 30 cm x 40 cm. Berapa kotak maksimal yang muat dalam lemari tersebut (disusun rapi)?",
+        "opsi": [
+          "72",
+          "48",
+          "90",
+          "60"
+        ],
+        "jawaban_index": 3
+      },
+      {
+        "id": 19,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Penerjemahan & Statistik",
+        "pertanyaan": "Jumlah email klien berbahasa Mandarin yang diterjemahkan selama 4 hari: 120, 135, 150, dan 111. Berapa rata-rata email per hari?",
+        "opsi": [
+          "129",
+          "128",
+          "130",
+          "132"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 20,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Penerjemahan & Statistik",
+        "pertanyaan": "Kapasitas penyimpanan arsip digital terjemahan 5.000 dokumen dan saat ini terisi 3.750 dokumen. Berapa persen kapasitas yang masih kosong?",
+        "opsi": [
+          "75%",
+          "25%",
+          "20%",
+          "30%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 21,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Penerjemahan & Statistik",
+        "pertanyaan": "Berat satu boks dokumen kontrak 18 kg. Kapasitas maksimum lift barang 1,5 ton (1 ton = 1.000 kg). Berapa boks maksimal yang boleh diangkat dalam satu kali angkat?",
+        "opsi": [
+          "84",
+          "80",
+          "83",
+          "75"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 22,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Penerjemahan",
+        "pertanyaan": "Berapa dokumen yang diterjemahkan dengan benar/sesuai standar (dari yang diperiksa)?",
+        "opsi": [
+          "380",
+          "381",
+          "341",
+          "361"
+        ],
+        "jawaban_index": 3
+      },
+      {
+        "id": 23,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Penerjemahan",
+        "pertanyaan": "Berapa persen dokumen yang TIDAK memenuhi standar dibandingkan yang diperiksa?",
+        "opsi": [
+          "5%",
+          "4,75%",
+          "4,5%",
+          "6%"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 24,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Penerjemahan",
+        "pertanyaan": "Berapa total poin catatan kualitas yang dicatat dari 19 dokumen yang tidak memenuhi standar pada audit ini?",
+        "opsi": [
+          "270 poin",
+          "285 poin",
+          "300 poin",
+          "315 poin"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 25,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Penerjemahan",
+        "pertanyaan": "Tindakan yang PALING TEPAT terhadap temuan dokumen tidak sesuai standar tersebut adalah...",
+        "opsi": [
+          "Membiarkan karena mayoritas dokumen sudah sesuai standar",
+          "Mencatat temuan, meminta revisi ulang pada 19 dokumen tsb sesuai standar, lalu melapor ke atasan",
+          "Memberi sanksi pemecatan langsung tanpa konfirmasi",
+          "Menunda tindakan sampai audit berikutnya"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 26,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Penerjemahan",
+        "pertanyaan": "Jika total poin catatan pada audit ini ditambahkan ke total poin sebelumnya, berapa total poin catatan kualitas sekarang?",
+        "opsi": [
+          "1.525 poin",
+          "1.555 poin",
+          "1.240 poin",
+          "1.269 poin"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 27,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Penerjemahan",
+        "pertanyaan": "Urutan pengerjaan yang PALING TEPAT agar tidak ada tugas yang terlambat adalah...",
+        "opsi": [
+          "P → R → Q",
+          "Q → R → P",
+          "P → Q → R",
+          "R → P → Q"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 28,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Penerjemahan",
+        "pertanyaan": "Jika urutan yang tepat dijalankan, pukul berapa seluruh tugas selesai?",
+        "opsi": [
+          "10.55",
+          "10.25",
+          "11.15",
+          "10.40"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 29,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Penerjemahan",
+        "pertanyaan": "Pukul 09.00 Anda baru menyelesaikan Tugas P. Atasan menambahkan Tugas S (interpreting darurat untuk panggilan video dengan klien Tiongkok, butuh 30 menit, batas waktu 09.45). Tindakan yang PALING TEPAT adalah...",
+        "opsi": [
+          "Mengerjakan S sesuai rencana awal (setelah R dan Q) tanpa memberi tahu siapa pun",
+          "Mengabaikan S karena tidak ada dalam daftar tugas awal",
+          "Segera mengerjakan S karena bersifat mendesak, menunda R/Q, dan melapor ke atasan terkait perubahan prioritas",
+          "Menyelesaikan R dan Q dulu baru mengerjakan S"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 30,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Penerjemahan",
+        "pertanyaan": "Sejak pukul 09.00, Anda dibantu satu staff penerjemah lain (kecepatan sama): rekan tersebut menangani Tugas S (30 menit) sementara Anda melanjutkan Tugas R (40 menit), keduanya mulai pukul 09.00. Pukul berapa Tugas S dan Tugas R sama-sama selesai?",
+        "opsi": [
+          "09.30",
+          "09.40",
+          "10.00",
+          "10.10"
+        ],
+        "jawaban_index": 1
+      }
+    ]
+  },
+  {
+    "nama_ujian": "Template Psikotes — Operator Produksi",
+    "tipe_ujian": "standar",
+    "durasi_menit": 20,
+    "jenis": "eksternal",
+    "departemen": "Produksi",
+    "butir_soal": [
+      {
+        "id": 1,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah unit yang berhasil dirakit operator dalam 5 jam kerja berturut-turut mengikuti pola: 42, 46, 52, 60, 70, ...?",
+        "opsi": [
+          "80",
+          "81",
+          "82",
+          "84"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 2,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah produk cacat (reject) yang ditemukan QC berkurang tiap shift mengikuti pola: 320, 160, 80, 40, ...?",
+        "opsi": [
+          "10",
+          "15",
+          "20",
+          "25"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 3,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Kode Line Produksi",
+        "pertanyaan": "Kode inspeksi mesin pada Line Produksi mengikuti pola: L1, L3, L5, L7, L9, ...?",
+        "opsi": [
+          "L10",
+          "L11",
+          "L12",
+          "L13"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 4,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Istilah Produksi",
+        "pertanyaan": "MESIN : MENGOPERASIKAN = PRODUK CACAT : ...?",
+        "opsi": [
+          "Memisahkan (reject)",
+          "Mengemas",
+          "Menyimpan",
+          "Mengirim"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 5,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Istilah Produksi",
+        "pertanyaan": "SOP : STANDAR KERJA = CHECKSHEET : ...?",
+        "opsi": [
+          "Catatan pemeriksaan kualitas",
+          "Jadwal produksi",
+          "Daftar gaji",
+          "Denah pabrik"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 6,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Prosedur Produksi",
+        "pertanyaan": "Prosedur ganti alat (changeover) mewajibkan mesin dihentikan penuh dan dikunci sebelum cetakan/alat diganti (demi keselamatan dan kualitas). Saat ini seorang operator sedang mengganti cetakan mesin sesuai prosedur yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Mesin belum dihentikan",
+          "Mesin sudah dihentikan penuh dan dikunci",
+          "Mesin sedang mengalami kerusakan berat",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 7,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Prosedur Produksi",
+        "pertanyaan": "Setiap batch produk yang akan dikirim ke gudang wajib melewati pemeriksaan QC akhir dan mendapat label lolos (demi menjaga kualitas). Saat ini sebuah batch produk sedang dipindahkan ke gudang sesuai prosedur yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Batch tersebut belum diperiksa QC",
+          "Batch tersebut sudah diperiksa QC dan berlabel lolos",
+          "Batch tersebut cacat",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 8,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Produksi & Statistik",
+        "pertanyaan": "Sebuah line produksi menghasilkan 480 unit dalam 8 jam kerja. Berapa unit yang dihasilkan per jam?",
+        "opsi": [
+          "55",
+          "60",
+          "65",
+          "70"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 9,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Produksi & Statistik",
+        "pertanyaan": "Dari 500 unit yang diproduksi, 25 unit ditemukan cacat (reject). Berapa persen tingkat reject-nya?",
+        "opsi": [
+          "4%",
+          "5%",
+          "6%",
+          "8%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 10,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analisis Argumen",
+        "pertanyaan": "Setelah line produksi berpindah dari 1 shift menjadi 2 shift, output harian tercatat naik 20%. Supervisor produksi menyimpulkan penambahan shift adalah satu-satunya penyebab kenaikan output. Kelemahan utama kesimpulan tersebut adalah...",
+        "opsi": [
+          "Shift malam lebih mahal",
+          "Line produksi lebih kecil dari pabrik lain",
+          "Tidak mempertimbangkan kemungkinan faktor lain yang juga berubah pada waktu yang sama, misalnya mesin baru atau pelatihan operator",
+          "Data 20% tidak akurat"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 11,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah laporan downtime mesin yang dicatat per minggu mengikuti pola: 6, 9, 15, 24, 36, ...?",
+        "opsi": [
+          "48",
+          "50",
+          "51",
+          "54"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 12,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Produksi & Statistik",
+        "pertanyaan": "Sebuah truk mengangkut 180 dus produk jadi. Jika 40% dus sudah diturunkan dan dihitung di gudang, berapa dus yang belum dihitung?",
+        "opsi": [
+          "100",
+          "108",
+          "110",
+          "120"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 13,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Produksi & Statistik",
+        "pertanyaan": "Satu palet menampung 5 lapis dengan 12 dus per lapis. Berapa palet dibutuhkan untuk menyimpan 900 dus?",
+        "opsi": [
+          "12",
+          "15",
+          "18",
+          "20"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 14,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Produksi & Statistik",
+        "pertanyaan": "Stok bahan baku awal 3.200 unit. Kemudian keluar (dipakai produksi) 1.450 unit, masuk (kedatangan baru) 800 unit, lalu keluar lagi 650 unit. Berapa stok akhir?",
+        "opsi": [
+          "1.900",
+          "1.850",
+          "2.000",
+          "1.950"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 15,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Produksi & Statistik",
+        "pertanyaan": "Perbandingan jumlah produk Tipe A : Tipe B = 2 : 3 dan totalnya 300 unit. Berapa unit Tipe B?",
+        "opsi": [
+          "120",
+          "150",
+          "180",
+          "200"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 16,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Produksi & Statistik",
+        "pertanyaan": "Satu operator dapat menyelesaikan 18 unit perakitan setiap 30 menit. Berapa unit yang dapat diselesaikan dalam 6 jam kerja tanpa henti?",
+        "opsi": [
+          "198",
+          "204",
+          "216",
+          "228"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 17,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Produksi & Statistik",
+        "pertanyaan": "Harga satu unit komponen Rp 12.000. Pembelian minimal 200 unit mendapat diskon 10%. Berapa total bayar untuk 250 unit?",
+        "opsi": [
+          "Rp 2.700.000",
+          "Rp 2.850.000",
+          "Rp 2.750.000",
+          "Rp 2.900.000"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 18,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Produksi & Statistik",
+        "pertanyaan": "Sebuah rak penyimpanan berukuran 240 cm x 150 cm x 120 cm (panjang x lebar x tinggi). Kotak komponen berukuran 40 cm x 30 cm x 30 cm. Berapa kotak maksimal yang muat dalam rak tersebut (disusun rapi)?",
+        "opsi": [
+          "100",
+          "110",
+          "120",
+          "130"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 19,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Produksi & Statistik",
+        "pertanyaan": "Jumlah unit yang dihasilkan selama 4 hari produksi: 510, 530, 560, dan 480. Berapa rata-rata unit per hari?",
+        "opsi": [
+          "510",
+          "515",
+          "520",
+          "525"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 20,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Produksi & Statistik",
+        "pertanyaan": "Gudang barang jadi berkapasitas 8.000 unit dan saat ini terisi 6.000 unit. Berapa persen kapasitas yang masih kosong?",
+        "opsi": [
+          "20%",
+          "25%",
+          "30%",
+          "35%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 21,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Produksi & Statistik",
+        "pertanyaan": "Berat satu unit produk jadi 3 kg. Kapasitas maksimum forklift pengangkut 1,2 ton (1 ton = 1.000 kg). Berapa unit maksimal yang boleh diangkat dalam satu kali angkat?",
+        "opsi": [
+          "380",
+          "390",
+          "400",
+          "420"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 22,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Produksi",
+        "pertanyaan": "Berapa unit yang sudah dipacking dengan benar (dari yang diperiksa)?",
+        "opsi": [
+          "285",
+          "286",
+          "290",
+          "300"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 23,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Produksi",
+        "pertanyaan": "Berapa persen unit yang cacat kemasan dibandingkan yang diperiksa (300 unit)?",
+        "opsi": [
+          "4%",
+          "5%",
+          "6%",
+          "7%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 24,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Produksi",
+        "pertanyaan": "Berapa total poin pelanggaran kualitas yang dicatat dari 15 unit cacat kemasan pada inspeksi ini?",
+        "opsi": [
+          "130 poin",
+          "140 poin",
+          "150 poin",
+          "160 poin"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 25,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Produksi",
+        "pertanyaan": "Tindakan yang PALING TEPAT terhadap temuan cacat kemasan tersebut adalah...",
+        "opsi": [
+          "Membiarkan karena mayoritas unit sudah sesuai standar",
+          "Menghentikan sementara proses packing yang bermasalah, memisahkan unit cacat, mengecek ulang mesin/metode, lalu melapor ke atasan",
+          "Memberi sanksi pemecatan langsung tanpa pembinaan",
+          "Menunda tindakan sampai inspeksi berikutnya"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 26,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Produksi",
+        "pertanyaan": "Jika total poin pelanggaran pada inspeksi ini ditambahkan ke total poin sebelumnya (860 poin), berapa total poin pelanggaran kualitas Line tersebut sekarang?",
+        "opsi": [
+          "1.000 poin",
+          "1.010 poin",
+          "1.020 poin",
+          "1.030 poin"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 27,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Produksi",
+        "pertanyaan": "Urutan pengerjaan yang PALING TEPAT agar tidak ada tugas yang terlambat adalah...",
+        "opsi": [
+          "P → R → Q",
+          "Q → R → P",
+          "P → Q → R",
+          "R → P → Q"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 28,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Produksi",
+        "pertanyaan": "Jika urutan yang tepat dijalankan, pukul berapa seluruh tugas selesai?",
+        "opsi": [
+          "10.20",
+          "10.10",
+          "10.30",
+          "10.40"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 29,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Produksi",
+        "pertanyaan": "Pukul 08.50 Anda baru menyelesaikan Tugas P. Supervisor menambahkan Tugas S (mesin utama berhenti mendadak/emergency stop, sifat darurat, butuh 20 menit, batas waktu 09.20). Tindakan yang PALING TEPAT adalah...",
+        "opsi": [
+          "Mengerjakan S sesuai rencana awal (setelah R dan Q) tanpa memberi tahu siapa pun",
+          "Mengabaikan S karena tidak ada dalam daftar tugas awal",
+          "Segera mengerjakan S karena bersifat darurat, menunda R/Q, dan melapor ke supervisor terkait perubahan prioritas",
+          "Menyelesaikan R dan Q dulu baru mengerjakan S"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 30,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Produksi",
+        "pertanyaan": "Sejak pukul 08.50, Anda dibantu satu operator lain (kecepatan sama): rekan tersebut menangani Tugas S (20 menit) sementara Anda melanjutkan Tugas R (30 menit), keduanya mulai pukul 08.50. Pukul berapa Tugas S dan Tugas R sama-sama selesai (menunggu yang lebih lama)?",
+        "opsi": [
+          "09.10",
+          "09.15",
+          "09.20",
+          "09.30"
+        ],
+        "jawaban_index": 2
+      }
+    ]
+  },
+  {
+    "nama_ujian": "Template Psikotes — Dept. QC (IQC/PQC/OQC)",
+    "tipe_ujian": "standar",
+    "durasi_menit": 20,
+    "jenis": "eksternal",
+    "departemen": "QC",
+    "butir_soal": [
+      {
+        "id": 1,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah sampel yang diperiksa IQC per jam mengikuti pola: 15, 18, 22, 27, 33, ...?",
+        "opsi": [
+          "38",
+          "39",
+          "40",
+          "42"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 2,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah unit NG (Not Good) yang ditemukan OQC berkurang tiap batch mengikuti pola: 480, 240, 120, 60, ...?",
+        "opsi": [
+          "20",
+          "25",
+          "30",
+          "35"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 3,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Kode Sampling QC",
+        "pertanyaan": "Kode lot inspeksi IQC mengikuti pola: Q2, Q4, Q6, Q8, Q10, ...?",
+        "opsi": [
+          "Q11",
+          "Q12",
+          "Q13",
+          "Q14"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 4,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Istilah QC",
+        "pertanyaan": "IQC : BAHAN BAKU MASUK = OQC : ...?",
+        "opsi": [
+          "Produk jadi sebelum dikirim",
+          "Proses produksi berjalan",
+          "Perawatan mesin",
+          "Penggajian karyawan"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 5,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Istilah QC",
+        "pertanyaan": "AQL : STANDAR PENERIMAAN SAMPEL = CHECKSHEET : ...?",
+        "opsi": [
+          "Catatan hasil pemeriksaan",
+          "Jadwal produksi",
+          "Daftar gaji",
+          "Denah pabrik"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 6,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Prosedur QC",
+        "pertanyaan": "Prosedur IQC mewajibkan bahan baku yang datang diperiksa dan diberi label lolos/ditolak sebelum masuk gudang (demi menjaga kualitas produksi). Saat ini sebuah batch bahan baku sedang dipindahkan ke area gudang sesuai prosedur yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Batch tersebut belum diperiksa",
+          "Batch tersebut sudah diperiksa dan berlabel lolos",
+          "Batch tersebut rusak",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 7,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Prosedur QC",
+        "pertanyaan": "Setiap produk jadi wajib melewati pemeriksaan OQC dan mendapat sertifikat lolos sebelum dikirim ke pelanggan (demi menjaga kepuasan pelanggan). Saat ini sebuah batch produk sedang dimuat ke truk pengiriman sesuai prosedur yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Batch tersebut belum diperiksa OQC",
+          "Batch tersebut sudah diperiksa OQC dan bersertifikat lolos",
+          "Batch tersebut cacat",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 8,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan QC & Statistik",
+        "pertanyaan": "Sebuah lot berisi 800 unit diperiksa PQC dengan sampel 80 unit. Berapa persen sampel dari total lot?",
+        "opsi": [
+          "8%",
+          "10%",
+          "12%",
+          "15%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 9,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan QC & Statistik",
+        "pertanyaan": "Dari 300 unit yang diperiksa OQC, 12 unit dinyatakan NG. Berapa persen tingkat NG-nya?",
+        "opsi": [
+          "3%",
+          "4%",
+          "5%",
+          "6%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 10,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analisis Argumen",
+        "pertanyaan": "Setelah menerapkan double-check pada proses IQC, jumlah komplain pelanggan tercatat turun 30% dalam sebulan. Manajer QC menyimpulkan penerapan double-check adalah satu-satunya penyebab penurunan komplain. Kelemahan utama kesimpulan tersebut adalah...",
+        "opsi": [
+          "Double-check butuh waktu tambahan",
+          "Jumlah pelanggan lebih sedikit dari bulan sebelumnya",
+          "Tidak mempertimbangkan kemungkinan faktor lain yang juga berubah pada waktu yang sama, misalnya perbaikan proses produksi atau pemasok baru",
+          "Data 30% tidak akurat"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 11,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah laporan ketidaksesuaian (NCR) yang dicatat PQC per minggu mengikuti pola: 4, 7, 13, 22, 34, ...?",
+        "opsi": [
+          "46",
+          "48",
+          "49",
+          "52"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 12,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan QC & Statistik",
+        "pertanyaan": "Sebuah pengiriman berisi 150 dus komponen. Jika 30% dus sudah diperiksa IQC, berapa dus yang belum diperiksa?",
+        "opsi": [
+          "95",
+          "100",
+          "105",
+          "110"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 13,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan QC & Statistik",
+        "pertanyaan": "Satu palet sampel QC menampung 4 lapis dengan 10 dus per lapis. Berapa palet dibutuhkan untuk menyimpan 800 dus sampel?",
+        "opsi": [
+          "16",
+          "18",
+          "20",
+          "22"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 14,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan QC & Statistik",
+        "pertanyaan": "Stok sampel retain awal 500 unit. Kemudian keluar (dipakai uji) 180 unit, masuk (retain baru) 120 unit, lalu keluar lagi 90 unit. Berapa stok akhir?",
+        "opsi": [
+          "350",
+          "340",
+          "360",
+          "330"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 15,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan QC & Statistik",
+        "pertanyaan": "Perbandingan jumlah unit lolos IQC : ditolak IQC = 9 : 1 dan totalnya 400 unit. Berapa unit yang ditolak?",
+        "opsi": [
+          "30",
+          "35",
+          "40",
+          "45"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 16,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan QC & Statistik",
+        "pertanyaan": "Satu inspector PQC dapat memeriksa 24 unit setiap 20 menit. Berapa unit yang dapat diperiksa dalam 5 jam kerja tanpa henti?",
+        "opsi": [
+          "320",
+          "340",
+          "360",
+          "380"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 17,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan QC & Statistik",
+        "pertanyaan": "Biaya rework satu unit NG adalah Rp 15.000. Dari 400 unit yang diperiksa OQC, 20 unit dinyatakan NG dan perlu rework. Berapa total biaya rework?",
+        "opsi": [
+          "Rp 250.000",
+          "Rp 280.000",
+          "Rp 300.000",
+          "Rp 320.000"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 18,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan QC & Statistik",
+        "pertanyaan": "Sebuah rak retain sample berukuran 200 cm x 100 cm x 100 cm (panjang x lebar x tinggi). Kotak sampel berukuran 25 cm x 20 cm x 20 cm. Berapa kotak maksimal yang muat dalam rak tersebut (disusun rapi)?",
+        "opsi": [
+          "180",
+          "190",
+          "200",
+          "220"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 19,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan QC & Statistik",
+        "pertanyaan": "Jumlah unit NG yang ditemukan selama 4 hari inspeksi: 18, 22, 26, dan 14. Berapa rata-rata NG per hari?",
+        "opsi": [
+          "18",
+          "19",
+          "20",
+          "21"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 20,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan QC & Statistik",
+        "pertanyaan": "Gudang retain sample berkapasitas 1.000 unit dan saat ini terisi 650 unit. Berapa persen kapasitas yang masih kosong?",
+        "opsi": [
+          "30%",
+          "35%",
+          "40%",
+          "45%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 21,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan QC & Statistik",
+        "pertanyaan": "Berat satu dus sampel retain 4 kg. Kapasitas maksimum troli pengangkut sampel 80 kg. Berapa dus maksimal yang boleh diangkat dalam satu kali angkat?",
+        "opsi": [
+          "16",
+          "18",
+          "20",
+          "22"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 22,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus QC",
+        "pertanyaan": "Berapa unit sampel yang dinyatakan sesuai spesifikasi (lolos)?",
+        "opsi": [
+          "55",
+          "56",
+          "57",
+          "60"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 23,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus QC",
+        "pertanyaan": "Berapa persen unit NG dibandingkan sampel yang diperiksa (60 unit)?",
+        "opsi": [
+          "3%",
+          "4%",
+          "5%",
+          "6%"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 24,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus QC",
+        "pertanyaan": "Berapa total poin pelanggaran kualitas yang dicatat dari 3 unit NG pada pemeriksaan ini?",
+        "opsi": [
+          "40 poin",
+          "50 poin",
+          "60 poin",
+          "70 poin"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 25,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus QC",
+        "pertanyaan": "Tindakan yang PALING TEPAT terhadap temuan NG pada sampel tersebut adalah...",
+        "opsi": [
+          "Meloloskan seluruh batch karena sebagian besar sampel sudah sesuai",
+          "Menahan (hold) batch tersebut, melakukan pemeriksaan lanjutan/memperbesar sampel, dan melaporkan temuan ke supplier serta atasan",
+          "Langsung memutus kontrak dengan supplier tanpa klarifikasi",
+          "Menunda tindakan sampai pengiriman berikutnya"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 26,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus QC",
+        "pertanyaan": "Jika total poin pelanggaran pada pemeriksaan ini ditambahkan ke total poin sebelumnya (140 poin), berapa total poin pelanggaran kualitas Supplier X sekarang?",
+        "opsi": [
+          "180 poin",
+          "190 poin",
+          "200 poin",
+          "210 poin"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 27,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus QC",
+        "pertanyaan": "Urutan pengerjaan yang PALING TEPAT agar tidak ada tugas yang terlambat adalah...",
+        "opsi": [
+          "P → R → Q",
+          "Q → R → P",
+          "P → Q → R",
+          "R → P → Q"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 28,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus QC",
+        "pertanyaan": "Jika urutan yang tepat dijalankan, pukul berapa seluruh tugas selesai?",
+        "opsi": [
+          "10.00",
+          "09.50",
+          "10.10",
+          "10.20"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 29,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus QC",
+        "pertanyaan": "Pukul 08.40 Anda baru menyelesaikan Tugas P. Supervisor menambahkan Tugas S (produk kembali dari pelanggan/customer return, sifat mendesak, butuh 25 menit, batas waktu 09.15). Tindakan yang PALING TEPAT adalah...",
+        "opsi": [
+          "Mengerjakan S sesuai rencana awal (setelah R dan Q) tanpa memberi tahu siapa pun",
+          "Mengabaikan S karena tidak ada dalam daftar tugas awal",
+          "Segera mengerjakan S karena bersifat mendesak, menunda R/Q, dan melapor ke supervisor terkait perubahan prioritas",
+          "Menyelesaikan R dan Q dulu baru mengerjakan S"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 30,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus QC",
+        "pertanyaan": "Sejak pukul 08.40, Anda dibantu satu inspector QC lain (kecepatan sama): rekan tersebut menangani Tugas S (25 menit) sementara Anda melanjutkan Tugas R (30 menit), keduanya mulai pukul 08.40. Pukul berapa Tugas S dan Tugas R sama-sama selesai (menunggu yang lebih lama)?",
+        "opsi": [
+          "09.00",
+          "09.05",
+          "09.10",
+          "09.15"
+        ],
+        "jawaban_index": 2
+      }
+    ]
+  },
+  {
+    "nama_ujian": "Template Psikotes — Staff Umum",
+    "tipe_ujian": "standar",
+    "durasi_menit": 20,
+    "jenis": "eksternal",
+    "departemen": null,
+    "butir_soal": [
+      {
+        "id": 1,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah dokumen yang berhasil diinput ke sistem oleh staff dalam 5 jam kerja berturut-turut mengikuti pola: 42, 46, 52, 60, 70, ...?",
+        "opsi": [
+          "80",
+          "81",
+          "82",
+          "84"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 2,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah komplain pelanggan yang belum ditindaklanjuti berkurang tiap hari mengikuti pola: 320, 160, 80, 40, ...?",
+        "opsi": [
+          "10",
+          "15",
+          "20",
+          "25"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 3,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Kode Dokumen & Arsip",
+        "pertanyaan": "Kode nomor surat keluar mengikuti pola: S1, S3, S5, S7, S9, ...?",
+        "opsi": [
+          "S10",
+          "S11",
+          "S12",
+          "S13"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 4,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Istilah Kantor",
+        "pertanyaan": "KOMPUTER : MENGETIK = DOKUMEN SALAH : ...?",
+        "opsi": [
+          "Merevisi (koreksi)",
+          "Mengarsipkan",
+          "Mencetak",
+          "Mengirim"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 5,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Istilah Kantor",
+        "pertanyaan": "SOP : STANDAR KERJA = CHECKLIST : ...?",
+        "opsi": [
+          "Catatan pemeriksaan kelengkapan tugas",
+          "Jadwal rapat",
+          "Daftar gaji",
+          "Denah kantor"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 6,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Prosedur Kantor",
+        "pertanyaan": "Prosedur pengajuan cuti mewajibkan formulir disetujui atasan langsung sebelum diproses HRD. Saat ini formulir cuti seorang staff sedang diproses oleh HRD sesuai prosedur yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Formulir belum disetujui atasan",
+          "Formulir sudah disetujui atasan langsung",
+          "Formulir tersebut ditolak",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 7,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Prosedur Kantor",
+        "pertanyaan": "Setiap dokumen yang akan diarsipkan wajib diperiksa kelengkapannya dan diberi nomor arsip (demi ketertiban administrasi). Saat ini sebuah dokumen sedang dipindahkan ke lemari arsip sesuai prosedur yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Dokumen tersebut belum diperiksa dan diberi nomor",
+          "Dokumen tersebut sudah diperiksa kelengkapannya dan diberi nomor arsip",
+          "Dokumen tersebut hilang",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 8,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Kantor & Administrasi",
+        "pertanyaan": "Seorang staff menyelesaikan input 480 data dalam 8 jam kerja. Berapa data yang diselesaikan per jam?",
+        "opsi": [
+          "55",
+          "60",
+          "65",
+          "70"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 9,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Kantor & Administrasi",
+        "pertanyaan": "Dari 500 dokumen yang diperiksa, 25 dokumen ditemukan tidak lengkap. Berapa persen tingkat ketidaklengkapannya?",
+        "opsi": [
+          "4%",
+          "5%",
+          "6%",
+          "8%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 10,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analisis Argumen",
+        "pertanyaan": "Setelah kantor menambah 1 unit komputer baru, jumlah dokumen yang selesai diinput per hari tercatat naik 20%. Kepala bagian menyimpulkan penambahan komputer adalah satu-satunya penyebab kenaikan tersebut. Kelemahan utama kesimpulan tersebut adalah...",
+        "opsi": [
+          "Komputer baru lebih mahal",
+          "Kantor lebih kecil dari kantor cabang lain",
+          "Tidak mempertimbangkan kemungkinan faktor lain yang juga berubah pada waktu yang sama, misalnya penambahan staff atau perubahan alur kerja",
+          "Data 20% tidak akurat"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 11,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah keluhan pelanggan yang belum ditindaklanjuti dicatat per minggu mengikuti pola: 6, 9, 15, 24, 36, ...?",
+        "opsi": [
+          "48",
+          "50",
+          "51",
+          "54"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 12,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Kantor & Administrasi",
+        "pertanyaan": "Sebuah kotak berisi 180 formulir. Jika 40% formulir sudah diperiksa dan dihitung, berapa formulir yang belum dihitung?",
+        "opsi": [
+          "100",
+          "108",
+          "110",
+          "120"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 13,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Kantor & Administrasi",
+        "pertanyaan": "Satu map arsip menampung 5 folder dengan 12 dokumen per folder. Berapa map dibutuhkan untuk menyimpan 900 dokumen?",
+        "opsi": [
+          "12",
+          "15",
+          "18",
+          "20"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 14,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Kantor & Administrasi",
+        "pertanyaan": "Saldo kas kecil awal Rp 3.200.000. Kemudian dikeluarkan Rp 1.450.000, dimasukkan (top-up) Rp 800.000, lalu dikeluarkan lagi Rp 650.000. Berapa saldo akhir?",
+        "opsi": [
+          "Rp 1.900.000",
+          "Rp 1.850.000",
+          "Rp 2.000.000",
+          "Rp 1.950.000"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 15,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Kantor & Administrasi",
+        "pertanyaan": "Perbandingan jumlah surat masuk Kategori A : Kategori B = 2 : 3 dan totalnya 300 surat. Berapa surat Kategori B?",
+        "opsi": [
+          "120",
+          "150",
+          "180",
+          "200"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 16,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Kantor & Administrasi",
+        "pertanyaan": "Satu staff dapat menyelesaikan entry 18 data setiap 30 menit. Berapa data yang dapat diselesaikan dalam 6 jam kerja tanpa henti?",
+        "opsi": [
+          "198",
+          "204",
+          "216",
+          "228"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 17,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Kantor & Administrasi",
+        "pertanyaan": "Harga satu unit alat tulis kantor Rp 12.000. Pembelian minimal 200 unit mendapat diskon 10%. Berapa total bayar untuk 250 unit?",
+        "opsi": [
+          "Rp 2.700.000",
+          "Rp 2.850.000",
+          "Rp 2.750.000",
+          "Rp 2.900.000"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 18,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Kantor & Administrasi",
+        "pertanyaan": "Sebuah lemari arsip berukuran 240 cm x 150 cm x 120 cm (panjang x lebar x tinggi). Kotak arsip berukuran 40 cm x 30 cm x 30 cm. Berapa kotak maksimal yang muat dalam lemari tersebut (disusun rapi)?",
+        "opsi": [
+          "100",
+          "110",
+          "120",
+          "130"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 19,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Kantor & Administrasi",
+        "pertanyaan": "Jumlah surat masuk selama 4 hari: 510, 530, 560, dan 480. Berapa rata-rata surat per hari?",
+        "opsi": [
+          "510",
+          "515",
+          "520",
+          "525"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 20,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Kantor & Administrasi",
+        "pertanyaan": "Kapasitas penyimpanan digital kantor 8.000 GB dan saat ini terpakai 6.000 GB. Berapa persen kapasitas yang masih kosong?",
+        "opsi": [
+          "20%",
+          "25%",
+          "30%",
+          "35%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 21,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Kantor & Administrasi",
+        "pertanyaan": "Berat satu dus dokumen 3 kg. Kapasitas maksimum troli pengangkut 1,2 ton (1 ton = 1.000 kg). Berapa dus maksimal yang boleh diangkut dalam satu kali angkut?",
+        "opsi": [
+          "380",
+          "390",
+          "400",
+          "420"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 22,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Kantor",
+        "pertanyaan": "Berapa dokumen yang sudah terisi dengan benar (dari yang diverifikasi)?",
+        "opsi": [
+          "285",
+          "286",
+          "290",
+          "300"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 23,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Kantor",
+        "pertanyaan": "Berapa persen dokumen yang salah pengisian dibandingkan yang diverifikasi (300 dokumen)?",
+        "opsi": [
+          "4%",
+          "5%",
+          "6%",
+          "7%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 24,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Kantor",
+        "pertanyaan": "Berapa total poin pelanggaran administrasi yang dicatat dari 15 dokumen salah pengisian pada pemeriksaan ini?",
+        "opsi": [
+          "130 poin",
+          "140 poin",
+          "150 poin",
+          "160 poin"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 25,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Kantor",
+        "pertanyaan": "Tindakan yang PALING TEPAT terhadap temuan kesalahan pengisian tersebut adalah...",
+        "opsi": [
+          "Membiarkan karena mayoritas dokumen sudah sesuai standar",
+          "Menghentikan sementara proses input yang bermasalah, memperbaiki dokumen yang salah, mengecek ulang metode kerja, lalu melapor ke atasan",
+          "Memberi sanksi pemecatan langsung tanpa pembinaan",
+          "Menunda tindakan sampai audit berikutnya"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 26,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Kantor",
+        "pertanyaan": "Jika total poin pelanggaran pada pemeriksaan ini ditambahkan ke total poin sebelumnya (860 poin), berapa total poin pelanggaran administrasi Divisi tersebut sekarang?",
+        "opsi": [
+          "1.000 poin",
+          "1.010 poin",
+          "1.020 poin",
+          "1.030 poin"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 27,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Kantor",
+        "pertanyaan": "Urutan pengerjaan yang PALING TEPAT agar tidak ada tugas yang terlambat adalah...",
+        "opsi": [
+          "P → R → Q",
+          "Q → R → P",
+          "P → Q → R",
+          "R → P → Q"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 28,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Kantor",
+        "pertanyaan": "Jika urutan yang tepat dijalankan, pukul berapa seluruh tugas selesai?",
+        "opsi": [
+          "10.20",
+          "10.10",
+          "10.30",
+          "10.40"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 29,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Kantor",
+        "pertanyaan": "Pukul 08.50 Anda baru menyelesaikan Tugas P. Atasan menambahkan Tugas S (sistem/aplikasi kantor error mendadak, sifat darurat, butuh 20 menit, batas waktu 09.20). Tindakan yang PALING TEPAT adalah...",
+        "opsi": [
+          "Mengerjakan S sesuai rencana awal (setelah R dan Q) tanpa memberi tahu siapa pun",
+          "Mengabaikan S karena tidak ada dalam daftar tugas awal",
+          "Segera mengerjakan S karena bersifat darurat, menunda R/Q, dan melapor ke atasan terkait perubahan prioritas",
+          "Menyelesaikan R dan Q dulu baru mengerjakan S"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 30,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Kantor",
+        "pertanyaan": "Sejak pukul 08.50, Anda dibantu satu staff lain (kecepatan sama): rekan tersebut menangani Tugas S (20 menit) sementara Anda melanjutkan Tugas R (30 menit), keduanya mulai pukul 08.50. Pukul berapa Tugas S dan Tugas R sama-sama selesai (menunggu yang lebih lama)?",
+        "opsi": [
+          "09.10",
+          "09.15",
+          "09.20",
+          "09.30"
+        ],
+        "jawaban_index": 2
+      }
+    ]
+  },
+  {
+    "nama_ujian": "Template Psikotes — Operator Gudang (Warehouse)",
+    "tipe_ujian": "standar",
+    "durasi_menit": 20,
+    "jenis": "eksternal",
+    "departemen": "Warehouse",
+    "butir_soal": [
+      {
+        "id": 1,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah pesanan yang berhasil di-picking operator dalam 5 jam kerja berturut-turut mengikuti pola: 42, 46, 52, 60, 70, ...?",
+        "opsi": [
+          "80",
+          "81",
+          "82",
+          "84"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 2,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah barang rusak yang ditemukan saat penerimaan (receiving) berkurang tiap hari mengikuti pola: 320, 160, 80, 40, ...?",
+        "opsi": [
+          "10",
+          "15",
+          "20",
+          "25"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 3,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Kode Lokasi Gudang",
+        "pertanyaan": "Kode lokasi rak penyimpanan di gudang mengikuti pola: R1, R3, R5, R7, R9, ...?",
+        "opsi": [
+          "R10",
+          "R11",
+          "R12",
+          "R13"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 4,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Istilah Gudang",
+        "pertanyaan": "SCANNER : MEMINDAI = BARANG RUSAK : ...?",
+        "opsi": [
+          "Memisahkan (reject)",
+          "Mengemas",
+          "Menyimpan",
+          "Mengirim"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 5,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analogi Istilah Gudang",
+        "pertanyaan": "SOP : STANDAR KERJA = KARTU STOK : ...?",
+        "opsi": [
+          "Catatan pergerakan barang masuk/keluar",
+          "Jadwal pengiriman",
+          "Daftar gaji",
+          "Denah gudang"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 6,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Prosedur Gudang",
+        "pertanyaan": "Prosedur pengambilan barang mewajibkan sistem FIFO/FEFO diterapkan, yaitu barang yang lebih dulu masuk atau lebih cepat kedaluwarsa harus diambil lebih dulu. Saat ini seorang operator sedang mengambil barang sesuai prosedur FIFO/FEFO yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Barang diambil secara acak",
+          "Barang yang lebih dulu masuk/kedaluwarsa diambil lebih dulu",
+          "Barang tersebut rusak",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 7,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Logika Prosedur Gudang",
+        "pertanyaan": "Setiap barang yang akan disimpan ke rak wajib melewati pemeriksaan jumlah dan kondisi fisik serta dicatat dalam sistem (demi akurasi stok). Saat ini sebuah barang sedang dipindahkan ke rak penyimpanan sesuai prosedur yang berlaku. Kesimpulan yang PASTI benar adalah...",
+        "opsi": [
+          "Barang tersebut belum diperiksa dan dicatat",
+          "Barang tersebut sudah diperiksa jumlah/kondisinya dan dicatat dalam sistem",
+          "Barang tersebut cacat",
+          "Tidak dapat disimpulkan"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 8,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Gudang & Logistik",
+        "pertanyaan": "Sebuah gudang menerima 480 dus barang dalam 8 jam kerja bongkar muat. Berapa dus yang diterima per jam?",
+        "opsi": [
+          "55",
+          "60",
+          "65",
+          "70"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 9,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Gudang & Logistik",
+        "pertanyaan": "Dari 500 barang yang diperiksa saat stock opname, 25 barang ditemukan selisih (tidak sesuai catatan sistem). Berapa persen tingkat selisihnya?",
+        "opsi": [
+          "4%",
+          "5%",
+          "6%",
+          "8%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 10,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Analisis Argumen",
+        "pertanyaan": "Setelah gudang menambah 1 unit forklift baru, jumlah barang yang berhasil dipindahkan per hari tercatat naik 20%. Kepala gudang menyimpulkan penambahan forklift adalah satu-satunya penyebab kenaikan tersebut. Kelemahan utama kesimpulan tersebut adalah...",
+        "opsi": [
+          "Forklift baru lebih mahal",
+          "Gudang lebih kecil dari gudang lain",
+          "Tidak mempertimbangkan kemungkinan faktor lain yang juga berubah pada waktu yang sama, misalnya penambahan operator atau perubahan tata letak rak",
+          "Data 20% tidak akurat"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 11,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Deret Angka",
+        "pertanyaan": "Jumlah laporan keterlambatan pengiriman yang dicatat per minggu mengikuti pola: 6, 9, 15, 24, 36, ...?",
+        "opsi": [
+          "48",
+          "50",
+          "51",
+          "54"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 12,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Gudang & Logistik",
+        "pertanyaan": "Sebuah truk mengangkut 180 dus barang. Jika 40% dus sudah diturunkan dan dihitung di gudang, berapa dus yang belum dihitung?",
+        "opsi": [
+          "100",
+          "108",
+          "110",
+          "120"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 13,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Gudang & Logistik",
+        "pertanyaan": "Satu palet menampung 5 lapis dengan 12 dus per lapis. Berapa palet dibutuhkan untuk menyimpan 900 dus?",
+        "opsi": [
+          "12",
+          "15",
+          "18",
+          "20"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 14,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Gudang & Logistik",
+        "pertanyaan": "Stok barang awal 3.200 unit. Kemudian keluar (dikirim) 1.450 unit, masuk (kedatangan baru) 800 unit, lalu keluar lagi 650 unit. Berapa stok akhir?",
+        "opsi": [
+          "1.900",
+          "1.850",
+          "2.000",
+          "1.950"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 15,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Gudang & Logistik",
+        "pertanyaan": "Perbandingan jumlah barang Kategori A : Kategori B = 2 : 3 dan totalnya 300 unit. Berapa unit Kategori B?",
+        "opsi": [
+          "120",
+          "150",
+          "180",
+          "200"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 16,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Gudang & Logistik",
+        "pertanyaan": "Satu operator dapat menyelesaikan picking 18 unit setiap 30 menit. Berapa unit yang dapat diselesaikan dalam 6 jam kerja tanpa henti?",
+        "opsi": [
+          "198",
+          "204",
+          "216",
+          "228"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 17,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Gudang & Logistik",
+        "pertanyaan": "Harga satu unit barang Rp 12.000. Pembelian minimal 200 unit mendapat diskon 10%. Berapa total bayar untuk 250 unit?",
+        "opsi": [
+          "Rp 2.700.000",
+          "Rp 2.850.000",
+          "Rp 2.750.000",
+          "Rp 2.900.000"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 18,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Gudang & Logistik",
+        "pertanyaan": "Sebuah rak penyimpanan berukuran 240 cm x 150 cm x 120 cm (panjang x lebar x tinggi). Kotak barang berukuran 40 cm x 30 cm x 30 cm. Berapa kotak maksimal yang muat dalam rak tersebut (disusun rapi)?",
+        "opsi": [
+          "100",
+          "110",
+          "120",
+          "130"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 19,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Gudang & Logistik",
+        "pertanyaan": "Jumlah barang yang diterima selama 4 hari: 510, 530, 560, dan 480. Berapa rata-rata unit per hari?",
+        "opsi": [
+          "510",
+          "515",
+          "520",
+          "525"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 20,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Gudang & Logistik",
+        "pertanyaan": "Gudang barang jadi berkapasitas 8.000 unit dan saat ini terisi 6.000 unit. Berapa persen kapasitas yang masih kosong?",
+        "opsi": [
+          "20%",
+          "25%",
+          "30%",
+          "35%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 21,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Hitungan Gudang & Logistik",
+        "pertanyaan": "Berat satu unit barang 3 kg. Kapasitas maksimum forklift pengangkut 1,2 ton (1 ton = 1.000 kg). Berapa unit maksimal yang boleh diangkat dalam satu kali angkat?",
+        "opsi": [
+          "380",
+          "390",
+          "400",
+          "420"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 22,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Gudang",
+        "pertanyaan": "Berapa unit yang sudah sesuai catatan sistem (dari yang diverifikasi)?",
+        "opsi": [
+          "285",
+          "286",
+          "290",
+          "300"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 23,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Gudang",
+        "pertanyaan": "Berapa persen unit yang selisih dibandingkan yang diverifikasi (300 unit)?",
+        "opsi": [
+          "4%",
+          "5%",
+          "6%",
+          "7%"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 24,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Gudang",
+        "pertanyaan": "Berapa total poin pelanggaran akurasi stok yang dicatat dari 15 unit selisih pada stock opname ini?",
+        "opsi": [
+          "130 poin",
+          "140 poin",
+          "150 poin",
+          "160 poin"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 25,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Gudang",
+        "pertanyaan": "Tindakan yang PALING TEPAT terhadap temuan selisih stok tersebut adalah...",
+        "opsi": [
+          "Membiarkan karena mayoritas unit sudah sesuai catatan",
+          "Menghentikan sementara proses input yang bermasalah, menelusuri penyebab selisih, melakukan penghitungan ulang, lalu melapor ke atasan",
+          "Memberi sanksi pemecatan langsung tanpa pembinaan",
+          "Menunda tindakan sampai stock opname berikutnya"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 26,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Gudang",
+        "pertanyaan": "Jika total poin pelanggaran pada stock opname ini ditambahkan ke total poin sebelumnya (860 poin), berapa total poin pelanggaran akurasi stok Gudang tersebut sekarang?",
+        "opsi": [
+          "1.000 poin",
+          "1.010 poin",
+          "1.020 poin",
+          "1.030 poin"
+        ],
+        "jawaban_index": 1
+      },
+      {
+        "id": 27,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Gudang",
+        "pertanyaan": "Urutan pengerjaan yang PALING TEPAT agar tidak ada tugas yang terlambat adalah...",
+        "opsi": [
+          "P → R → Q",
+          "Q → R → P",
+          "P → Q → R",
+          "R → P → Q"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 28,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Gudang",
+        "pertanyaan": "Jika urutan yang tepat dijalankan, pukul berapa seluruh tugas selesai?",
+        "opsi": [
+          "10.20",
+          "10.10",
+          "10.30",
+          "10.40"
+        ],
+        "jawaban_index": 0
+      },
+      {
+        "id": 29,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Gudang",
+        "pertanyaan": "Pukul 08.50 Anda baru menyelesaikan Tugas P. Supervisor menambahkan Tugas S (sistem scanner gudang error mendadak, sifat darurat, butuh 20 menit, batas waktu 09.20). Tindakan yang PALING TEPAT adalah...",
+        "opsi": [
+          "Mengerjakan S sesuai rencana awal (setelah R dan Q) tanpa memberi tahu siapa pun",
+          "Mengabaikan S karena tidak ada dalam daftar tugas awal",
+          "Segera mengerjakan S karena bersifat darurat, menunda R/Q, dan melapor ke supervisor terkait perubahan prioritas",
+          "Menyelesaikan R dan Q dulu baru mengerjakan S"
+        ],
+        "jawaban_index": 2
+      },
+      {
+        "id": 30,
+        "soal_id": null,
+        "tipe": "pg",
+        "bobot": 10,
+        "kategori": "Studi Kasus Gudang",
+        "pertanyaan": "Sejak pukul 08.50, Anda dibantu satu operator lain (kecepatan sama): rekan tersebut menangani Tugas S (20 menit) sementara Anda melanjutkan Tugas R (30 menit), keduanya mulai pukul 08.50. Pukul berapa Tugas S dan Tugas R sama-sama selesai (menunggu yang lebih lama)?",
+        "opsi": [
+          "09.10",
+          "09.15",
+          "09.20",
+          "09.30"
+        ],
+        "jawaban_index": 2
+      }
+    ]
+  }
+]

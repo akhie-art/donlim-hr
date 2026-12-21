@@ -776,4 +776,22 @@ class RecruitmentExpansionTest extends TestCase
         );
         $this->assertTrue($single['ok']);
     }
+
+    public function test_psikotes_template_seeder_imports_into_psikotes_without_touching_bank_soal(): void
+    {
+        $beforeSoalCount = \App\Models\Soal::count();
+
+        $this->seed(\Database\Seeders\PsikotesTemplateSeeder::class);
+
+        $this->assertSame($beforeSoalCount, \App\Models\Soal::count());
+
+        $templates = \App\Models\Psikotes::where('nama_ujian', 'like', 'Template Psikotes — %')->get();
+        $this->assertCount(11, $templates);
+
+        $managerial = $templates->firstWhere('nama_ujian', 'Template Psikotes — Level Managerial');
+        $this->assertNotNull($managerial);
+        $this->assertCount(50, $managerial->butir_soal);
+        $this->assertSame(25, $managerial->durasi_menit);
+        $this->assertIsInt($managerial->butir_soal[0]['jawaban_index']);
+    }
 }
