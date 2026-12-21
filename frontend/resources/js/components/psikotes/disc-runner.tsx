@@ -285,8 +285,8 @@ export function DiscRunner({
                             className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs"
                         >
                             <div className="mb-2.5 flex items-center justify-between">
-                                <span className="text-xs font-bold text-slate-700">
-                                    Kelompok #{rIdx + 1}
+                                <span className="inline-flex size-6 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-700">
+                                    {rIdx + 1}
                                 </span>
                                 {mostChoices[rIdx] !== undefined &&
                                     leastChoices[rIdx] !== undefined && (
