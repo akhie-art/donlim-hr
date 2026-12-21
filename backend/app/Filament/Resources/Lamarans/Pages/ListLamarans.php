@@ -65,6 +65,10 @@ class ListLamarans extends ListRecords
                 ->badge($countOf('offering'))
                 ->badgeColor('primary')
                 ->modifyQueryUsing(fn (Builder $query) => $query->whereRaw('LOWER(status) = ?', ['offering'])),
+            'onboarding' => Tab::make('Onboarding')
+                ->badge($countOf('onboarding'))
+                ->badgeColor('info')
+                ->modifyQueryUsing(fn (Builder $query) => $query->whereRaw('LOWER(status) = ?', ['onboarding'])),
             'accepted' => Tab::make(__('Diterima'))
                 ->badge($countOf('accepted'))
                 ->badgeColor('success')

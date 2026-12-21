@@ -14,6 +14,7 @@ export default defineConfig({
                 'resources/js/calendar-training/index.jsx',
                 'resources/js/kandidat-view/index.jsx',
                 'resources/js/pemberkasan-edit/index.jsx',
+                'resources/js/onboarding-sync/index.jsx',
                 'resources/js/admin-pages/index.jsx',
             ],
             refresh: true,

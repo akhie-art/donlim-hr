@@ -81,6 +81,7 @@ class LamaransTable
                         'options' => LamaranForm::statusOptions(),
                         'tones' => [
                             'accepted' => 'success',
+                            'onboarding' => 'info',
                             'rejected' => 'danger',
                             'offering' => 'primary',
                             'interview' => 'primary',

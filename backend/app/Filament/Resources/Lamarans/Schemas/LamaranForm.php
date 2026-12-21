@@ -23,6 +23,7 @@ class LamaranForm
             'interview' => __('Interview'),
             'mcu' => __('MCU'),
             'offering' => __('Offering'),
+            'onboarding' => __('Onboarding'),
             'accepted' => __('Accepted (Diterima)'),
             'rejected' => __('Rejected (Ditolak)'),
         ];

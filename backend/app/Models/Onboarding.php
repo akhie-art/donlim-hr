@@ -20,53 +20,43 @@ class Onboarding extends Model
         'tanggal_mulai',
         'pic_user_id',
         'status',
-        'checklist',
         'progress_percent',
         'catatan',
     ];
 
     protected $casts = [
         'tanggal_mulai' => 'date',
-        'checklist' => 'array',
         'progress_percent' => 'integer',
     ];
-
-    /**
-     * @return list<array{item: string, done: bool, note: string}>
-     */
-    public static function defaultChecklist(): array
-    {
-        return [
-            ['item' => 'Penandatanganan Kontrak Kerja (PKWT / PKWTT)', 'done' => false, 'note' => ''],
-            ['item' => 'Verifikasi Berkas Asli & Rekening Gaji', 'done' => false, 'note' => ''],
-            ['item' => 'Pendaftaran BPJS Kesehatan & Ketenagakerjaan', 'done' => false, 'note' => ''],
-            ['item' => 'Pembuatan ID Card, Seragam & APD Kerja', 'done' => false, 'note' => ''],
-            ['item' => 'Induksi Perusahaan, Peraturan Kerja & K3', 'done' => false, 'note' => ''],
-            ['item' => 'Pengenalan Tim & Serah Terima ke Departemen', 'done' => false, 'note' => ''],
-        ];
-    }
 
     protected static function booted(): void
     {
         static::creating(function (Onboarding $onboarding): void {
-            if (! is_array($onboarding->checklist) || $onboarding->checklist === []) {
-                $onboarding->checklist = self::defaultChecklist();
+            if (! $onboarding->status) {
+                $onboarding->status = 'belum_mulai';
             }
         });
 
         static::saving(function (Onboarding $onboarding): void {
-            $items = is_array($onboarding->checklist) ? array_values($onboarding->checklist) : [];
-            $total = count($items);
-            if ($total > 0) {
-                $done = count(array_filter($items, fn ($row) => is_array($row) && ! empty($row['done'])));
-                $progress = (int) round(($done / $total) * 100);
-                $onboarding->progress_percent = $progress;
-                $onboarding->status = match (true) {
-                    $progress >= 100 => 'selesai',
-                    $progress > 0 => 'berjalan',
-                    default => 'belum_mulai',
-                };
+            if ($onboarding->lamaran_id) {
+                $lamaran = Lamaran::find($onboarding->lamaran_id);
+                if ($lamaran) {
+                    if (blank($onboarding->nama_karyawan)) {
+                        $onboarding->nama_karyawan = $lamaran->nama_lengkap;
+                    }
+                    if (blank($onboarding->posisi)) {
+                        $onboarding->posisi = $lamaran->posisi;
+                    }
+                }
             }
+
+            $status = $onboarding->status ?: 'belum_mulai';
+            $onboarding->status = $status;
+            $onboarding->progress_percent = match ($status) {
+                'selesai' => 100,
+                'berjalan' => 50,
+                default => 0,
+            };
         });
     }
 

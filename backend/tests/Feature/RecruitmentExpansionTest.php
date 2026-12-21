@@ -184,15 +184,10 @@ class RecruitmentExpansionTest extends TestCase
 
         $onboarding = Onboarding::where('lamaran_id', $lamaran->id)->first();
         $this->assertNotNull($onboarding);
-        $this->assertCount(6, $onboarding->checklist);
         $this->assertSame(0, (int) $onboarding->progress_percent);
         $this->assertSame('belum_mulai', $onboarding->status);
 
-        $items = $onboarding->checklist;
-        foreach ($items as &$item) {
-            $item['done'] = true;
-        }
-        $onboarding->update(['checklist' => $items]);
+        $onboarding->update(['status' => 'selesai']);
         $onboarding->refresh();
 
         $this->assertSame(100, (int) $onboarding->progress_percent);

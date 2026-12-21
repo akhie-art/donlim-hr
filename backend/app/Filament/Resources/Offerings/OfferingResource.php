@@ -71,9 +71,21 @@ class OfferingResource extends Resource
                 ->schema([
                     Select::make('lamaran_id')
                         ->label(__('Kandidat / Lamaran'))
-                        ->options(fn() => Lamaran::with('lowongan')->latest('id')->get()->mapWithKeys(fn(Lamaran $l) => [
-                            $l->id => "{$l->nama_lengkap} — {$l->posisi} ({$l->kode_registrasi})",
-                        ])->all())
+                        ->options(function (?Offering $record): array {
+                            return Lamaran::with('lowongan')
+                                ->where(function ($q) use ($record): void {
+                                    $q->where('status', 'offering');
+                                    if ($record?->lamaran_id) {
+                                        $q->orWhere('id', $record->lamaran_id);
+                                    }
+                                })
+                                ->latest('id')
+                                ->get()
+                                ->mapWithKeys(fn (Lamaran $l): array => [
+                                    $l->id => "{$l->nama_lengkap} — {$l->posisi} ({$l->kode_registrasi})",
+                                ])
+                                ->all();
+                        })
                         ->required()
                         ->searchable()
                         ->preload()

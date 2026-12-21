@@ -88,7 +88,7 @@ class Lamaran extends Model
 
             $kandidat?->syncToPemberkasan($lamaran);
 
-            if ($lamaran->status === 'accepted') {
+            if (in_array($lamaran->status, ['accepted', 'onboarding'], true)) {
                 $karyawan = $lamaran->syncToKaryawan($kandidat);
                 $lamaran->ensureOnboardingExists($karyawan);
             }
