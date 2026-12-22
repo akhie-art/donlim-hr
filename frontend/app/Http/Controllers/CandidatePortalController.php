@@ -934,7 +934,7 @@ class CandidatePortalController extends Controller
             return $res['data'];
         }
 
-        if (in_array($res['status'], [401, 403, 404], true)) {
+        if ($res['status'] === 404) {
             $request->session()->forget(self::SESSION_KEY);
             $request->session()->invalidate();
             $request->session()->regenerateToken();

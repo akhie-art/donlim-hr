@@ -740,6 +740,35 @@ class RecruitmentApiController extends Controller
                 $user->assignRole($kandidatRole);
             }
 
+            if (! $user->kandidat) {
+                if (empty($validated['nik']) || empty($validated['no_hp'])) {
+                    $otpResult = $this->issueGoogleOtp($email, $name);
+                    if (! $otpResult['ok']) {
+                        return response()->json([
+                            'message' => $otpResult['message'],
+                        ], 422);
+                    }
+
+                    return response()->json([
+                        'data' => [
+                            'needs_registration_details' => true,
+                            'message' => 'Kode verifikasi 6 digit telah dikirim ke email Google Anda.',
+                            'google_profile' => [
+                                'google_id' => $validated['google_id'],
+                                'email' => $email,
+                                'name' => $name,
+                            ],
+                        ],
+                    ]);
+                }
+
+                Kandidat::create([
+                    'user_id' => $user->id,
+                    'nik' => $validated['nik'],
+                    'no_hp' => $validated['no_hp'],
+                ]);
+            }
+
             return response()->json([
                 'data' => $this->formatCandidateUser($user->fresh('kandidat')),
             ]);
@@ -955,8 +984,6 @@ class RecruitmentApiController extends Controller
      */
     public function checkCandidateSession(int $id): JsonResponse
     {
-        Gate::authorize('viewAny', User::class);
-
         $user = User::with('kandidat')->find($id);
         if (! $user || ! $user->kandidat || ! $user->hasRole('Kandidat')) {
             return response()->json([
