@@ -1,6 +1,7 @@
 @php
-    $modules = \App\Support\PermissionDefinition::modules();
-    $allPermissionKeys = \App\Support\PermissionDefinition::allPermissionNames();
+    $currentUser = auth()->user();
+    $modules = \App\Support\PermissionDefinition::modulesForUser($currentUser);
+    $allPermissionKeys = \App\Support\PermissionDefinition::permissionNamesForUser($currentUser);
 @endphp
 
 <div

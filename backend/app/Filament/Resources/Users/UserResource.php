@@ -68,11 +68,20 @@ class UserResource extends Resource
             return Role::query()->pluck('id')->map(fn ($id) => (int) $id)->all();
         }
 
-        return $user->roles()
+        $assignedIds = $user->roles()
             ->whereNotIn('name', ['Super Admin', 'super_admin'])
             ->pluck('roles.id')
             ->map(fn ($id) => (int) $id)
             ->all();
+
+        $createdIds = Role::query()
+            ->where('created_by_user_id', $user->id)
+            ->whereNotIn('name', ['Super Admin', 'super_admin'])
+            ->pluck('id')
+            ->map(fn ($id) => (int) $id)
+            ->all();
+
+        return array_values(array_unique(array_merge($assignedIds, $createdIds)));
     }
 
     public static function canManageTargetUser(User $actor, User $target): bool

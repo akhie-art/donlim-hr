@@ -2,6 +2,9 @@
 
 namespace App\Support;
 
+use App\Filament\Resources\Users\UserResource;
+use App\Models\User;
+
 class PermissionDefinition
 {
     /**
@@ -451,6 +454,55 @@ class PermissionDefinition
     {
         $names = [];
         foreach (self::modules() as $mod) {
+            foreach (array_keys($mod['permissions']) as $name) {
+                $names[] = $name;
+            }
+        }
+
+        return $names;
+    }
+
+    /**
+     * Filter modul & permission yang boleh dilihat/diberikan oleh user yang sedang login.
+     */
+    public static function modulesForUser(?User $user): array
+    {
+        if (! $user) {
+            return [];
+        }
+
+        if (UserResource::isSuperAdmin($user)) {
+            return self::modules();
+        }
+
+        $owned = $user->getAllPermissions()->pluck('name')->flip();
+        $filtered = [];
+
+        foreach (self::modules() as $moduleKey => $mod) {
+            $perms = [];
+            foreach (($mod['permissions'] ?? []) as $permName => $permLabel) {
+                if ($owned->has($permName)) {
+                    $perms[$permName] = $permLabel;
+                }
+            }
+            if ($perms !== []) {
+                $mod['permissions'] = $perms;
+                $filtered[$moduleKey] = $mod;
+            }
+        }
+
+        return $filtered;
+    }
+
+    /**
+     * Ambil daftar flat nama permission yang boleh diberikan oleh user yang sedang login.
+     *
+     * @return list<string>
+     */
+    public static function permissionNamesForUser(?User $user): array
+    {
+        $names = [];
+        foreach (self::modulesForUser($user) as $mod) {
             foreach (array_keys($mod['permissions']) as $name) {
                 $names[] = $name;
             }

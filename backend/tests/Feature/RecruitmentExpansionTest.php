@@ -921,5 +921,21 @@ class RecruitmentExpansionTest extends TestCase
         $this->assertSame(['hr_rekrutmen'], $visibleRoles);
         $this->assertFalse($hrRekrutmenActor->can('view', $hrKaryawanRole));
         $this->assertFalse($hrRekrutmenActor->can('update', $hrKaryawanRole));
+
+        // Permission matrix hanya menampilkan izin milik user yang login
+        $allowedPermsForHrRekrutmen = \App\Support\PermissionDefinition::permissionNamesForUser($hrRekrutmenActor);
+        $this->assertContains('view_users', $allowedPermsForHrRekrutmen);
+        $this->assertNotContains('manage_system_settings', $allowedPermsForHrRekrutmen);
+        $this->assertNotContains('delete_karyawans', $allowedPermsForHrRekrutmen);
+
+        // Sub-role yang dibuat oleh hr_rekrutmen terlihat oleh hr_rekrutmen, tapi tidak oleh hr_karyawan
+        $subRole = \App\Models\Role::create([
+            'name' => 'staf_rekrutmen',
+            'guard_name' => 'web',
+            'created_by_user_id' => $hrRekrutmenActor->id,
+        ]);
+        $this->assertContains('staf_rekrutmen', \App\Filament\Resources\Roles\RoleResource::getEloquentQuery()->pluck('name')->all());
+        $this->actingAs($hrKaryawanPeer);
+        $this->assertNotContains('staf_rekrutmen', \App\Filament\Resources\Roles\RoleResource::getEloquentQuery()->pluck('name')->all());
     }
 }

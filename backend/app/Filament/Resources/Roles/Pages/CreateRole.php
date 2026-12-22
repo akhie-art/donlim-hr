@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Roles\Pages;
 
 use App\Filament\Resources\Roles\RoleResource;
+use App\Support\PermissionDefinition;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreateRole extends CreateRecord
@@ -13,8 +14,11 @@ class CreateRole extends CreateRecord
 
     protected function mutateFormDataBeforeCreate(array $data): array
     {
-        $this->permissionsToSync = $data['permissions'] ?? [];
+        $allowed = PermissionDefinition::permissionNamesForUser(auth()->user());
+        $requested = is_array($data['permissions'] ?? null) ? $data['permissions'] : [];
+        $this->permissionsToSync = array_values(array_intersect($requested, $allowed));
         unset($data['permissions']);
+        $data['created_by_user_id'] = auth()->id();
 
         return $data;
     }
