@@ -10,6 +10,7 @@ use App\Models\Blacklist;
 use App\Models\Kandidat;
 use App\Models\Lamaran;
 use App\Models\User;
+use App\Support\PublicFileHelper;
 use App\Support\WhatsAppHelper;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -30,7 +31,6 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
 use UnitEnum;
 
@@ -211,17 +211,7 @@ class KandidatResource extends Resource
                         $links = [];
                         foreach ($files as $label => $path) {
                             if (filled($path)) {
-                                $url = Storage::disk('public')->url($path);
-                                $ext = strtolower(pathinfo((string) $path, PATHINFO_EXTENSION));
-                                $isImage = in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true);
-                                $payloadJson = e(json_encode([
-                                    'label' => $label,
-                                    'url' => $url,
-                                    'is_image' => $isImage,
-                                ]));
-                                $safeLabel = e($label);
-                                $links[] = '<button type="button" class="doc-badge-btn" onclick="event.preventDefault();event.stopPropagation();window.openDocPreviewModal?.(' . $payloadJson . ')">'
-                                    . '<span>' . $safeLabel . '</span></button>';
+                                $links[] = PublicFileHelper::badgeHtml($label, (string) $path);
                             }
                         }
 
@@ -270,14 +260,11 @@ class KandidatResource extends Resource
                         $documents = [];
                         foreach (Kandidat::DOCUMENT_MAP as $key => $column) {
                             $path = $record->{$column};
-                            $url = filled($path) ? Storage::disk('public')->url($path) : null;
-                            $ext = $path ? strtolower(pathinfo((string) $path, PATHINFO_EXTENSION)) : '';
-                            $documents[] = [
-                                'key' => $key,
-                                'label' => $docLabels[$key] ?? $key,
-                                'url' => $url,
-                                'is_image' => in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true),
-                            ];
+                            $documents[] = PublicFileHelper::previewPayload(
+                                $docLabels[$key] ?? $key,
+                                is_string($path) ? $path : null,
+                                $key
+                            );
                         }
 
                         $lamarans = Lamaran::query()
@@ -314,7 +301,9 @@ class KandidatResource extends Resource
                             'pendidikan' => $record->pendidikan ?? '-',
                             'pengalaman' => $record->pengalaman ?? '',
                             'keterangan_berkas' => $record->keterangan_berkas ?? '',
-                            'photo_url' => filled($record->pas_foto_path) ? Storage::disk('public')->url($record->pas_foto_path) : null,
+                            'photo_url' => PublicFileHelper::exists($record->pas_foto_path)
+                                ? PublicFileHelper::url($record->pas_foto_path)
+                                : null,
                             'created_at' => $record->created_at?->timezone('Asia/Jakarta')->format('d M Y H:i') ?? '-',
                             'blacklist' => $blacklist ? [
                                 'kategori' => Blacklist::kategoriOptions()[$blacklist->kategori] ?? $blacklist->kategori,

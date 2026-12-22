@@ -37,6 +37,7 @@ export default function KandidatViewModal({ data }) {
     const isZh = String(data?.locale || '').startsWith('zh');
     const [activeTab, setActiveTab] = useState(data?.default_tab || 'biodata');
     const [previewDoc, setPreviewDoc] = useState(null);
+    const [photoError, setPhotoError] = useState(false);
 
     useEffect(() => {
         if (!previewDoc) return;
@@ -89,10 +90,11 @@ export default function KandidatViewModal({ data }) {
             {/* Header Profile Card */}
             <div className="flex flex-col gap-4 rounded-2xl border border-gray-200/90 bg-gradient-to-br from-gray-50 to-white p-4 sm:flex-row sm:items-center sm:justify-between dark:border-white/10 dark:from-gray-800/70 dark:to-gray-900">
                 <div className="flex min-w-0 items-center gap-3.5">
-                    {data?.photo_url ? (
+                    {data?.photo_url && !photoError ? (
                         <img
                             src={data.photo_url}
                             alt={data.name}
+                            onError={() => setPhotoError(true)}
                             className="size-14 shrink-0 rounded-2xl border border-gray-200 object-cover shadow-xs dark:border-white/15"
                         />
                     ) : (
@@ -300,24 +302,31 @@ export default function KandidatViewModal({ data }) {
                     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                         {docs.map((doc) => {
                             const hasFile = Boolean(doc.url);
+                            const isMissing = hasFile && doc.exists === false;
                             return (
                                 <div
                                     key={doc.key}
                                     className={`flex items-center justify-between gap-2 rounded-xl border p-3 ${
-                                        hasFile
-                                            ? 'border-emerald-200/80 bg-emerald-50/40 dark:border-emerald-500/20 dark:bg-emerald-500/5'
-                                            : 'border-gray-200/80 bg-gray-50/50 dark:border-white/10 dark:bg-gray-800/30'
+                                        isMissing
+                                            ? 'border-dashed border-amber-300 bg-amber-50/50 dark:border-amber-500/35 dark:bg-amber-500/10'
+                                            : hasFile
+                                              ? 'border-emerald-200/80 bg-emerald-50/40 dark:border-emerald-500/20 dark:bg-emerald-500/5'
+                                              : 'border-gray-200/80 bg-gray-50/50 dark:border-white/10 dark:bg-gray-800/30'
                                     }`}
                                 >
                                     <div className="flex min-w-0 items-center gap-2.5">
                                         <span
                                             className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${
-                                                hasFile
-                                                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
-                                                    : 'bg-gray-200/70 text-gray-400 dark:bg-gray-700'
+                                                isMissing
+                                                    ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300'
+                                                    : hasFile
+                                                      ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
+                                                      : 'bg-gray-200/70 text-gray-400 dark:bg-gray-700'
                                             }`}
                                         >
-                                            {hasFile ? (
+                                            {isMissing ? (
+                                                <ShieldAlert className="size-4" />
+                                            ) : hasFile ? (
                                                 <CheckCircle2 className="size-4" />
                                             ) : (
                                                 <FileText className="size-4" />
@@ -327,14 +336,24 @@ export default function KandidatViewModal({ data }) {
                                             <p className="truncate text-xs font-semibold text-gray-900 dark:text-white">
                                                 {doc.label}
                                             </p>
-                                            <p className="text-[11px] text-gray-500 dark:text-gray-400">
-                                                {hasFile
+                                            <p
+                                                className={`text-[11px] ${
+                                                    isMissing
+                                                        ? 'font-medium text-amber-700 dark:text-amber-300'
+                                                        : 'text-gray-500 dark:text-gray-400'
+                                                }`}
+                                            >
+                                                {isMissing
                                                     ? isZh
-                                                        ? '已上传'
-                                                        : 'Tersedia'
-                                                    : isZh
-                                                      ? '未上传'
-                                                      : 'Belum diunggah'}
+                                                        ? '服务器中未找到文件'
+                                                        : 'File hilang di server'
+                                                    : hasFile
+                                                      ? isZh
+                                                          ? '已上传'
+                                                          : 'Tersedia'
+                                                      : isZh
+                                                        ? '未上传'
+                                                        : 'Belum diunggah'}
                                             </p>
                                         </div>
                                     </div>

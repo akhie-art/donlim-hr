@@ -27,7 +27,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        if ($this->app->environment('local') && ! $this->app->runningInConsole()) {
+        if (! $this->app->runningInConsole() && ! $this->app->runningUnitTests()) {
             $request = request();
             if ($request && $request->getHost() !== '') {
                 $scheme = $request->header('X-Forwarded-Proto') === 'https' || $request->isSecure()
@@ -52,10 +52,12 @@ class AppServiceProvider extends ServiceProvider
                 }
 
                 URL::forceRootUrl($rootUrl);
-                config([
-                    'app.url' => $rootUrl,
-                    'filesystems.disks.public.url' => rtrim($rootUrl, '/') . '/storage',
-                ]);
+                if (config('filesystems.disks.public.driver') === 'local') {
+                    config([
+                        'app.url' => $rootUrl,
+                        'filesystems.disks.public.url' => rtrim($rootUrl, '/') . '/storage',
+                    ]);
+                }
             }
         }
 

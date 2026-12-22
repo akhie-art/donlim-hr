@@ -8,6 +8,7 @@ use App\Models\Blacklist;
 use App\Models\Kandidat;
 use App\Models\Lamaran;
 use App\Models\PemberkasanMcu;
+use App\Support\PublicFileHelper;
 use App\Support\WhatsAppHelper;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
@@ -23,7 +24,6 @@ use Filament\Tables\Columns\ViewColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
 
 class PemberkasanMcusTable
@@ -59,17 +59,7 @@ class PemberkasanMcusTable
                         $links = [];
                         foreach ($files as $label => $path) {
                             if (filled($path)) {
-                                $url = Storage::disk('public')->url($path);
-                                $ext = strtolower(pathinfo((string) $path, PATHINFO_EXTENSION));
-                                $isImage = in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true);
-                                $payloadJson = e(json_encode([
-                                    'label' => $label,
-                                    'url' => $url,
-                                    'is_image' => $isImage,
-                                ]));
-                                $safeLabel = e($label);
-                                $links[] = '<button type="button" class="doc-badge-btn" onclick="event.preventDefault();event.stopPropagation();window.openDocPreviewModal?.(' . $payloadJson . ')">'
-                                    . '<span>' . $safeLabel . '</span></button>';
+                                $links[] = PublicFileHelper::badgeHtml($label, (string) $path);
                             }
                         }
 

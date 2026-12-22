@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
+    AlertTriangle,
     ExternalLink,
     Eye,
     GripHorizontal,
@@ -15,6 +16,7 @@ export default function DocPreviewModal({ doc, onClose, isZh = false }) {
     const [size, setSize] = useState(null);
     const [maximized, setMaximized] = useState(false);
     const [interacting, setInteracting] = useState(false);
+    const [loadError, setLoadError] = useState(false);
     const windowRef = useRef(null);
     const dragRef = useRef(null);
     const resizeRef = useRef(null);
@@ -23,6 +25,7 @@ export default function DocPreviewModal({ doc, onClose, isZh = false }) {
         setOffset({ x: 0, y: 0 });
         setSize(null);
         setMaximized(false);
+        setLoadError(false);
     }, [doc?.url, doc?.label]);
 
     useEffect(() => {
@@ -247,11 +250,33 @@ export default function DocPreviewModal({ doc, onClose, isZh = false }) {
                         interacting ? 'pointer-events-none select-none' : ''
                     }`}
                 >
-                    {doc.is_image ? (
+                    {doc.exists === false || loadError || !doc.url ? (
+                        <div className="flex min-h-[260px] flex-col items-center justify-center rounded-xl border border-dashed border-amber-300 bg-amber-50/70 p-6 text-center dark:border-amber-500/35 dark:bg-amber-500/10">
+                            <span className="mb-3 flex size-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
+                                <AlertTriangle className="size-6" />
+                            </span>
+                            <h4 className="text-sm font-bold text-gray-900 dark:text-white">
+                                {isZh
+                                    ? '服务器中未找到该文件'
+                                    : 'Berkas Tidak Ditemukan di Server'}
+                            </h4>
+                            <p className="mt-1.5 max-w-md text-xs leading-relaxed text-gray-600 dark:text-gray-300">
+                                {isZh
+                                    ? '数据库中有记录，但服务器存储目录中缺少物理文件（通常发生在未配置持久化存储的重新部署后）。请让候选人在门户重新上传，或挂载持久化存储（如 Clever Cloud FS Bucket）。'
+                                    : 'Catatan berkas ada di database, tetapi file fisiknya tidak ditemukan di penyimpanan server (biasanya terjadi setelah redeploy tanpa penyimpanan persisten). Minta kandidat mengunggah ulang berkas di portal kandidat atau pastikan FS Bucket / S3 sudah terpasang.'}
+                            </p>
+                            {doc.path && (
+                                <p className="mt-3 rounded-lg border border-amber-200 bg-white/80 px-3 py-1.5 font-mono text-[11px] text-gray-600 dark:border-amber-500/25 dark:bg-gray-900/70 dark:text-gray-300">
+                                    {doc.path}
+                                </p>
+                            )}
+                        </div>
+                    ) : doc.is_image ? (
                         <div className="flex h-full min-h-[240px] items-center justify-center">
                             <img
                                 src={doc.url}
                                 alt={doc.label}
+                                onError={() => setLoadError(true)}
                                 className={`w-auto rounded-lg border border-gray-200 bg-white object-contain shadow-sm dark:border-white/10 ${
                                     maximized || size
                                         ? 'max-h-full max-w-full'

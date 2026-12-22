@@ -11,6 +11,18 @@ return Application::configure(basePath: dirname(__DIR__))
         api: __DIR__.'/../routes/api.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        then: function (): void {
+            \Illuminate\Support\Facades\Route::get('/storage/{path}', function (string $path) {
+                $normalized = \App\Support\PublicFileHelper::normalizePath($path);
+                if ($normalized === null || ! \App\Support\PublicFileHelper::exists($normalized)) {
+                    abort(404);
+                }
+
+                return \Illuminate\Support\Facades\Storage::disk('public')->response($normalized, null, [
+                    'Cache-Control' => 'public, max-age=3600',
+                ]);
+            })->where('path', '.*')->name('storage.public');
+        },
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');

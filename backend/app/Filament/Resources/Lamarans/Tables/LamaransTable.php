@@ -8,6 +8,7 @@ use App\Models\Kandidat;
 use App\Models\Lamaran;
 use App\Models\UjianToken;
 use App\Services\CandidateEmailService;
+use App\Support\PublicFileHelper;
 use Filament\Actions\Action;
 use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
@@ -28,7 +29,6 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Storage;
 
 class LamaransTable
 {
@@ -184,14 +184,11 @@ class LamaransTable
                             $path = $key === 'cv'
                                 ? ($record->cv_path ?: $kandidat?->{$column})
                                 : $kandidat?->{$column};
-                            $url = filled($path) ? Storage::disk('public')->url($path) : null;
-                            $ext = $path ? strtolower(pathinfo((string) $path, PATHINFO_EXTENSION)) : '';
-                            $documents[] = [
-                                'key' => $key,
-                                'label' => $docLabels[$key] ?? $key,
-                                'url' => $url,
-                                'is_image' => in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true),
-                            ];
+                            $documents[] = PublicFileHelper::previewPayload(
+                                $docLabels[$key] ?? $key,
+                                is_string($path) ? $path : null,
+                                $key
+                            );
                         }
 
                         $lamarans = Lamaran::query()
@@ -231,7 +228,9 @@ class LamaransTable
                             'pendidikan' => $record->pendidikan ?? ($kandidat?->pendidikan ?? '-'),
                             'pengalaman' => $record->pengalaman ?: ($kandidat?->pengalaman ?? ''),
                             'keterangan_berkas' => $kandidat?->keterangan_berkas ?? '',
-                            'photo_url' => filled($kandidat?->pas_foto_path) ? Storage::disk('public')->url($kandidat->pas_foto_path) : null,
+                            'photo_url' => PublicFileHelper::exists($kandidat?->pas_foto_path)
+                                ? PublicFileHelper::url($kandidat?->pas_foto_path)
+                                : null,
                             'created_at' => $record->created_at?->timezone('Asia/Jakarta')->format('d M Y H:i') ?? '-',
                             'blacklist' => $blacklist ? [
                                 'kategori' => Blacklist::kategoriOptions()[$blacklist->kategori] ?? $blacklist->kategori,
@@ -263,13 +262,10 @@ class LamaransTable
                     ->color('info')
                     ->visible(fn (Lamaran $record): bool => filled($record->cv_path))
                     ->action(function (Lamaran $record, $livewire): void {
-                        $url = Storage::disk('public')->url($record->cv_path);
-                        $ext = strtolower(pathinfo((string) $record->cv_path, PATHINFO_EXTENSION));
-                        $payload = [
-                            'label' => 'CV — ' . ($record->nama_lengkap ?? $record->kode_registrasi),
-                            'url' => $url,
-                            'is_image' => in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true),
-                        ];
+                        $payload = PublicFileHelper::previewPayload(
+                            'CV — ' . ($record->nama_lengkap ?? $record->kode_registrasi),
+                            (string) $record->cv_path
+                        );
                         $livewire->js('window.openDocPreviewModal?.(' . json_encode($payload) . ')');
                     }),
                 Action::make('sendEmail')

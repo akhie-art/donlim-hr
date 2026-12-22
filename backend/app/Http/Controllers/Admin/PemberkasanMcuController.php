@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Filament\Resources\PemberkasanMcus\PemberkasanMcuResource;
 use App\Http\Controllers\Controller;
 use App\Models\PemberkasanMcu;
+use App\Support\PublicFileHelper;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -137,8 +138,11 @@ class PemberkasanMcuController extends Controller
         $documents = [];
         foreach (self::DOC_FIELDS as $field => $meta) {
             $path = $record->{$field};
-            $url = filled($path) ? Storage::disk('public')->url($path) : null;
-            $ext = $path ? strtolower(pathinfo((string) $path, PATHINFO_EXTENSION)) : '';
+            $preview = PublicFileHelper::previewPayload(
+                $meta['label'],
+                is_string($path) ? $path : null,
+                $meta['key']
+            );
 
             $documents[] = [
                 'field' => $field,
@@ -148,10 +152,11 @@ class PemberkasanMcuController extends Controller
                     ? '.jpg,.jpeg,.png,.webp'
                     : '.pdf,.jpg,.jpeg,.png,.webp',
                 'is_image_only' => $meta['accept'] === 'jpg,jpeg,png,webp',
-                'path' => $path,
+                'path' => $preview['path'],
                 'filename' => $path ? basename((string) $path) : null,
-                'url' => $url,
-                'is_image' => in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true),
+                'url' => $preview['url'],
+                'is_image' => $preview['is_image'],
+                'exists' => $preview['exists'],
             ];
         }
 
