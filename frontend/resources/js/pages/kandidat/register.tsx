@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import * as React from 'react';
 import { GoogleAuthButton } from '@/components/kandidat/GoogleAuthButton';
+import { NikBoxInput } from '@/components/kandidat/nik-box-input';
 import { useLanguage } from '@/components/language-provider';
 import { Button } from '@/components/ui/button';
 import { Image } from '@/components/ui/image';
@@ -266,21 +267,14 @@ function CandidateRegisterContent() {
                             </div>
 
                             <div className="grid gap-4 sm:grid-cols-2">
-                                <div>
-                                    <Label htmlFor="google-nik" className="text-xs font-semibold text-slate-700">
+                                <div className="sm:col-span-2">
+                                    <Label htmlFor="google-nik-0" className="mb-1.5 block text-xs font-semibold text-slate-700">
                                         NIK KTP (16 Digit) <span className="text-red-500">*</span>
                                     </Label>
-                                    <Input
-                                        id="google-nik"
-                                        inputMode="numeric"
-                                        maxLength={16}
+                                    <NikBoxInput
+                                        idPrefix="google-nik"
                                         value={googleForm.data.nik}
-                                        onChange={(e) =>
-                                            googleForm.setData('nik', e.target.value.replace(/\D/g, '').slice(0, 16))
-                                        }
-                                        placeholder="3321xxxxxxxxxxxx"
-                                        className={GLASS_INPUT}
-                                        required
+                                        onChange={(next) => googleForm.setData('nik', next)}
                                     />
                                     {googleForm.errors.nik && (
                                         <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
@@ -436,28 +430,18 @@ function CandidateRegisterContent() {
                         </div>
 
                         <div className="grid gap-4 sm:grid-cols-2">
-                            <div>
+                            <div className="sm:col-span-2">
                                 <Label
-                                    htmlFor="reg-nik"
-                                    className="text-xs font-semibold text-slate-700"
+                                    htmlFor="reg-nik-0"
+                                    className="mb-1.5 block text-xs font-semibold text-slate-700"
                                 >
                                     NIK KTP (16 Digit){' '}
                                     <span className="text-red-500">*</span>
                                 </Label>
-                                <Input
-                                    id="reg-nik"
-                                    inputMode="numeric"
-                                    maxLength={16}
+                                <NikBoxInput
+                                    idPrefix="reg-nik"
                                     value={form.data.nik}
-                                    onChange={(e) =>
-                                        form.setData(
-                                            'nik',
-                                            e.target.value.replace(/\D/g, ''),
-                                        )
-                                    }
-                                    placeholder="3321xxxxxxxxxxxx"
-                                    className={`${GLASS_INPUT} font-mono`}
-                                    required
+                                    onChange={(next) => form.setData('nik', next)}
                                 />
                                 {form.errors.nik && (
                                     <p className="mt-1 text-xs text-red-600">

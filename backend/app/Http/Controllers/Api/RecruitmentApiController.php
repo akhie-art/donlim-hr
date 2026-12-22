@@ -764,10 +764,22 @@ class RecruitmentApiController extends Controller
                     ]);
                 }
 
+                if (Kandidat::where('nik', $validated['nik'])->exists()) {
+                    return response()->json([
+                        'message' => 'NIK KTP sudah terdaftar pada akun lain.',
+                        'errors' => ['nik' => ['NIK KTP sudah terdaftar pada akun lain.']],
+                    ], 422);
+                }
+
+                $user->forceFill([
+                    'name' => $name,
+                    ...(! empty($validated['password']) ? ['password' => Hash::make($validated['password'])] : []),
+                ])->save();
+
                 Kandidat::create([
                     'user_id' => $user->id,
                     'nik' => $validated['nik'],
-                    'no_hp' => $validated['no_hp'],
+                    'no_hp' => trim($validated['no_hp']),
                 ]);
             }
 
