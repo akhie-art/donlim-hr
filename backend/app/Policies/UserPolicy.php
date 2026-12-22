@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Filament\Resources\Users\UserResource;
 use App\Models\User;
 
 class UserPolicy
@@ -13,7 +14,7 @@ class UserPolicy
 
     public function view(User $user, User $model): bool
     {
-        return $user->can('view_users');
+        return $user->can('view_users') && UserResource::canManageTargetUser($user, $model);
     }
 
     public function create(User $user): bool
@@ -23,7 +24,7 @@ class UserPolicy
 
     public function update(User $user, User $model): bool
     {
-        return $user->can('edit_users');
+        return $user->can('edit_users') && UserResource::canManageTargetUser($user, $model);
     }
 
     public function delete(User $user, User $model): bool
@@ -33,6 +34,6 @@ class UserPolicy
             return false;
         }
 
-        return $user->can('delete_users');
+        return $user->can('delete_users') && UserResource::canManageTargetUser($user, $model);
     }
 }

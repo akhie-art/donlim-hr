@@ -869,4 +869,57 @@ class RecruitmentExpansionTest extends TestCase
         $this->assertSame('D', $hasil->hasil_disc['dominant']);
         $this->assertSame('Andi', $hasil->hasil_grafis['profile']['nama_tokoh']);
     }
+
+    public function test_user_accounts_and_roles_are_scoped_by_role_for_non_super_admin(): void
+    {
+        $this->seed(\Database\Seeders\RoleAndPermissionSeeder::class);
+
+        $hrRekrutmenRole = \App\Models\Role::firstOrCreate(['name' => 'hr_rekrutmen', 'guard_name' => 'web']);
+        $hrRekrutmenRole->syncPermissions(['view_users', 'create_users', 'edit_users', 'delete_users', 'view_roles']);
+
+        $hrKaryawanRole = \App\Models\Role::firstOrCreate(['name' => 'hr_karyawan', 'guard_name' => 'web']);
+        $hrKaryawanRole->syncPermissions(['view_users']);
+
+        $superAdminUser = \App\Models\User::factory()->create();
+        $superAdminUser->assignRole('Super Admin');
+
+        $hrRekrutmenActor = \App\Models\User::factory()->create();
+        $hrRekrutmenActor->assignRole($hrRekrutmenRole);
+
+        $hrRekrutmenPeer = \App\Models\User::factory()->create();
+        $hrRekrutmenPeer->assignRole($hrRekrutmenRole);
+
+        $hrKaryawanPeer = \App\Models\User::factory()->create();
+        $hrKaryawanPeer->assignRole($hrKaryawanRole);
+
+        // Super Admin melihat semua user dan semua role
+        $this->actingAs($superAdminUser);
+        $superAdminVisibleIds = \App\Filament\Resources\Users\UserResource::getEloquentQuery()->pluck('id')->all();
+        $this->assertContains($hrRekrutmenActor->id, $superAdminVisibleIds);
+        $this->assertContains($hrKaryawanPeer->id, $superAdminVisibleIds);
+        $this->assertContains($superAdminUser->id, $superAdminVisibleIds);
+
+        // hr_rekrutmen hanya melihat user dengan role hr_rekrutmen
+        $this->actingAs($hrRekrutmenActor);
+        $scopedVisibleIds = \App\Filament\Resources\Users\UserResource::getEloquentQuery()->pluck('id')->all();
+        $this->assertContains($hrRekrutmenActor->id, $scopedVisibleIds);
+        $this->assertContains($hrRekrutmenPeer->id, $scopedVisibleIds);
+        $this->assertNotContains($superAdminUser->id, $scopedVisibleIds);
+        $this->assertNotContains($hrKaryawanPeer->id, $scopedVisibleIds);
+
+        // hr_rekrutmen hanya bisa memilih role hr_rekrutmen di dropdown (Super Admin & hr_karyawan tersembunyi)
+        $manageableRoleIds = \App\Filament\Resources\Users\UserResource::manageableRoleIds($hrRekrutmenActor);
+        $this->assertSame([(int) $hrRekrutmenRole->id], $manageableRoleIds);
+
+        // Policy memblokir akses langsung ke Super Admin / divisi lain
+        $this->assertFalse($hrRekrutmenActor->can('view', $superAdminUser));
+        $this->assertFalse($hrRekrutmenActor->can('update', $hrKaryawanPeer));
+        $this->assertTrue($hrRekrutmenActor->can('update', $hrRekrutmenPeer));
+
+        // Role Super Admin & role divisi lain disembunyikan di Manajemen Peran untuk non-Super Admin
+        $visibleRoles = \App\Filament\Resources\Roles\RoleResource::getEloquentQuery()->pluck('name')->all();
+        $this->assertSame(['hr_rekrutmen'], $visibleRoles);
+        $this->assertFalse($hrRekrutmenActor->can('view', $hrKaryawanRole));
+        $this->assertFalse($hrRekrutmenActor->can('update', $hrKaryawanRole));
+    }
 }

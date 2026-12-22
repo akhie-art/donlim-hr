@@ -7,13 +7,13 @@ use App\Filament\Resources\Users\Pages\EditUser;
 use App\Filament\Resources\Users\Pages\ListUsers;
 use App\Filament\Resources\Users\Schemas\UserForm;
 use App\Filament\Resources\Users\Tables\UsersTable;
+use App\Models\Role;
 use App\Models\User;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-
+use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 
 class UserResource extends Resource
@@ -48,6 +48,74 @@ class UserResource extends Resource
     public static function getPluralModelLabel(): string
     {
         return __('User Accounts');
+    }
+
+    public static function isSuperAdmin(?User $user): bool
+    {
+        return $user?->hasAnyRole(['Super Admin', 'super_admin']) ?? false;
+    }
+
+    /**
+     * @return list<int>
+     */
+    public static function manageableRoleIds(?User $user): array
+    {
+        if (! $user) {
+            return [];
+        }
+
+        if (self::isSuperAdmin($user)) {
+            return Role::query()->pluck('id')->map(fn ($id) => (int) $id)->all();
+        }
+
+        return $user->roles()
+            ->whereNotIn('name', ['Super Admin', 'super_admin'])
+            ->pluck('roles.id')
+            ->map(fn ($id) => (int) $id)
+            ->all();
+    }
+
+    public static function canManageTargetUser(User $actor, User $target): bool
+    {
+        if (self::isSuperAdmin($actor)) {
+            return true;
+        }
+
+        if ($target->hasAnyRole(['Super Admin', 'super_admin'])) {
+            return false;
+        }
+
+        if ($actor->id === $target->id) {
+            return true;
+        }
+
+        $allowedIds = self::manageableRoleIds($actor);
+        if ($allowedIds === []) {
+            return false;
+        }
+
+        return $target->roles()->whereIn('roles.id', $allowedIds)->exists();
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        $query = parent::getEloquentQuery();
+        $user = auth()->user();
+
+        if (! $user instanceof User || self::isSuperAdmin($user)) {
+            return $query;
+        }
+
+        $allowedRoleIds = self::manageableRoleIds($user);
+
+        return $query
+            ->whereDoesntHave('roles', fn (Builder $q) => $q->whereIn('name', ['Super Admin', 'super_admin']))
+            ->where(function (Builder $q) use ($user, $allowedRoleIds): void {
+                $q->where('id', $user->id);
+                if ($allowedRoleIds !== []) {
+                    $q->orWhereHas('roles', fn (Builder $rq) => $rq->whereIn('roles.id', $allowedRoleIds));
+                }
+            });
     }
 
     public static function form(Schema $schema): Schema

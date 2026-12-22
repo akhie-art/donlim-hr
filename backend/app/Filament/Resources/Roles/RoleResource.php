@@ -7,11 +7,14 @@ use App\Filament\Resources\Roles\Pages\EditRole;
 use App\Filament\Resources\Roles\Pages\ListRoles;
 use App\Filament\Resources\Roles\Schemas\RoleForm;
 use App\Filament\Resources\Roles\Tables\RolesTable;
+use App\Filament\Resources\Users\UserResource;
 use App\Models\Role;
+use App\Models\User;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 
 class RoleResource extends Resource
@@ -46,6 +49,23 @@ class RoleResource extends Resource
     public static function getPluralModelLabel(): string
     {
         return __('Manajemen Peran');
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        $query = parent::getEloquentQuery();
+        $user = auth()->user();
+
+        if ($user instanceof User && ! UserResource::isSuperAdmin($user)) {
+            $allowedIds = UserResource::manageableRoleIds($user);
+            if ($allowedIds === []) {
+                $query->whereRaw('1 = 0');
+            } else {
+                $query->whereIn('id', $allowedIds);
+            }
+        }
+
+        return $query;
     }
 
     public static function form(Schema $schema): Schema

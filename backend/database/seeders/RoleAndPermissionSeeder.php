@@ -45,8 +45,20 @@ class RoleAndPermissionSeeder extends Seeder
             'guard_name' => 'web',
         ]);
 
-        // 3. Pasangkan peran Super Admin ke user admin@donlim.test jika ada
-        $adminUser = User::where('email', 'admin@donlim.test')->first();
+        // 3. Gabungkan role duplikat "super_admin" ke "Super Admin" jika ada
+        $legacySuperAdmin = Role::where('name', 'super_admin')->where('guard_name', 'web')->first();
+        if ($legacySuperAdmin) {
+            foreach ($legacySuperAdmin->users as $legacyUser) {
+                if (! $legacyUser->hasRole($superAdmin)) {
+                    $legacyUser->assignRole($superAdmin);
+                }
+                $legacyUser->removeRole($legacySuperAdmin);
+            }
+            $legacySuperAdmin->delete();
+        }
+
+        // 4. Pasangkan peran Super Admin ke user superadmin@donlim.com / admin@donlim.test jika ada
+        $adminUser = User::whereIn('email', ['superadmin@donlim.com', 'admin@donlim.test'])->first();
         if ($adminUser && ! $adminUser->hasRole('Super Admin')) {
             $adminUser->assignRole($superAdmin);
         }

@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Auth\EditProfile;
 use App\Filament\Widgets\ExpiringCertificatesWidget;
 use App\Filament\Widgets\StatsOverview;
 use App\Http\Middleware\FilamentAuthenticate;
@@ -32,7 +33,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->profile()
+            ->profile(EditProfile::class, isSimple: false)
             ->brandName('Donlim HR')
             ->brandLogo(fn () => asset('assets/images/logo/donlim.svg'))
             ->brandLogoHeight('2.2rem')

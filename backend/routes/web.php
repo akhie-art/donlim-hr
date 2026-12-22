@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminProfileController;
 use App\Http\Controllers\Admin\CertificateTemplateBuilderController;
 use App\Http\Controllers\Admin\PemberkasanMcuController;
 use App\Http\Controllers\Admin\PsikotesBuilderController;
@@ -110,6 +111,11 @@ Route::middleware('auth:web')->prefix('admin/ujians-builder')->name('admin.ujian
 });
 
 // Endpoint React Psikotes Builder (Tabel psikotes terpisah)
+Route::middleware('auth:web')->prefix('admin/profile')->name('admin.profile.')->group(function () {
+    Route::put('/update-info', [AdminProfileController::class, 'updateInfo'])->name('update-info');
+    Route::put('/update-password', [AdminProfileController::class, 'updatePassword'])->name('update-password');
+});
+
 Route::middleware('auth:web')->prefix('admin/psikotes-builder')->name('admin.psikotes-builder.')->group(function () {
     Route::get('/templates', [PsikotesBuilderController::class, 'templates'])->name('templates');
     Route::post('/import-excel', [PsikotesBuilderController::class, 'importExcel'])->name('import-excel');
