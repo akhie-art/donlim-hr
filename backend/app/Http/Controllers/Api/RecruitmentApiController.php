@@ -742,22 +742,24 @@ class RecruitmentApiController extends Controller
 
             if (! $user->kandidat) {
                 if (empty($validated['nik']) || empty($validated['no_hp'])) {
-                    $otpResult = $this->issueGoogleOtp($email, $name);
-                    if (! $otpResult['ok']) {
-                        return response()->json([
-                            'message' => $otpResult['message'],
-                        ], 422);
+                    $otpError = $this->issueAndSendOtp($email, $name, [
+                        'type' => 'google',
+                        'google_id' => $validated['google_id'],
+                        'name' => $name,
+                    ], enforceCooldown: false);
+
+                    if ($otpError) {
+                        return $otpError;
                     }
 
                     return response()->json([
-                        'data' => [
-                            'needs_registration_details' => true,
-                            'message' => 'Kode verifikasi 6 digit telah dikirim ke email Google Anda.',
-                            'google_profile' => [
-                                'google_id' => $validated['google_id'],
-                                'email' => $email,
-                                'name' => $name,
-                            ],
+                        'needs_otp_verification' => true,
+                        'needs_registration_details' => true,
+                        'message' => "Kode verifikasi 6 digit telah dikirim ke {$email}. Masukkan kode terlebih dahulu sebelum mengisi NIK & No. HP.",
+                        'google_profile' => [
+                            'google_id' => $validated['google_id'],
+                            'email' => $email,
+                            'name' => $name,
                         ],
                     ]);
                 }

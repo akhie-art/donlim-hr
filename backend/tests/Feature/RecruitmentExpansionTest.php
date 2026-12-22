@@ -938,4 +938,25 @@ class RecruitmentExpansionTest extends TestCase
         $this->actingAs($hrKaryawanPeer);
         $this->assertNotContains('staf_rekrutmen', \App\Filament\Resources\Roles\RoleResource::getEloquentQuery()->pluck('name')->all());
     }
+
+    public function test_google_auth_for_user_without_kandidat_profile_requests_otp_and_details(): void
+    {
+        \Illuminate\Support\Facades\Mail::fake();
+
+        $user = \App\Models\User::factory()->create([
+            'email' => 'orphan-google@example.com',
+        ]);
+
+        \Laravel\Sanctum\Sanctum::actingAs($this->admin);
+
+        $res = $this->postJson('/api/recruitment/kandidat/google-auth', [
+            'google_id' => 'google-123456',
+            'email' => 'orphan-google@example.com',
+            'name' => 'Orphan Google',
+        ]);
+
+        $res->assertOk()
+            ->assertJsonPath('needs_otp_verification', true)
+            ->assertJsonPath('needs_registration_details', true);
+    }
 }
