@@ -764,23 +764,29 @@ class RecruitmentApiController extends Controller
                     ]);
                 }
 
-                if (Kandidat::where('nik', $validated['nik'])->exists()) {
-                    return response()->json([
-                        'message' => 'NIK KTP sudah terdaftar pada akun lain.',
-                        'errors' => ['nik' => ['NIK KTP sudah terdaftar pada akun lain.']],
-                    ], 422);
+                $existingNik = Kandidat::withTrashed()->where('nik', $validated['nik'])->first();
+                if ($existingNik) {
+                    if ($existingNik->trashed() && (int) $existingNik->user_id === (int) $user->id) {
+                        $existingNik->restore();
+                        $existingNik->update(['no_hp' => trim($validated['no_hp'])]);
+                    } else {
+                        return response()->json([
+                            'message' => 'NIK KTP sudah terdaftar pada akun lain.',
+                            'errors' => ['nik' => ['NIK KTP sudah terdaftar pada akun lain.']],
+                        ], 422);
+                    }
+                } else {
+                    Kandidat::create([
+                        'user_id' => $user->id,
+                        'nik' => $validated['nik'],
+                        'no_hp' => trim($validated['no_hp']),
+                    ]);
                 }
 
                 $user->forceFill([
                     'name' => $name,
                     ...(! empty($validated['password']) ? ['password' => Hash::make($validated['password'])] : []),
                 ])->save();
-
-                Kandidat::create([
-                    'user_id' => $user->id,
-                    'nik' => $validated['nik'],
-                    'no_hp' => trim($validated['no_hp']),
-                ]);
             }
 
             return response()->json([
@@ -811,7 +817,7 @@ class RecruitmentApiController extends Controller
             ]);
         }
 
-        if (Kandidat::where('nik', $validated['nik'])->exists()) {
+        if (Kandidat::withTrashed()->where('nik', $validated['nik'])->exists()) {
             return response()->json([
                 'message' => 'NIK KTP sudah terdaftar pada akun lain.',
                 'errors' => ['nik' => ['NIK KTP sudah terdaftar pada akun lain.']],
