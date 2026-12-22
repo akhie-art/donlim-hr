@@ -55,7 +55,9 @@ return [
             ]
             : [
                 'driver' => 'local',
-                'root' => storage_path('app/public'),
+                'root' => ($ccMount = trim((string) strtok((string) env('CC_FS_BUCKET', ''), ':'))) !== '' && str_starts_with($ccMount, '/')
+                    ? base_path(ltrim($ccMount, '/'))
+                    : storage_path('app/public'),
                 'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
                 'visibility' => 'public',
                 'throw' => false,
