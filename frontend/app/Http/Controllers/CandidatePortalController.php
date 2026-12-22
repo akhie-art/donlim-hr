@@ -79,15 +79,22 @@ class CandidatePortalController extends Controller
 
     public function register(Request $request): RedirectResponse
     {
+        $rawPhone = preg_replace('/\D/', '', (string) $request->input('no_hp', '')) ?? '';
+        if (str_starts_with($rawPhone, '62')) {
+            $rawPhone = '0' . substr($rawPhone, 2);
+        }
+        $request->merge(['no_hp' => $rawPhone]);
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'nik' => ['required', 'digits:16'],
             'email' => ['required', 'email', 'max:255'],
-            'no_hp' => ['required', 'string', 'min:9', 'max:50'],
+            'no_hp' => ['required', 'digits_between:10,13'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ], [
             'required' => ':attribute wajib diisi.',
             'digits' => ':attribute harus terdiri dari :digits digit angka.',
+            'digits_between' => ':attribute harus terdiri dari :min sampai :max digit angka.',
             'email' => 'Format :attribute tidak valid.',
             'min.string' => ':attribute minimal :min karakter.',
             'confirmed' => 'Konfirmasi kata sandi tidak cocok.',
@@ -366,14 +373,21 @@ class CandidatePortalController extends Controller
             ]);
         }
 
+        $rawPhone = preg_replace('/\D/', '', (string) $request->input('no_hp', '')) ?? '';
+        if (str_starts_with($rawPhone, '62')) {
+            $rawPhone = '0' . substr($rawPhone, 2);
+        }
+        $request->merge(['no_hp' => $rawPhone]);
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'nik' => ['required', 'digits:16'],
-            'no_hp' => ['required', 'string', 'min:9', 'max:50'],
+            'no_hp' => ['required', 'digits_between:10,13'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ], [
             'required' => ':attribute wajib diisi.',
             'digits' => ':attribute harus terdiri dari :digits digit angka.',
+            'digits_between' => ':attribute harus terdiri dari :min sampai :max digit angka.',
             'min.string' => ':attribute minimal :min karakter.',
             'confirmed' => 'Konfirmasi kata sandi tidak cocok.',
         ], [
@@ -764,7 +778,7 @@ class CandidatePortalController extends Controller
             'tempat_lahir' => ['nullable', 'string', 'max:120'],
             'tanggal_lahir' => ['nullable', 'date'],
             'status_pernikahan' => ['nullable', 'string', 'max:60'],
-            'kontak_darurat' => ['nullable', 'string', 'max:200'],
+            'kontak_darurat' => ['nullable', 'string', 'max:2000'],
             'ketersediaan_mulai_bekerja' => ['nullable', 'string', 'max:80'],
             'kesediaan_kerja_shift' => ['nullable', 'string', 'max:50'],
             'ketersediaan_relokasi' => ['nullable', 'string', 'max:80'],

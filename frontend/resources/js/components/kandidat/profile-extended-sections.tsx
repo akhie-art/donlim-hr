@@ -1,5 +1,6 @@
 import { Check, CheckCircle2, Eye, FileText, FileUp, Plus, Trash2, X } from 'lucide-react';
 import * as React from 'react';
+import { PortalSelect } from '@/components/kandidat/portal-select';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -37,6 +38,47 @@ export const KETERSEDIAAN_RELOKASI_OPTIONS = [
     'Tidak bersedia',
     'Bersedia jika diperlukan',
 ];
+
+export const HUBUNGAN_DARURAT_OPTIONS = [
+    'Orang Tua (Ayah/Ibu)',
+    'Suami / Istri',
+    'Saudara Kandung',
+    'Kerabat / Keluarga',
+    'Teman / Rekan',
+];
+
+interface EmergencyContactRow {
+    nama: string;
+    hubungan: string;
+    no_hp: string;
+}
+
+function parseEmergencyContacts(raw: string): EmergencyContactRow[] {
+    const trimmed = (raw || '').trim();
+    if (!trimmed) {
+        return [{ nama: '', hubungan: '', no_hp: '' }];
+    }
+    const lines = trimmed
+        .split(/\r?\n|;/)
+        .map((l) => l.trim())
+        .filter(Boolean);
+    const parsed = lines.map((line) => {
+        const parts = line.split(/\s*-\s*/);
+        return {
+            nama: parts[0] ?? '',
+            hubungan: parts[1] ?? '',
+            no_hp: parts.slice(2).join(' - ') ?? '',
+        };
+    });
+    return parsed.length > 0 ? parsed : [{ nama: '', hubungan: '', no_hp: '' }];
+}
+
+function serializeEmergencyContacts(rows: EmergencyContactRow[]): string {
+    return rows
+        .map((r) => [r.nama.trim(), r.hubungan.trim(), r.no_hp.trim()].filter(Boolean).join(' - '))
+        .filter(Boolean)
+        .join('\n');
+}
 
 export const EMPTY_ADDRESS: AddressFields = {
     jalan: '',
@@ -451,6 +493,24 @@ export function ProfileExtendedSections({
 
     const sectionCardClass =
         'space-y-4 rounded-2xl border border-slate-200/80 bg-white/75 p-4 sm:p-5';
+
+    const [emergencyRows, setEmergencyRows] = React.useState<
+        EmergencyContactRow[]
+    >(() => parseEmergencyContacts(data.kontak_darurat));
+
+    React.useEffect(() => {
+        if (
+            serializeEmergencyContacts(emergencyRows) !==
+            (data.kontak_darurat || '').trim()
+        ) {
+            setEmergencyRows(parseEmergencyContacts(data.kontak_darurat));
+        }
+    }, [data.kontak_darurat]);
+
+    const updateEmergencyRows = (nextRows: EmergencyContactRow[]) => {
+        setEmergencyRows(nextRows);
+        setField('kontak_darurat', serializeEmergencyContacts(nextRows));
+    };
     const addBtnClass =
         'inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#0B2545]/25 bg-white px-4 py-2 text-xs font-semibold text-[#0B2545] shadow-2xs transition-colors hover:border-[#0547D4] hover:bg-blue-50/50 hover:text-[#0547D4]';
     const removeBtnClass =
@@ -473,25 +533,19 @@ export function ProfileExtendedSections({
                                 ? '您是从哪里了解到本次招聘的？（选填）'
                                 : 'Dari mana Anda mengetahui rekrutmen ini? (opsional)'}
                         </Label>
-                        <select
+                        <PortalSelect
                             id="prof-sumber"
                             value={data.sumber_rekrutmen}
-                            onChange={(e) =>
-                                setField('sumber_rekrutmen', e.target.value)
+                            onValueChange={(val) =>
+                                setField('sumber_rekrutmen', val)
                             }
-                            className={`mt-1.5 h-10 w-full rounded-xl border px-3 text-sm text-slate-900 focus:outline-none ${GLASS_INPUT}`}
-                        >
-                            <option value="">
-                                {isZh
+                            options={SUMBER_REKRUTMEN_OPTIONS}
+                            placeholder={
+                                isZh
                                     ? '选择招聘来源'
-                                    : 'Pilih sumber rekrutmen'}
-                            </option>
-                            {SUMBER_REKRUTMEN_OPTIONS.map((opt) => (
-                                <option key={opt} value={opt}>
-                                    {opt}
-                                </option>
-                            ))}
-                        </select>
+                                    : 'Pilih sumber rekrutmen'
+                            }
+                        />
                     </div>
                     {data.sumber_rekrutmen === 'Lainnya/Isi Sendiri' && (
                         <div>
@@ -547,22 +601,28 @@ export function ProfileExtendedSections({
                         >
                             {isZh ? '性别' : 'Jenis kelamin'}
                         </Label>
-                        <select
+                        <PortalSelect
                             id="prof-gender"
                             value={data.jenis_kelamin}
-                            onChange={(e) =>
-                                setField('jenis_kelamin', e.target.value)
+                            onValueChange={(val) =>
+                                setField('jenis_kelamin', val)
                             }
-                            className={`mt-1.5 h-10 w-full rounded-xl border px-3 text-sm text-slate-900 focus:outline-none ${GLASS_INPUT}`}
-                        >
-                            <option value="">{isZh ? '请选择' : 'Pilih'}</option>
-                            <option value="Laki-laki">
-                                {isZh ? '男 (Laki-laki)' : 'Laki-laki'}
-                            </option>
-                            <option value="Perempuan">
-                                {isZh ? '女 (Perempuan)' : 'Perempuan'}
-                            </option>
-                        </select>
+                            options={[
+                                {
+                                    value: 'Laki-laki',
+                                    label: isZh
+                                        ? '男 (Laki-laki)'
+                                        : 'Laki-laki',
+                                },
+                                {
+                                    value: 'Perempuan',
+                                    label: isZh
+                                        ? '女 (Perempuan)'
+                                        : 'Perempuan',
+                                },
+                            ]}
+                            placeholder={isZh ? '请选择' : 'Pilih'}
+                        />
                     </div>
                     <div>
                         <Label
@@ -605,49 +665,164 @@ export function ProfileExtendedSections({
                         >
                             {isZh ? '婚姻状况' : 'Status pernikahan'}
                         </Label>
-                        <Input
+                        <PortalSelect
                             id="prof-marital"
-                            list="status-pernikahan-options"
                             value={data.status_pernikahan}
-                            onChange={(e) =>
-                                setField('status_pernikahan', e.target.value)
+                            onValueChange={(val) =>
+                                setField('status_pernikahan', val)
                             }
+                            options={[
+                                'Belum Menikah',
+                                'Menikah',
+                                'Cerai Hidup',
+                                'Cerai Mati',
+                            ]}
                             placeholder={
                                 isZh
-                                    ? '未婚 / 已婚 / 离异'
-                                    : 'Belum Menikah / Menikah / Cerai'
+                                    ? '选择婚姻状况'
+                                    : 'Pilih status pernikahan'
                             }
-                            className={`mt-1.5 h-10 rounded-xl ${GLASS_INPUT}`}
                         />
-                        <datalist id="status-pernikahan-options">
-                            <option value="Belum Menikah" />
-                            <option value="Menikah" />
-                            <option value="Cerai Hidup" />
-                            <option value="Cerai Mati" />
-                        </datalist>
                     </div>
                     <div className="sm:col-span-2">
-                        <Label
-                            htmlFor="prof-emergency"
-                            className="text-xs font-semibold text-slate-700"
-                        >
-                            {isZh
-                                ? '紧急联系人（选填）'
-                                : 'Kontak darurat (opsional)'}
-                        </Label>
-                        <Input
-                            id="prof-emergency"
-                            value={data.kontak_darurat}
-                            onChange={(e) =>
-                                setField('kontak_darurat', e.target.value)
-                            }
-                            placeholder={
-                                isZh
-                                    ? '姓名 - 关系 - 电话号码'
-                                    : 'Nama - Hubungan - No. HP (contoh: Budi - Ayah - 0812xxx)'
-                            }
-                            className={`mt-1.5 h-10 rounded-xl ${GLASS_INPUT}`}
-                        />
+                        <div className="space-y-2.5 rounded-2xl border border-white/80 bg-white/50 p-3.5">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <Label className="text-xs font-semibold text-slate-700">
+                                        {isZh
+                                            ? '紧急联系人（可添加多位）'
+                                            : 'Kontak Darurat (Bisa Tambah Lebih Dari 1)'}
+                                    </Label>
+                                    <p className="text-[11px] text-slate-500">
+                                        {isZh
+                                            ? '填写紧急情况下可联系的家人或亲属。'
+                                            : 'Isi nama, hubungan, dan nomor telepon keluarga/kerabat yang dapat dihubungi.'}
+                                    </p>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() =>
+                                        updateEmergencyRows([
+                                            ...emergencyRows,
+                                            {
+                                                nama: '',
+                                                hubungan: '',
+                                                no_hp: '',
+                                            },
+                                        ])
+                                    }
+                                    className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-blue-200 bg-blue-50/80 px-3 py-1.5 text-xs font-semibold text-[#0547D4] transition hover:bg-blue-100"
+                                >
+                                    <Plus className="size-3.5" />
+                                    {isZh
+                                        ? '添加联系人'
+                                        : 'Tambah Kontak Darurat'}
+                                </button>
+                            </div>
+
+                            <div className="space-y-2.5">
+                                {emergencyRows.map((contact, idx) => (
+                                    <div
+                                        key={idx}
+                                        className="grid gap-2.5 rounded-xl border border-white/90 bg-white/75 p-3 shadow-2xs sm:grid-cols-12"
+                                    >
+                                        <div className="sm:col-span-4">
+                                            <Label className="text-[11px] font-semibold text-slate-600">
+                                                {isZh
+                                                    ? '姓名'
+                                                    : 'Nama Kontak'}
+                                            </Label>
+                                            <Input
+                                                value={contact.nama}
+                                                onChange={(e) => {
+                                                    const next = [
+                                                        ...emergencyRows,
+                                                    ];
+                                                    next[idx] = {
+                                                        ...contact,
+                                                        nama: e.target.value,
+                                                    };
+                                                    updateEmergencyRows(next);
+                                                }}
+                                                placeholder="Contoh: Budi Santoso"
+                                                className={`mt-1 h-9 rounded-xl ${GLASS_INPUT}`}
+                                            />
+                                        </div>
+                                        <div className="sm:col-span-4">
+                                            <Label className="text-[11px] font-semibold text-slate-600">
+                                                {isZh
+                                                    ? '关系'
+                                                    : 'Hubungan'}
+                                            </Label>
+                                            <PortalSelect
+                                                value={contact.hubungan}
+                                                onValueChange={(val) => {
+                                                    const next = [
+                                                        ...emergencyRows,
+                                                    ];
+                                                    next[idx] = {
+                                                        ...contact,
+                                                        hubungan: val,
+                                                    };
+                                                    updateEmergencyRows(next);
+                                                }}
+                                                options={
+                                                    HUBUNGAN_DARURAT_OPTIONS
+                                                }
+                                                placeholder="Pilih hubungan"
+                                                triggerClassName="mt-1 h-9"
+                                            />
+                                        </div>
+                                        <div className="sm:col-span-3">
+                                            <Label className="text-[11px] font-semibold text-slate-600">
+                                                {isZh
+                                                    ? '电话'
+                                                    : 'No. HP / Telp'}
+                                            </Label>
+                                            <Input
+                                                type="tel"
+                                                inputMode="numeric"
+                                                maxLength={13}
+                                                value={contact.no_hp}
+                                                onChange={(e) => {
+                                                    const next = [
+                                                        ...emergencyRows,
+                                                    ];
+                                                    next[idx] = {
+                                                        ...contact,
+                                                        no_hp: e.target.value
+                                                            .replace(/\D/g, '')
+                                                            .slice(0, 13),
+                                                    };
+                                                    updateEmergencyRows(next);
+                                                }}
+                                                placeholder="0812xxxxxxxx"
+                                                className={`mt-1 h-9 rounded-xl font-mono ${GLASS_INPUT}`}
+                                            />
+                                        </div>
+                                        <div className="flex items-end justify-end sm:col-span-1">
+                                            {emergencyRows.length > 1 && (
+                                                <button
+                                                    type="button"
+                                                    title="Hapus kontak"
+                                                    onClick={() =>
+                                                        updateEmergencyRows(
+                                                            emergencyRows.filter(
+                                                                (_, i) =>
+                                                                    i !== idx,
+                                                            ),
+                                                        )
+                                                    }
+                                                    className="inline-flex size-9 cursor-pointer items-center justify-center rounded-xl border border-rose-200 bg-rose-50/80 text-rose-600 transition hover:bg-rose-100"
+                                                >
+                                                    <Trash2 className="size-4" />
+                                                </button>
+                                            )}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
                     </div>
                     <div>
                         <Label
@@ -656,26 +831,15 @@ export function ProfileExtendedSections({
                         >
                             {isZh ? '可到岗时间' : 'Ketersediaan mulai bekerja'}
                         </Label>
-                        <select
+                        <PortalSelect
                             id="prof-start-avail"
                             value={data.ketersediaan_mulai_bekerja}
-                            onChange={(e) =>
-                                setField(
-                                    'ketersediaan_mulai_bekerja',
-                                    e.target.value,
-                                )
+                            onValueChange={(val) =>
+                                setField('ketersediaan_mulai_bekerja', val)
                             }
-                            className={`mt-1.5 h-10 w-full rounded-xl border px-3 text-sm text-slate-900 focus:outline-none ${GLASS_INPUT}`}
-                        >
-                            <option value="">
-                                {isZh ? '选择答案' : 'Pilih jawaban'}
-                            </option>
-                            {KETERSEDIAAN_MULAI_OPTIONS.map((opt) => (
-                                <option key={opt} value={opt}>
-                                    {opt}
-                                </option>
-                            ))}
-                        </select>
+                            options={KETERSEDIAAN_MULAI_OPTIONS}
+                            placeholder={isZh ? '选择答案' : 'Pilih jawaban'}
+                        />
                     </div>
                     <div>
                         <Label
@@ -684,26 +848,15 @@ export function ProfileExtendedSections({
                         >
                             {isZh ? '是否接受倒班' : 'Kesediaan kerja shift'}
                         </Label>
-                        <select
+                        <PortalSelect
                             id="prof-shift"
                             value={data.kesediaan_kerja_shift}
-                            onChange={(e) =>
-                                setField(
-                                    'kesediaan_kerja_shift',
-                                    e.target.value,
-                                )
+                            onValueChange={(val) =>
+                                setField('kesediaan_kerja_shift', val)
                             }
-                            className={`mt-1.5 h-10 w-full rounded-xl border px-3 text-sm text-slate-900 focus:outline-none ${GLASS_INPUT}`}
-                        >
-                            <option value="">
-                                {isZh ? '选择答案' : 'Pilih jawaban'}
-                            </option>
-                            {KESEDIAAN_SHIFT_OPTIONS.map((opt) => (
-                                <option key={opt} value={opt}>
-                                    {opt}
-                                </option>
-                            ))}
-                        </select>
+                            options={KESEDIAAN_SHIFT_OPTIONS}
+                            placeholder={isZh ? '选择答案' : 'Pilih jawaban'}
+                        />
                     </div>
                     <div>
                         <Label
@@ -712,26 +865,15 @@ export function ProfileExtendedSections({
                         >
                             {isZh ? '是否接受外派/调动' : 'Ketersediaan relokasi'}
                         </Label>
-                        <select
+                        <PortalSelect
                             id="prof-relokasi"
                             value={data.ketersediaan_relokasi}
-                            onChange={(e) =>
-                                setField(
-                                    'ketersediaan_relokasi',
-                                    e.target.value,
-                                )
+                            onValueChange={(val) =>
+                                setField('ketersediaan_relokasi', val)
                             }
-                            className={`mt-1.5 h-10 w-full rounded-xl border px-3 text-sm text-slate-900 focus:outline-none ${GLASS_INPUT}`}
-                        >
-                            <option value="">
-                                {isZh ? '选择答案' : 'Pilih jawaban'}
-                            </option>
-                            {KETERSEDIAAN_RELOKASI_OPTIONS.map((opt) => (
-                                <option key={opt} value={opt}>
-                                    {opt}
-                                </option>
-                            ))}
-                        </select>
+                            options={KETERSEDIAAN_RELOKASI_OPTIONS}
+                            placeholder={isZh ? '选择答案' : 'Pilih jawaban'}
+                        />
                     </div>
                     <div>
                         <Label
@@ -1354,28 +1496,27 @@ export function ProfileExtendedSections({
                                         <Label className="text-xs font-semibold text-slate-700">
                                             {isZh ? '熟练程度' : 'Tingkat'}
                                         </Label>
-                                        <select
+                                        <PortalSelect
                                             value={item.tingkat}
-                                            onChange={(e) => {
+                                            onValueChange={(val) => {
                                                 const next = [...data.keahlian];
                                                 next[idx] = {
                                                     ...item,
-                                                    tingkat: e.target.value,
+                                                    tingkat: val,
                                                 };
                                                 setField('keahlian', next);
                                             }}
-                                            className={`mt-1 h-9 w-full rounded-xl border px-3 text-sm text-slate-900 focus:outline-none ${GLASS_INPUT}`}
-                                        >
-                                            <option value="">
-                                                {isZh ? '选择等级' : 'Pilih'}
-                                            </option>
-                                            <option value="Dasar">Dasar</option>
-                                            <option value="Menengah">
-                                                Menengah
-                                            </option>
-                                            <option value="Mahir">Mahir</option>
-                                            <option value="Ahli">Ahli</option>
-                                        </select>
+                                            options={[
+                                                'Dasar',
+                                                'Menengah',
+                                                'Mahir',
+                                                'Ahli',
+                                            ]}
+                                            placeholder={
+                                                isZh ? '选择等级' : 'Pilih'
+                                            }
+                                            triggerClassName="mt-1 h-9"
+                                        />
                                     </div>
                                     <div>
                                         <Label className="text-xs font-semibold text-slate-700">
@@ -1505,30 +1646,27 @@ export function ProfileExtendedSections({
                                         <Label className="text-xs font-semibold text-slate-700">
                                             {isZh ? '掌握程度' : 'Tingkat'}
                                         </Label>
-                                        <select
+                                        <PortalSelect
                                             value={item.tingkat}
-                                            onChange={(e) => {
+                                            onValueChange={(val) => {
                                                 const next = [...data.bahasa];
                                                 next[idx] = {
                                                     ...item,
-                                                    tingkat: e.target.value,
+                                                    tingkat: val,
                                                 };
                                                 setField('bahasa', next);
                                             }}
-                                            className={`mt-1 h-9 w-full rounded-xl border px-3 text-sm text-slate-900 focus:outline-none ${GLASS_INPUT}`}
-                                        >
-                                            <option value="">
-                                                {isZh ? '选择等级' : 'Pilih'}
-                                            </option>
-                                            <option value="Dasar">Dasar</option>
-                                            <option value="Menengah / Percakapan">
-                                                Menengah / Percakapan
-                                            </option>
-                                            <option value="Fasih">Fasih</option>
-                                            <option value="Native">
-                                                Native
-                                            </option>
-                                        </select>
+                                            options={[
+                                                'Dasar',
+                                                'Menengah / Percakapan',
+                                                'Fasih',
+                                                'Native',
+                                            ]}
+                                            placeholder={
+                                                isZh ? '选择等级' : 'Pilih'
+                                            }
+                                            triggerClassName="mt-1 h-9"
+                                        />
                                     </div>
                                     <div>
                                         <Label className="text-xs font-semibold text-slate-700">

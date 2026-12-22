@@ -24,6 +24,14 @@ import { PublicLayout } from '@/layouts/public-layout';
 const GLASS_INPUT =
     'mt-1.5 h-10 rounded-xl border-white/90 bg-white/85 shadow-2xs ring-1 ring-slate-200/70 focus:bg-white';
 
+function normalizePhoneInput(raw: string): string {
+    let digits = raw.replace(/\D/g, '');
+    if (digits.startsWith('62')) {
+        digits = '0' + digits.slice(2);
+    }
+    return digits.slice(0, 13);
+}
+
 function CandidateRegisterContent() {
     const { locale } = useLanguage();
     const page = usePage<{
@@ -285,15 +293,28 @@ function CandidateRegisterContent() {
                                 </div>
 
                                 <div>
-                                    <Label htmlFor="google-hp" className="text-xs font-semibold text-slate-700">
-                                        No. HP / WhatsApp <span className="text-red-500">*</span>
-                                    </Label>
+                                    <div className="flex items-center justify-between gap-2">
+                                        <Label htmlFor="google-hp" className="text-xs font-semibold text-slate-700">
+                                            No. HP / WhatsApp <span className="text-red-500">*</span>
+                                        </Label>
+                                        <span className="font-mono text-[11px] font-medium text-slate-500">
+                                            {googleForm.data.no_hp.length} / 13 digit
+                                        </span>
+                                    </div>
                                     <Input
                                         id="google-hp"
+                                        type="tel"
+                                        inputMode="numeric"
+                                        maxLength={13}
                                         value={googleForm.data.no_hp}
-                                        onChange={(e) => googleForm.setData('no_hp', e.target.value)}
-                                        placeholder="08xxxxxxxxxx"
-                                        className={GLASS_INPUT}
+                                        onChange={(e) =>
+                                            googleForm.setData(
+                                                'no_hp',
+                                                normalizePhoneInput(e.target.value),
+                                            )
+                                        }
+                                        placeholder="081234567890"
+                                        className={`${GLASS_INPUT} font-mono`}
                                         required
                                     />
                                     {googleForm.errors.no_hp && (
@@ -450,24 +471,34 @@ function CandidateRegisterContent() {
                                 )}
                             </div>
                             <div>
-                                <Label
-                                    htmlFor="reg-hp"
-                                    className="text-xs font-semibold text-slate-700"
-                                >
-                                    {locale === 'zh'
-                                        ? 'WhatsApp 手机号'
-                                        : 'No. HP / WhatsApp'}{' '}
-                                    <span className="text-red-500">*</span>
-                                </Label>
+                                <div className="flex items-center justify-between gap-2">
+                                    <Label
+                                        htmlFor="reg-hp"
+                                        className="text-xs font-semibold text-slate-700"
+                                    >
+                                        {locale === 'zh'
+                                            ? 'WhatsApp 手机号'
+                                            : 'No. HP / WhatsApp'}{' '}
+                                        <span className="text-red-500">*</span>
+                                    </Label>
+                                    <span className="font-mono text-[11px] font-medium text-slate-500">
+                                        {form.data.no_hp.length} / 13 digit
+                                    </span>
+                                </div>
                                 <Input
                                     id="reg-hp"
                                     type="tel"
+                                    inputMode="numeric"
+                                    maxLength={13}
                                     value={form.data.no_hp}
                                     onChange={(e) =>
-                                        form.setData('no_hp', e.target.value)
+                                        form.setData(
+                                            'no_hp',
+                                            normalizePhoneInput(e.target.value),
+                                        )
                                     }
-                                    placeholder="08xxxxxxxxxx"
-                                    className={GLASS_INPUT}
+                                    placeholder="081234567890"
+                                    className={`${GLASS_INPUT} font-mono`}
                                     required
                                 />
                                 {form.errors.no_hp && (

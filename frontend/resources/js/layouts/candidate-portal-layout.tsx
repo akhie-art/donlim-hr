@@ -370,7 +370,7 @@ function CandidatePortalShell({
                             </div>
                         </header>
 
-                        <main className="mx-auto w-full max-w-4xl flex-1 space-y-5 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+                        <main className="w-full flex-1 space-y-5 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
                             {/* FLASH BANNERS (Auto-dismiss 5 detik) */}
                             <AnimatePresence>
                                 {showFlash &&

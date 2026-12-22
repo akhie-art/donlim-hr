@@ -559,15 +559,24 @@ class RecruitmentApiController extends Controller
     {
         Gate::authorize('create', User::class);
 
+        if ($request->filled('no_hp')) {
+            $rawPhone = preg_replace('/\D/', '', (string) $request->input('no_hp')) ?? '';
+            if (str_starts_with($rawPhone, '62')) {
+                $rawPhone = '0' . substr($rawPhone, 2);
+            }
+            $request->merge(['no_hp' => $rawPhone]);
+        }
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'nik' => ['required', 'digits:16', 'unique:kandidats,nik'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'no_hp' => ['required', 'string', 'min:9', 'max:50'],
+            'no_hp' => ['required', 'digits_between:10,13'],
             'password' => ['required', 'string', 'min:8'],
         ], [
             'required' => ':attribute wajib diisi.',
             'digits' => ':attribute harus terdiri dari :digits digit angka.',
+            'digits_between' => ':attribute harus terdiri dari :min sampai :max digit angka.',
             'email' => 'Format :attribute tidak valid.',
             'unique' => ':attribute sudah terdaftar. Silakan masuk ke akun Anda.',
             'min.string' => ':attribute minimal :min karakter.',
@@ -600,15 +609,24 @@ class RecruitmentApiController extends Controller
     {
         Gate::authorize('create', User::class);
 
+        if ($request->filled('no_hp')) {
+            $rawPhone = preg_replace('/\D/', '', (string) $request->input('no_hp')) ?? '';
+            if (str_starts_with($rawPhone, '62')) {
+                $rawPhone = '0' . substr($rawPhone, 2);
+            }
+            $request->merge(['no_hp' => $rawPhone]);
+        }
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'nik' => ['required', 'digits:16', 'unique:kandidats,nik'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'no_hp' => ['required', 'string', 'min:9', 'max:50'],
+            'no_hp' => ['required', 'digits_between:10,13'],
             'password' => ['required', 'string', 'min:8'],
         ], [
             'required' => ':attribute wajib diisi.',
             'digits' => ':attribute harus terdiri dari :digits digit angka.',
+            'digits_between' => ':attribute harus terdiri dari :min sampai :max digit angka.',
             'email' => 'Format :attribute tidak valid.',
             'unique' => ':attribute sudah terdaftar. Silakan masuk ke akun Anda.',
             'min.string' => ':attribute minimal :min karakter.',
@@ -704,15 +722,24 @@ class RecruitmentApiController extends Controller
     {
         Gate::authorize('create', User::class);
 
+        if ($request->filled('no_hp')) {
+            $rawPhone = preg_replace('/\D/', '', (string) $request->input('no_hp')) ?? '';
+            if (str_starts_with($rawPhone, '62')) {
+                $rawPhone = '0' . substr($rawPhone, 2);
+            }
+            $request->merge(['no_hp' => $rawPhone]);
+        }
+
         $validated = $request->validate([
             'google_id' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:255'],
             'name' => ['required', 'string', 'max:255'],
             'nik' => ['nullable', 'digits:16'],
-            'no_hp' => ['nullable', 'string', 'min:9', 'max:50'],
+            'no_hp' => ['nullable', 'digits_between:10,13'],
             'password' => ['nullable', 'string', 'min:8'],
         ], [
             'digits' => ':attribute harus terdiri dari :digits digit angka.',
+            'digits_between' => ':attribute harus terdiri dari :min sampai :max digit angka.',
             'min.string' => ':attribute minimal :min karakter.',
         ], [
             'nik' => 'NIK KTP',
@@ -1165,7 +1192,7 @@ class RecruitmentApiController extends Controller
             'tempat_lahir' => ['nullable', 'string', 'max:120'],
             'tanggal_lahir' => ['nullable', 'date'],
             'status_pernikahan' => ['nullable', 'string', 'max:60'],
-            'kontak_darurat' => ['nullable', 'string', 'max:200'],
+            'kontak_darurat' => ['nullable', 'string', 'max:2000'],
             'ketersediaan_mulai_bekerja' => ['nullable', 'string', 'max:80'],
             'kesediaan_kerja_shift' => ['nullable', 'string', 'max:50'],
             'ketersediaan_relokasi' => ['nullable', 'string', 'max:80'],

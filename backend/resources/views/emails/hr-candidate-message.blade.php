@@ -15,8 +15,21 @@
             </h2>
         </div>
 
+        @php
+            $escapedBody = e((string) $bodyText);
+            $formattedBody = preg_replace(
+                '/\*\*(.+?)\*\*/s',
+                '<strong style="font-weight:700; color:#0f172a;">$1</strong>',
+                $escapedBody
+            );
+            $formattedBody = preg_replace(
+                '/(?<!<strong>)\b((?:PSI|UJN)-[A-Z0-9]{4,})\b(?![^<]*<\/strong>)/i',
+                '<strong style="font-weight:700; color:#0547d4; letter-spacing:0.03em;">$1</strong>',
+                (string) $formattedBody
+            );
+        @endphp
         <div style="padding:26px 28px; font-size:14px; line-height:1.7; color:#1e293b;">
-            <div style="white-space:pre-line;">{{ $bodyText }}</div>
+            <div style="white-space:pre-line;">{!! $formattedBody !!}</div>
 
             @if(! empty($actionUrl))
                 <div style="margin-top:24px;">

@@ -15,6 +15,7 @@ import {
 import * as React from 'react';
 import { toast } from 'sonner';
 import { useLanguage } from '@/components/language-provider';
+import { PortalSelect } from '@/components/kandidat/portal-select';
 import {
     EMPTY_ADDRESS,
     ProfileExtendedSections,
@@ -880,28 +881,18 @@ function ProfilContent({
                             >
                                 {isZh ? '最高学历' : 'Pendidikan Terakhir'}
                             </Label>
-                            <select
+                            <PortalSelect
                                 id="prof-edu"
                                 value={form.data.pendidikan}
-                                onChange={(e) =>
-                                    form.setData('pendidikan', e.target.value)
+                                onValueChange={(val) =>
+                                    form.setData('pendidikan', val)
                                 }
-                                className={`mt-1.5 h-10 w-full rounded-xl border px-3 text-sm text-slate-900 focus:outline-none ${GLASS_INPUT}`}
-                            >
-                                {!PENDIDIKAN_OPTIONS.includes(
-                                    form.data.pendidikan,
-                                ) &&
-                                    form.data.pendidikan && (
-                                        <option value={form.data.pendidikan}>
-                                            {form.data.pendidikan}
-                                        </option>
-                                    )}
-                                {PENDIDIKAN_OPTIONS.map((opt) => (
-                                    <option key={opt} value={opt}>
-                                        {opt}
-                                    </option>
-                                ))}
-                            </select>
+                                options={PENDIDIKAN_OPTIONS}
+                                allowEmpty={false}
+                                placeholder={
+                                    isZh ? '选择学历' : 'Pilih Pendidikan'
+                                }
+                            />
                         </div>
                         <div className="sm:col-span-2">
                             <Label
@@ -1153,6 +1144,32 @@ function ProfilContent({
                     </Button>
                 </div>
             </form>
+
+            {/* Modal Loading Saat Menyimpan Profil & Berkas */}
+            {form.processing && (
+                <div
+                    role="status"
+                    aria-live="assertive"
+                    aria-busy="true"
+                    className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-900/55 p-4 backdrop-blur-sm"
+                >
+                    <div className="w-full max-w-sm rounded-3xl border border-white/80 bg-white/95 p-6 text-center shadow-2xl backdrop-blur-2xl">
+                        <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-blue-50 text-[#0547D4] ring-1 ring-blue-100">
+                            <Loader2 className="size-7 animate-spin" />
+                        </div>
+                        <h3 className="mt-4 text-base font-bold text-[#0B2545]">
+                            {isZh
+                                ? '正在保存资料与文件...'
+                                : 'Menyimpan Profil & Berkas...'}
+                        </h3>
+                        <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+                            {isZh
+                                ? '请稍候，正在上传并验证您的数据，请勿关闭或刷新页面。'
+                                : 'Mohon tunggu sebentar, data dan berkas Anda sedang dikirim. Jangan menutup atau memuat ulang halaman.'}
+                        </p>
+                    </div>
+                </div>
+            )}
 
             {/* Modal Preview Dokumen */}
             {previewDoc && (

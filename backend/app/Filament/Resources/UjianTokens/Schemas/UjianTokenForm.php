@@ -76,6 +76,9 @@ class UjianTokenForm
                             ->label(fn () => __('Jenis Paket'))
                             ->options(fn (?UjianToken $record): array => self::allowedTargetOptions($record))
                             ->default(fn (?UjianToken $record): string => self::defaultTargetType($record))
+                            ->afterStateHydrated(function ($component, ?UjianToken $record): void {
+                                $component->state(self::defaultTargetType($record));
+                            })
                             ->disabled(fn (?UjianToken $record): bool => count(self::allowedTargetOptions($record)) <= 1)
                             ->dehydrated(false)
                             ->live()

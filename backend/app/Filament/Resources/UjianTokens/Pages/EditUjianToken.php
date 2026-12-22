@@ -12,6 +12,13 @@ class EditUjianToken extends EditRecord
 
     protected static ?string $title = 'Ubah Token';
 
+    protected function mutateFormDataBeforeFill(array $data): array
+    {
+        $data['target_type'] = $this->record->isPsikotesToken() ? 'psikotes' : 'ujian';
+
+        return $data;
+    }
+
     protected function mutateFormDataBeforeSave(array $data): array
     {
         $user = auth()->user();

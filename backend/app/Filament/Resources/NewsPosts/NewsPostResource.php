@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\NewsPosts;
 
+use App\Filament\Resources\NewsPosts\Pages\CreateNewsPost;
+use App\Filament\Resources\NewsPosts\Pages\EditNewsPost;
 use App\Filament\Resources\NewsPosts\Pages\ListNewsPosts;
 use App\Models\NewsPost;
 use BackedEnum;
@@ -55,12 +57,15 @@ class NewsPostResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
-            Section::make(__('Konten Berita & Pengumuman Portal Publik'))
+        return $schema->columns(3)->components([
+            Section::make(__('Konten Berita & Pengumuman'))
+                ->icon('heroicon-o-newspaper')
+                ->columnSpan(['lg' => 2])
                 ->columns(2)
                 ->schema([
                     TextInput::make('title')
                         ->label(__('Judul Berita'))
+                        ->placeholder(__('Contoh: PT Donlim Indonesia Membuka Rekrutmen Operator Produksi'))
                         ->required()
                         ->maxLength(255)
                         ->live(onBlur: true)
@@ -68,6 +73,7 @@ class NewsPostResource extends Resource
                         ->columnSpanFull(),
                     TextInput::make('slug')
                         ->label('Slug URL')
+                        ->helperText(__('Otomatis dibuat dari judul jika dikosongkan.'))
                         ->unique(ignoreRecord: true)
                         ->maxLength(255),
                     Select::make('category')
@@ -84,21 +90,34 @@ class NewsPostResource extends Resource
                         ->required(),
                     Textarea::make('excerpt')
                         ->label(__('Ringkasan Singkat'))
-                        ->rows(2)
+                        ->placeholder(__('Ringkasan singkat yang tampil di kartu daftar berita...'))
+                        ->rows(3)
                         ->columnSpanFull(),
                     RichEditor::make('content')
                         ->label(__('Isi Berita'))
                         ->required()
                         ->columnSpanFull(),
+                ]),
+
+            Section::make(__('Media & Publikasi'))
+                ->icon('heroicon-o-photo')
+                ->columnSpan(['lg' => 1])
+                ->schema([
                     FileUpload::make('cover_image')
                         ->label(__('Gambar Sampul'))
                         ->disk('public')
                         ->directory('news')
                         ->image()
+                        ->imageEditor()
                         ->maxSize(5120)
-                        ->columnSpanFull(),
-                    Toggle::make('is_published')->label(__('Publikasikan ke Website'))->default(true),
-                    DateTimePicker::make('published_at')->label(__('Tanggal Publikasi'))->default(now()),
+                        ->helperText(__('Format JPG/PNG/WebP maksimal 5 MB.')),
+                    Toggle::make('is_published')
+                        ->label(__('Publikasikan ke Website'))
+                        ->default(true),
+                    DateTimePicker::make('published_at')
+                        ->label(__('Tanggal Publikasi'))
+                        ->default(now())
+                        ->native(false),
                 ]),
         ]);
     }
@@ -131,6 +150,8 @@ class NewsPostResource extends Resource
     {
         return [
             'index' => ListNewsPosts::route('/'),
+            'create' => CreateNewsPost::route('/create'),
+            'edit' => EditNewsPost::route('/{record}/edit'),
         ];
     }
 }

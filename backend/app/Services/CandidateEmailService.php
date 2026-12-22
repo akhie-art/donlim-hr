@@ -45,7 +45,9 @@ class CandidateEmailService
     public static function templateContent(string $key, ?UjianToken $token = null): array
     {
         $tokenCode = $token?->token ?? '[TOKEN_PSIKOTES]';
-        $ujianName = $token?->ujian?->nama_ujian ?? 'Psikotes Online';
+        $ujianName = $token?->psikotes?->nama_ujian
+            ?? $token?->ujian?->nama_ujian
+            ?? 'Psikotes Online';
 
         return match ($key) {
             'psikotes' => [
@@ -53,7 +55,7 @@ class CandidateEmailService
                 'body' => "Halo {nama},\n\n"
                     . "Selamat! Lamaran Anda untuk posisi {posisi} ({kode_registrasi}) di PT Donlim Technology Indonesia telah lolos ke tahap Psikotes Online.\n\n"
                     . "Silakan masuk ke Portal Kandidat dan masukkan token berikut untuk memulai tes:\n"
-                    . "Token Ujian: {$tokenCode}\n"
+                    . "Token Ujian: **{$tokenCode}**\n"
                     . "Materi Ujian: {$ujianName}\n\n"
                     . "Terima kasih.\nTim HR PT Donlim Technology Indonesia",
             ],
