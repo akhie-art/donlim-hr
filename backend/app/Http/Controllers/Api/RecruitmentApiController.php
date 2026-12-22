@@ -722,122 +722,139 @@ class RecruitmentApiController extends Controller
 
         $email = strtolower(trim($validated['email']));
         $name = trim($validated['name']);
-        $user = User::with('kandidat')
-            ->where('google_id', $validated['google_id'])
-            ->orWhereRaw('LOWER(email) = ?', [$email])
-            ->first();
 
-        if ($user) {
-            if (! $user->google_id || ! $user->email_verified_at) {
-                $user->forceFill([
-                    'google_id' => $user->google_id ?: $validated['google_id'],
-                    'email_verified_at' => $user->email_verified_at ?: now(),
-                ])->save();
-            }
+        try {
+            $user = User::with('kandidat')
+                ->where('google_id', $validated['google_id'])
+                ->orWhereRaw('LOWER(email) = ?', [$email])
+                ->first();
 
-            if (! $user->hasRole('Kandidat')) {
-                $kandidatRole = Role::firstOrCreate(['name' => 'Kandidat', 'guard_name' => 'web']);
-                $user->assignRole($kandidatRole);
-            }
+            if ($user) {
+                if (! $user->google_id || ! $user->email_verified_at) {
+                    $googleIdInUse = User::where('google_id', $validated['google_id'])
+                        ->where('id', '!=', $user->id)
+                        ->exists();
 
-            if (! $user->kandidat) {
-                if (empty($validated['nik']) || empty($validated['no_hp'])) {
-                    $otpError = $this->issueAndSendOtp($email, $name, [
-                        'type' => 'google',
-                        'google_id' => $validated['google_id'],
-                        'name' => $name,
-                    ], enforceCooldown: false);
+                    $user->forceFill([
+                        'google_id' => $user->google_id ?: ($googleIdInUse ? null : $validated['google_id']),
+                        'email_verified_at' => $user->email_verified_at ?: now(),
+                    ])->save();
+                }
 
-                    if ($otpError) {
-                        return $otpError;
-                    }
+                if (! $user->hasRole('Kandidat')) {
+                    $kandidatRole = Role::firstOrCreate(['name' => 'Kandidat', 'guard_name' => 'web']);
+                    $user->assignRole($kandidatRole);
+                }
 
-                    return response()->json([
-                        'needs_otp_verification' => true,
-                        'needs_registration_details' => true,
-                        'message' => "Kode verifikasi 6 digit telah dikirim ke {$email}. Masukkan kode terlebih dahulu sebelum mengisi NIK & No. HP.",
-                        'google_profile' => [
+                if (! $user->kandidat) {
+                    if (empty($validated['nik']) || empty($validated['no_hp'])) {
+                        $otpError = $this->issueAndSendOtp($email, $name, [
+                            'type' => 'google',
                             'google_id' => $validated['google_id'],
-                            'email' => $email,
                             'name' => $name,
-                        ],
-                    ]);
-                }
+                        ], enforceCooldown: false);
 
-                $existingNik = Kandidat::withTrashed()->where('nik', $validated['nik'])->first();
-                if ($existingNik) {
-                    if ($existingNik->trashed() && (int) $existingNik->user_id === (int) $user->id) {
-                        $existingNik->restore();
-                        $existingNik->update(['no_hp' => trim($validated['no_hp'])]);
-                    } else {
+                        if ($otpError) {
+                            return $otpError;
+                        }
+
                         return response()->json([
-                            'message' => 'NIK KTP sudah terdaftar pada akun lain.',
-                            'errors' => ['nik' => ['NIK KTP sudah terdaftar pada akun lain.']],
-                        ], 422);
+                            'needs_otp_verification' => true,
+                            'needs_registration_details' => true,
+                            'message' => "Kode verifikasi 6 digit telah dikirim ke {$email}. Masukkan kode terlebih dahulu sebelum mengisi NIK & No. HP.",
+                            'google_profile' => [
+                                'google_id' => $validated['google_id'],
+                                'email' => $email,
+                                'name' => $name,
+                            ],
+                        ]);
                     }
-                } else {
-                    Kandidat::create([
-                        'user_id' => $user->id,
-                        'nik' => $validated['nik'],
-                        'no_hp' => trim($validated['no_hp']),
-                    ]);
+
+                    $existingNik = Kandidat::withTrashed()->where('nik', $validated['nik'])->first();
+                    if ($existingNik) {
+                        if ($existingNik->trashed() && (int) $existingNik->user_id === (int) $user->id) {
+                            $existingNik->restore();
+                            $existingNik->update(['no_hp' => trim($validated['no_hp'])]);
+                        } else {
+                            return response()->json([
+                                'message' => 'NIK KTP sudah terdaftar pada akun lain.',
+                                'errors' => ['nik' => ['NIK KTP sudah terdaftar pada akun lain.']],
+                            ], 422);
+                        }
+                    } else {
+                        Kandidat::create([
+                            'user_id' => $user->id,
+                            'nik' => $validated['nik'],
+                            'no_hp' => trim($validated['no_hp']),
+                        ]);
+                    }
+
+                    $user->forceFill([
+                        'name' => $name,
+                        ...(! empty($validated['password']) ? ['password' => Hash::make($validated['password'])] : []),
+                    ])->save();
                 }
 
-                $user->forceFill([
-                    'name' => $name,
-                    ...(! empty($validated['password']) ? ['password' => Hash::make($validated['password'])] : []),
-                ])->save();
+                return response()->json([
+                    'data' => $this->formatCandidateUser($user->fresh('kandidat')),
+                ]);
             }
 
-            return response()->json([
-                'data' => $this->formatCandidateUser($user->fresh('kandidat')),
-            ]);
-        }
-
-        if (empty($validated['nik']) || empty($validated['no_hp'])) {
-            $otpError = $this->issueAndSendOtp($email, $name, [
-                'type' => 'google',
-                'google_id' => $validated['google_id'],
-                'name' => $name,
-            ], enforceCooldown: false);
-
-            if ($otpError) {
-                return $otpError;
-            }
-
-            return response()->json([
-                'needs_otp_verification' => true,
-                'needs_registration_details' => true,
-                'message' => "Kode verifikasi 6 digit telah dikirim ke {$email}. Masukkan kode terlebih dahulu sebelum mengisi NIK & No. HP.",
-                'google_profile' => [
+            if (empty($validated['nik']) || empty($validated['no_hp'])) {
+                $otpError = $this->issueAndSendOtp($email, $name, [
+                    'type' => 'google',
                     'google_id' => $validated['google_id'],
-                    'email' => $email,
                     'name' => $name,
-                ],
-            ]);
-        }
+                ], enforceCooldown: false);
 
-        if (Kandidat::withTrashed()->where('nik', $validated['nik'])->exists()) {
+                if ($otpError) {
+                    return $otpError;
+                }
+
+                return response()->json([
+                    'needs_otp_verification' => true,
+                    'needs_registration_details' => true,
+                    'message' => "Kode verifikasi 6 digit telah dikirim ke {$email}. Masukkan kode terlebih dahulu sebelum mengisi NIK & No. HP.",
+                    'google_profile' => [
+                        'google_id' => $validated['google_id'],
+                        'email' => $email,
+                        'name' => $name,
+                    ],
+                ]);
+            }
+
+            if (Kandidat::withTrashed()->where('nik', $validated['nik'])->exists()) {
+                return response()->json([
+                    'message' => 'NIK KTP sudah terdaftar pada akun lain.',
+                    'errors' => ['nik' => ['NIK KTP sudah terdaftar pada akun lain.']],
+                ], 422);
+            }
+
+            $created = $this->createCandidateAccount(
+                name: $name,
+                email: $email,
+                passwordHash: Hash::make(! empty($validated['password']) ? $validated['password'] : Str::random(32)),
+                nik: $validated['nik'],
+                noHp: trim($validated['no_hp']),
+                markEmailVerified: true,
+                googleId: $validated['google_id'],
+            );
+
             return response()->json([
-                'message' => 'NIK KTP sudah terdaftar pada akun lain.',
-                'errors' => ['nik' => ['NIK KTP sudah terdaftar pada akun lain.']],
+                'message' => 'Akun kandidat berhasil dibuat melalui Google.',
+                'data' => $this->formatCandidateUser($created),
+            ], 201);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('googleAuthCandidate failed', [
+                'email' => $email,
+                'error' => $e->getMessage(),
+                'file' => $e->getFile() . ':' . $e->getLine(),
+            ]);
+
+            return response()->json([
+                'message' => 'Gagal memproses pendaftaran Google: ' . $e->getMessage(),
             ], 422);
         }
-
-        $created = $this->createCandidateAccount(
-            name: $name,
-            email: $email,
-            passwordHash: Hash::make(! empty($validated['password']) ? $validated['password'] : Str::random(32)),
-            nik: $validated['nik'],
-            noHp: trim($validated['no_hp']),
-            markEmailVerified: true,
-            googleId: $validated['google_id'],
-        );
-
-        return response()->json([
-            'message' => 'Akun kandidat berhasil dibuat melalui Google.',
-            'data' => $this->formatCandidateUser($created),
-        ], 201);
     }
 
     /**

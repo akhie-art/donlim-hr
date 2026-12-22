@@ -94,11 +94,11 @@ export function NikBoxInput({
 
     return (
         <div className="space-y-2">
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {[0, 4, 8, 12].map((groupStart) => (
                     <div
                         key={groupStart}
-                        className="grid grid-cols-4 gap-1 rounded-xl border border-slate-200/80 bg-slate-50/70 p-1.5"
+                        className="grid grid-cols-4 gap-1.5 rounded-xl border border-slate-200/90 bg-slate-50/80 p-1.5"
                     >
                         {[0, 1, 2, 3].map((offset) => {
                             const idx = groupStart + offset;
@@ -125,10 +125,10 @@ export function NikBoxInput({
                                     onKeyDown={(e) => handleKeyDown(idx, e)}
                                     onPaste={(e) => handlePaste(idx, e)}
                                     onFocus={(e) => e.currentTarget.select()}
-                                    className={`h-9 w-full rounded-lg border text-center font-mono text-sm font-bold transition outline-none ${
+                                    className={`h-10 w-full rounded-lg border px-0 text-center font-mono text-base font-bold transition outline-none ${
                                         digit
                                             ? 'border-blue-500 bg-white text-slate-900 shadow-2xs ring-1 ring-blue-500/20'
-                                            : 'border-slate-200 bg-white/90 text-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20'
+                                            : 'border-slate-200 bg-white text-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20'
                                     }`}
                                 />
                             );
