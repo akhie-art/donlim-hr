@@ -12,11 +12,16 @@ import {
 
 export default function DocPreviewModal({ doc, onClose, isZh = false }) {
     const [offset, setOffset] = useState({ x: 0, y: 0 });
+    const [size, setSize] = useState(null);
     const [maximized, setMaximized] = useState(false);
+    const [interacting, setInteracting] = useState(false);
+    const windowRef = useRef(null);
     const dragRef = useRef(null);
+    const resizeRef = useRef(null);
 
     useEffect(() => {
         setOffset({ x: 0, y: 0 });
+        setSize(null);
         setMaximized(false);
     }, [doc?.url, doc?.label]);
 
@@ -35,15 +40,42 @@ export default function DocPreviewModal({ doc, onClose, isZh = false }) {
     useEffect(() => {
         const onPointerMove = (e) => {
             const drag = dragRef.current;
-            if (!drag) return;
-            setOffset({
-                x: drag.startOffsetX + (e.clientX - drag.startX),
-                y: drag.startOffsetY + (e.clientY - drag.startY),
-            });
+            if (drag) {
+                const rawDx = e.clientX - drag.startX;
+                const rawDy = e.clientY - drag.startY;
+                const dx = Math.min(Math.max(rawDx, drag.minDx), drag.maxDx);
+                const dy = Math.min(Math.max(rawDy, drag.minDy), drag.maxDy);
+                setOffset({
+                    x: drag.startOffsetX + dx,
+                    y: drag.startOffsetY + dy,
+                });
+                return;
+            }
+
+            const resize = resizeRef.current;
+            if (resize) {
+                const maxW = Math.max(360, window.innerWidth - 24);
+                const maxH = Math.max(280, window.innerHeight - 24);
+                const nextW = Math.min(
+                    Math.max(360, resize.startW + (e.clientX - resize.startX)),
+                    maxW,
+                );
+                const nextH = Math.min(
+                    Math.max(280, resize.startH + (e.clientY - resize.startY)),
+                    maxH,
+                );
+                setSize({ width: nextW, height: nextH });
+            }
         };
+
         const onPointerUp = () => {
-            dragRef.current = null;
+            if (dragRef.current || resizeRef.current) {
+                dragRef.current = null;
+                resizeRef.current = null;
+                setInteracting(false);
+            }
         };
+
         window.addEventListener('pointermove', onPointerMove);
         window.addEventListener('pointerup', onPointerUp);
         window.addEventListener('pointercancel', onPointerUp);
@@ -58,43 +90,78 @@ export default function DocPreviewModal({ doc, onClose, isZh = false }) {
 
     const handleHeaderPointerDown = (e) => {
         if (maximized || e.target.closest('a, button')) return;
+        const rect = windowRef.current?.getBoundingClientRect();
+        if (!rect) return;
         e.preventDefault();
+        const minVisibleX = Math.min(160, rect.width);
         dragRef.current = {
             startX: e.clientX,
             startY: e.clientY,
             startOffsetX: offset.x,
             startOffsetY: offset.y,
+            minDx: minVisibleX - rect.right,
+            maxDx: window.innerWidth - minVisibleX - rect.left,
+            minDy: 8 - rect.top,
+            maxDy: window.innerHeight - 56 - rect.top,
         };
+        setInteracting(true);
     };
 
-    const isMoved = offset.x !== 0 || offset.y !== 0;
+    const handleResizePointerDown = (e) => {
+        if (maximized) return;
+        const rect = windowRef.current?.getBoundingClientRect();
+        if (!rect) return;
+        e.preventDefault();
+        e.stopPropagation();
+        resizeRef.current = {
+            startX: e.clientX,
+            startY: e.clientY,
+            startW: rect.width,
+            startH: rect.height,
+        };
+        setInteracting(true);
+    };
+
+    const isMoved = offset.x !== 0 || offset.y !== 0 || size !== null;
+
+    const windowStyle = maximized
+        ? undefined
+        : {
+              transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+              ...(size
+                  ? {
+                        width: `${size.width}px`,
+                        height: `${size.height}px`,
+                    }
+                  : {}),
+          };
 
     return createPortal(
         <div
             role="dialog"
-            aria-modal="true"
+            aria-modal="false"
             aria-label={doc.label}
-            onClick={onClose}
-            className="fixed inset-0 z-[9999] flex items-center justify-center bg-gray-950/55 p-4 backdrop-blur-xs"
+            className="pointer-events-none fixed inset-0 z-[9999] flex items-center justify-center p-4"
         >
             <div
-                onClick={(e) => e.stopPropagation()}
-                style={
-                    maximized
-                        ? undefined
-                        : {
-                              transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
-                          }
-                }
-                className={`flex flex-col overflow-hidden border border-gray-200 bg-white shadow-2xl dark:border-white/10 dark:bg-gray-900 ${
+                ref={windowRef}
+                style={windowStyle}
+                className={`pointer-events-auto relative flex flex-col overflow-hidden border border-gray-300 bg-white shadow-[0_24px_60px_-15px_rgba(15,23,42,0.38),0_0_0_1px_rgba(15,23,42,0.06)] dark:border-white/20 dark:bg-gray-900 dark:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.8)] ${
                     maximized
                         ? 'h-[94vh] w-[96vw] max-w-none rounded-2xl'
-                        : 'max-h-[90vh] w-full max-w-3xl rounded-xl'
+                        : size
+                          ? 'max-h-none max-w-none rounded-xl'
+                          : 'max-h-[88vh] w-full max-w-2xl rounded-xl'
                 }`}
             >
                 <div
                     onPointerDown={handleHeaderPointerDown}
-                    className={`flex items-center justify-between gap-3 border-b border-gray-200 bg-gray-50/70 px-5 py-3.5 select-none dark:border-white/10 dark:bg-white/[0.03] ${
+                    onDoubleClick={(e) => {
+                        if (!e.target.closest('a, button')) {
+                            setMaximized((m) => !m);
+                        }
+                    }}
+                    className={`flex items-center justify-between gap-3 border-b border-gray-200 bg-gray-50 px-5 py-3 select-none dark:border-white/10 dark:bg-white/[0.04] ${
                         maximized
                             ? ''
                             : 'cursor-grab active:cursor-grabbing'
@@ -111,8 +178,8 @@ export default function DocPreviewModal({ doc, onClose, isZh = false }) {
                             <p className="flex items-center gap-1.5 text-[11px] text-gray-500 dark:text-gray-400">
                                 <GripHorizontal className="size-3.5 text-gray-400" />
                                 {isZh
-                                    ? '可拖动标题栏移动窗口'
-                                    : 'Geser header ini untuk memindahkan jendela'}
+                                    ? '可拖动标题栏，后台数据可继续查看与滚动'
+                                    : 'Geser jendela untuk mencocokkan data di belakang'}
                             </p>
                         </div>
                     </div>
@@ -120,8 +187,15 @@ export default function DocPreviewModal({ doc, onClose, isZh = false }) {
                         {isMoved && !maximized && (
                             <button
                                 type="button"
-                                title={isZh ? '居中窗口' : 'Kembalikan ke tengah'}
-                                onClick={() => setOffset({ x: 0, y: 0 })}
+                                title={
+                                    isZh
+                                        ? '重置位置与大小'
+                                        : 'Reset posisi & ukuran'
+                                }
+                                onClick={() => {
+                                    setOffset({ x: 0, y: 0 });
+                                    setSize(null);
+                                }}
                                 className="flex size-8 cursor-pointer items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-600 transition hover:bg-gray-100 dark:border-white/10 dark:bg-gray-800 dark:text-gray-300"
                             >
                                 <RotateCcw className="size-3.5" />
@@ -168,14 +242,20 @@ export default function DocPreviewModal({ doc, onClose, isZh = false }) {
                         </button>
                     </div>
                 </div>
-                <div className="flex-1 overflow-auto bg-gray-100/80 p-4 dark:bg-gray-950">
+                <div
+                    className={`min-h-0 flex-1 overflow-auto bg-gray-100/80 p-4 dark:bg-gray-950 ${
+                        interacting ? 'pointer-events-none select-none' : ''
+                    }`}
+                >
                     {doc.is_image ? (
-                        <div className="flex min-h-[300px] items-center justify-center">
+                        <div className="flex h-full min-h-[240px] items-center justify-center">
                             <img
                                 src={doc.url}
                                 alt={doc.label}
                                 className={`w-auto rounded-lg border border-gray-200 bg-white object-contain shadow-sm dark:border-white/10 ${
-                                    maximized ? 'max-h-[82vh]' : 'max-h-[72vh]'
+                                    maximized || size
+                                        ? 'max-h-full max-w-full'
+                                        : 'max-h-[68vh] max-w-full'
                                 }`}
                             />
                         </div>
@@ -184,11 +264,34 @@ export default function DocPreviewModal({ doc, onClose, isZh = false }) {
                             src={doc.url}
                             title={doc.label}
                             className={`w-full rounded-lg border border-gray-200 bg-white dark:border-white/10 ${
-                                maximized ? 'h-[82vh]' : 'h-[72vh]'
+                                maximized || size ? 'h-full' : 'h-[68vh]'
                             }`}
                         />
                     )}
                 </div>
+                {!maximized && (
+                    <div
+                        role="presentation"
+                        onPointerDown={handleResizePointerDown}
+                        title={
+                            isZh
+                                ? '拖动调整窗口大小'
+                                : 'Tarik untuk mengubah ukuran jendela'
+                        }
+                        className="absolute right-0 bottom-0 z-10 flex size-5 cursor-nwse-resize items-end justify-end p-1 text-gray-400 transition hover:text-gray-700 dark:text-gray-500 dark:hover:text-gray-300"
+                    >
+                        <svg
+                            viewBox="0 0 12 12"
+                            className="size-3"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                        >
+                            <path d="M11 5L5 11M11 9L9 11" />
+                        </svg>
+                    </div>
+                )}
             </div>
         </div>,
         document.body,
